@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "college-independence",
+      "title": "大学要不要经济独立？",
+      "source_urls": [
+        "https://www.zhihu.com/tardis/bd/ans/1134401279"
+      ]
+    },
+    {
+      "id": "first-job",
+      "title": "第一份工作，薪资还是平台？",
+      "source_urls": [
+        "https://www.zhihu.com/question/2024909390528996670/answer/2027066497688715452"
+      ]
+    },
+    {
+      "id": "rent",
+      "title": "租房选短通勤，还是住得舒服？",
+      "source_urls": [
+        "https://www.zhihu.com/en/answer/1989913664"
+      ]
+    },
+    {
+      "id": "long-distance",
+      "title": "异地恋聊到没话题怎么办？",
+      "source_urls": [
+        "https://www.zhihu.com/tardis/sogou/qus/274662200"
+      ]
+    },
+    {
+      "id": "learn-coding",
+      "title": "有了 AI，大学生还要不要学编程？",
+      "source_urls": [
+        "https://www.zhihu.com/question/2066911604235571824/answer/2072824653446394907"
+      ]
+    },
+    {
+      "id": "pdf-device",
+      "title": "看 PDF 和做笔记，选 iPad 还是电纸书？",
+      "source_urls": [
+        "https://www.zhihu.com/tardis/bd/ans/2371278198"
+      ]
+    },
+    {
+      "id": "skincare",
+      "title": "第一次买护肤品，先买基础款还是配一整套？",
+      "source_urls": [
+        "https://www.zhihu.com/question/2010680383520407718/answer/2011766440970188381",
+        "https://www.zhihu.com/question/266024316/answer/2172154885"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "rent-01",
+      "question_id": "rent",
+      "stance": "优先短通勤",
+      "reason": "答主认为，每天花太多时间在路上会消耗精力，回家后也更难享受居住环境。",
+      "condition": "备选房子已经住得比较舒服。",
+      "source_url": "https://www.zhihu.com/en/answer/1989913664",
+      "source_locator": "同题回答列表 · 时之谜",
+      "scenario_ids": ["onsite-five-days"]
+    },
+    {
+      "id": "rent-02",
+      "question_id": "rent",
+      "stance": "优先居住体验",
+      "reason": "答主从离公司近但隔音差的房子搬走后，有了更安静的休息和学习环境。",
+      "condition": "近处房子的噪音已经影响日常生活。",
+      "source_url": "https://www.zhihu.com/en/answer/1989913664",
+      "source_locator": "页面主回答 · 日新月异",
+      "scenario_ids": ["onsite-two-days"]
+    }
+  ]
+}

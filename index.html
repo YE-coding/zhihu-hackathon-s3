@@ -1,15 +1,79 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>托管连通性测试</title>
-</head>
-<body>
-  <main>
-    <h1>托管连通性测试</h1>
-    <p>这个占位页用于检查构建和公网访问。</p>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#152c50">
+    <title>决策工作台</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="frame masthead-inner">
+        <a class="brand" href="./" aria-label="决策工作台首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          决策工作台
+        </a>
+        <span class="masthead-note">知乎观点 · 原型</span>
+      </div>
+    </header>
+
+    <main class="frame desk">
+      <aside class="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">选一个问题</h2>
+        <nav aria-label="候选问题"><ul id="question-list" class="question-list"></ul></nav>
+        <select id="question-select" aria-labelledby="questions-title"></select>
+      </aside>
+
+      <section class="workspace" aria-labelledby="question-title">
+        <header class="question-header">
+          <p id="question-category" class="category"></p>
+          <h1 id="question-title"></h1>
+        </header>
+
+        <section id="rental-scenarios" class="scenario-panel" aria-labelledby="scenario-title">
+          <fieldset>
+            <legend id="scenario-title">你每周到岗几天？</legend>
+            <div class="scenario-choices">
+              <label><input type="radio" name="attendance" value="onsite-five-days" checked><span>五天</span></label>
+              <label><input type="radio" name="attendance" value="onsite-two-days"><span>两天</span></label>
+            </div>
+          </fieldset>
+          <div class="week" aria-hidden="true">
+            <div class="week-stops">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span>
+            </div>
+            <div class="week-key"><i></i>到岗日</div>
+          </div>
+        </section>
+
+        <section id="reason-section" aria-labelledby="reason-title">
+          <div class="section-heading">
+            <h2 id="reason-title">两边的理由</h2>
+            <p id="sort-note" role="status" aria-atomic="true"></p>
+          </div>
+          <div id="reasons" class="reasons"></div>
+        </section>
+
+        <section id="source-section" class="empty-state" aria-labelledby="source-title" hidden>
+          <h2 id="source-title">论点整理中</h2>
+          <p>可以先阅读这道题的知乎来源。</p>
+          <ul id="question-sources"></ul>
+        </section>
+      </section>
+    </main>
+
+    <template id="reason-template">
+      <article class="reason">
+        <div class="reason-top">
+          <h3></h3>
+          <span class="match-label" hidden>符合当前场景</span>
+        </div>
+        <p class="reason-copy"></p>
+        <dl class="condition"><dt>适用条件</dt><dd></dd></dl>
+        <a class="source-link" target="_blank" rel="noopener noreferrer"></a>
+      </article>
+    </template>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
