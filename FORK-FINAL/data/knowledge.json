@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "data_version": "2026-12-06",
+  "items": [
+    {
+      "knowledge_id": "k-anc-db",
+      "attribute": "anc",
+      "title": "最大降噪深度 dB 的含义与比较边界",
+      "trigger_condition": "用户比较不同耳机的 ANC 参数或宣传页 dB 数值时",
+      "definition": "dB 是对数比值；厂商标称的‘最大降噪深度’通常是在特定频段、声压级、佩戴和测试设备下得到的单点或峰值，不等同于全频段平均衰减。",
+      "conclusion": "不能把不同厂商的单个 dB 峰值直接当成日常降噪强弱；低频轰鸣、人声、风噪的衰减曲线可能完全不同。",
+      "practical_meaning": "可以问清测试频段、声级、模式和来源；没有条件说明的 dB 只能当宣传参数，不能当可比性能。",
+      "applicable_conditions": "入耳/头戴等封闭或半封闭结构的 ANC 产品；开放/耳夹产品的 ANC 效果通常受泄漏影响更大。",
+      "limitations": "没有统一的跨品牌测试条件；本知识卡不提供任何品牌的真实降噪排名。",
+      "sources": [
+        "sci-iso-226-2023"
+      ],
+      "calculation_rule": null,
+      "status": "definition_only"
+    },
+    {
+      "knowledge_id": "k-seal-low-frequency",
+      "attribute": "form",
+      "title": "密封、泄漏与低频隔音",
+      "trigger_condition": "比较入耳、半入耳、耳夹、开放式的被动隔音时",
+      "definition": "入耳式通过耳塞形成部分封闭腔体；半入耳/耳夹/开放式依赖耳廓或耳道口耦合，低频更容易从缝隙泄漏。",
+      "conclusion": "在相同音量下，密封更好的形态通常有更强的低频被动衰减；但佩戴尺寸、耳道形状和漏音会显著改变结果。",
+      "practical_meaning": "不要把‘开放式更舒服’直接等同于‘隔音更好’；也不要把‘入耳’直接等同于‘一定降噪强’。",
+      "applicable_conditions": "被动隔音与佩戴密封有关；ANC 是另一套主动系统。",
+      "limitations": "个体耳道/耳廓差异大；没有实测不能给出每款的隔音数值。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "k-comfort-pressure",
+      "attribute": "comfort",
+      "title": "重量、夹持力与长时间佩戴",
+      "trigger_condition": "用户连续佩戴超过 1–2 小时、戴眼镜或耳道敏感时",
+      "definition": "舒适度由接触压力、重量、接触面积、材质、闷热和个体解剖共同决定；单耳重量只是其中一个可量化变量。",
+      "conclusion": "更轻通常降低负担，但不能单独推出‘长时间舒适’；夹持力过大、耳塞尺寸不合适或封闭过强都可能造成疼痛/闷热。",
+      "practical_meaning": "优先看可换耳塞、夹持结构、试戴反馈和退货条件；重量只能作为筛选线索。",
+      "applicable_conditions": "所有形态；耳夹/头戴更依赖夹持力和接触面积，入耳更依赖耳塞尺寸。",
+      "limitations": "缺少每款的夹持力、压力分布和长期佩戴数据；个体差异不能忽略。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "k-battery-conditions",
+      "attribute": "battery",
+      "title": "单次续航、综合续航与测试条件",
+      "trigger_condition": "比较续航数字或判断能否覆盖通勤/长途时",
+      "definition": "单次续航是耳机满电一次播放的时间；综合续航通常包含充电盒多次补电；ANC、音量、编码、连接模式和电池老化都会改变结果。",
+      "conclusion": "不同条件的续航数字不可直接比较；厂商实验室值与独立实测要分开记录。",
+      "practical_meaning": "先看用户连续使用时长与充电机会；通勤 1–2 小时和长途 10 小时对单次/综合续航的权重不同。",
+      "applicable_conditions": "无线产品；有线无电池产品标 not_applicable。",
+      "limitations": "本批次多数产品只有厂商口径，缺少同条件独立实测。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "k-latency-end-to-end",
+      "attribute": "latency",
+      "title": "端到端延迟与音画同步",
+      "trigger_condition": "用户玩游戏、看视频或做实时通话时",
+      "definition": "端到端延迟包括手机/电脑编码、无线传输、耳机解码和声学输出；厂商标称的低延迟模式通常只覆盖其中一段，并依赖设备和编码。",
+      "conclusion": "不存在适用于所有任务的万能 ms 阈值；语音通话、视频观看和竞技游戏对延迟的容忍度不同，设备端补偿也会改变体验。",
+      "practical_meaning": "记录测试设备、编码、模式和测试方法；没有这些条件的 ms 数只能当参考。ITU-T G.114 对语音单向时延的讨论不能直接套到游戏。",
+      "applicable_conditions": "无线音频；有线/专用接收器产品的延迟路径不同。",
+      "limitations": "本批次几乎没有可复核的端到端实测。",
+      "sources": [
+        "sci-itu-g114"
+      ],
+      "calculation_rule": null,
+      "status": "standard_reference"
+    },
+    {
+      "knowledge_id": "k-ip-code",
+      "attribute": "protection",
+      "title": "IP 防护等级的含义与边界",
+      "trigger_condition": "用户运动、出汗、淋雨或清洗时",
+      "definition": "IEC 60529 的 IP 代码描述固体/液体防护；例如 IPX4 表示防溅水，不等于可游泳或可承受高压水流。测试条件、耳机与充电盒要分开记录。",
+      "conclusion": "IP 等级是特定测试条件下的防护声明，不保证长期汗液、盐水、跌落后仍保持；充电盒通常不防水。",
+      "practical_meaning": "运动场景要区分汗水/雨水/冲洗，并看厂商对耳机和盒分别的说明；未知不要当成防水。",
+      "applicable_conditions": "有明确 IP 声明且说明测试条件的产品。",
+      "limitations": "本批次多数产品未找到官方 IP 说明。",
+      "sources": [
+        "sci-iec-60529"
+      ],
+      "calculation_rule": null,
+      "status": "standard_reference"
+    },
+    {
+      "knowledge_id": "k-bt-codec",
+      "attribute": "connection",
+      "title": "蓝牙版本、编码、多点与生态",
+      "trigger_condition": "用户跨 iOS/Android/Windows/macOS 或同时连接多设备时",
+      "definition": "蓝牙版本描述核心规范版本；实际可用编码（SBC/AAC/LDAC/aptX/LC3 等）需要耳机和发送端同时支持。多点连接、自动切换和生态弹窗是额外功能，不由版本号自动保证。",
+      "conclusion": "‘蓝牙 6.0’不等于所有新功能都可用；跨生态时要把编码、配对、切换和 App 支持分开核实。",
+      "practical_meaning": "先确认用户设备与目标编码，再确认多点/自动切换；只写版本号不足以判断兼容性。",
+      "applicable_conditions": "无线蓝牙产品；有线/2.4G 接收器产品另算。",
+      "limitations": "本批次只记录到版本和部分编码，未逐设备实测。",
+      "sources": [
+        "sci-bluetooth-core-6"
+      ],
+      "calculation_rule": null,
+      "status": "standard_reference"
+    },
+    {
+      "knowledge_id": "k-sound-driver",
+      "attribute": "sound",
+      "title": "单元尺寸、频响与音质不是一回事",
+      "trigger_condition": "用户用‘单元越大/频响越宽’判断音质时",
+      "definition": "音质与调音目标、频响平衡、失真、佩戴密封、编码和录音制作都有关；单元直径和频响范围只是规格，不能单独推出听感优劣。",
+      "conclusion": "不要把单元尺寸或 Hi-Res 标志当成音质排名；需要看可比频响/独立听音证据和用户偏好。",
+      "practical_meaning": "把‘低频多/人声近/高频亮’等调音描述与参数分开；没有独立测量时只做规格记录。",
+      "applicable_conditions": "所有耳机；入耳式的密封还会改变实际频响。",
+      "limitations": "本批次没有统一测量条件下的频响曲线。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "k-mic-count",
+      "attribute": "microphone",
+      "title": "麦克风数量不等于通话质量",
+      "trigger_condition": "用户经常在噪杂环境通话时",
+      "definition": "通话质量取决于麦克风信噪比、阵列/波束成形、降噪算法、风噪处理、编码和网络条件；数量只是硬件线索。",
+      "conclusion": "更多麦克风可能有助于 beamforming/降噪，但不能单独推出通话更清晰；风噪和对方设备也会影响。",
+      "practical_meaning": "看是否有通话降噪/抗风噪说明和可复核体验；不要把 ‘6 麦’ 直接当通话评分。",
+      "applicable_conditions": "带麦克风的无线耳机；通话还受手机网络影响。",
+      "limitations": "本批次没有标准录音样本。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "k-transparency-safety",
+      "attribute": "transparency",
+      "title": "通透/开放与环境安全",
+      "trigger_condition": "用户跑步、骑行、过马路或需要听到环境声时",
+      "definition": "通透模式用麦克风拾取外界声并回放；开放式/耳夹式依靠结构让外界声自然进入。两者都不等于对交通危险的安全保证。",
+      "conclusion": "环境声可理解性受风噪、音量、延迟和方向感影响；不能仅凭‘通透模式’承诺交通安全。",
+      "practical_meaning": "把通透/开放当作辅助感知，不替代观察；运动场景要单独看稳定性和防护。",
+      "applicable_conditions": "具备通透模式或开放结构的耳机。",
+      "limitations": "本批次缺少通透延迟/自然度的可比测试。",
+      "sources": [],
+      "calculation_rule": null,
+      "status": "logic_only"
+    },
+    {
+      "knowledge_id": "fork-02-sound",
+      "attribute": "sound",
+      "title": "单元直径能说明音质吗？",
+      "trigger_condition": "按单元大小比较音质时",
+      "definition": "频响描述不同频率下的输出随频率的变化。",
+      "conclusion": "单元直径不能单独确定频响或听感。",
+      "practical_meaning": "先对齐测量设备、佩戴位置、音量基准和工作模式，再看重复测量的波动。",
+      "applicable_conditions": "同一测量系统、相同补偿方式及可复现的佩戴条件。",
+      "limitations": "白皮书示例为头戴耳机，不能据此给耳塞定阈值。",
+      "sources": [
+        {
+          "source_id": "s01",
+          "title": "GRAS 耳模拟器白皮书 · 重复测量",
+          "url": "https://www.grasacoustics.com/fileadmin-gras/Industries/Audiology/Ear_simulators___couplers/43BB_Whitepaper.pdf#page=10",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "calculation_rule": "条件不齐则标记不可直接比较，不按直径排序。",
+      "status": "source_backed"
+    },
+    {
+      "knowledge_id": "fork-02-transparency",
+      "attribute": "transparency",
+      "title": "能听到环境音，为什么仍需留意交通？",
+      "trigger_condition": "比较开放佩戴与通透模式时",
+      "definition": "通透模式让外界声音进入，开放式描述佩戴结构。",
+      "conclusion": "两者都不能保证听清每一个警示声或准确判断来向。",
+      "practical_meaning": "过街时暂停播放，观察周围，不依赖模式名称判断安全。",
+      "applicable_conditions": "同时存在媒体播放和环境提示声。",
+      "limitations": "官方文档说明功能原理，未量化交通风险。",
+      "sources": [
+        {
+          "source_id": "s02",
+          "title": "Apple 支持 · 主动降噪和通透模式",
+          "url": "https://support.apple.com/zh-cn/108918",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "calculation_rule": "分列结构与模式，不计算交通安全等级。",
+      "status": "source_backed"
+    },
+    {
+      "knowledge_id": "fork-02-call",
+      "attribute": "call",
+      "title": "麦克风多，通话就更清楚吗？",
+      "trigger_condition": "按麦克风数量比较通话时",
+      "definition": "波束成形通过组合多个麦克风信号增强方向选择性。信噪比描述目标语音与噪声的相对强弱。",
+      "conclusion": "空间选择性可能改善信噪比，数量本身不能说明风噪表现。",
+      "practical_meaning": "对比相同说话音量、距离、风向与风速下的对端录音。",
+      "applicable_conditions": "目标语音和干扰的空间条件可比较。",
+      "limitations": "阵列原理不能证明某型号采用特定算法或得到特定提升。",
+      "sources": [
+        {
+          "source_id": "s03",
+          "title": "Microsoft Research · 麦克风阵列波束成形与空间选择性",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Tashev_BeamformerSensistivity_SAER_05.pdf#page=2",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "calculation_rule": "缺同场景录音时只展示麦克风配置。",
+      "status": "source_backed"
+    },
+    {
+      "knowledge_id": "fork-02-charging",
+      "attribute": "charging",
+      "title": "充耳机和充盒要分开看",
+      "trigger_condition": "比较短时补电或携带负担时",
+      "definition": "盒充耳机、空盒有线充满和短时补电是不同过程。",
+      "conclusion": "出门补电看耳机补电耗时，随身负担看含盒尺寸与整机重量。",
+      "practical_meaning": "明确还剩多少时间、盒内电量是否足够，分开查看相关指标。",
+      "applicable_conditions": "起始电量、供电方式和测试条件已知。",
+      "limitations": "示例仅用于区分口径，无法由快充数据线性外推完全充满时间。",
+      "sources": [
+        {
+          "source_id": "s04",
+          "title": "华为 FreeClip 规格 · 耳机及空盒充电时间",
+          "url": "https://consumer.huawei.com/cn/headphones/freeclip/specs/",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "calculation_rule": "只比较同一充电对象和方式。尺寸与重量分列，不合成分数。",
+      "status": "logic_only"
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+{
+  "edifier-x3-air": {
+    "file": "/products/edifier-x3-air.jpg",
+    "source": "https://dcdv.zol.com.cn/939/9399206.html",
+    "image": "https://doc-fd.zol-img.com.cn/t_s800x800/g7/M00/04/03/ChMkLGSIKpeIe5SuAABie8xf72oAARPuwP7uxMAAGKT857.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "honor-earbuds-x7": {
+    "file": "/products/honor-earbuds-x7.jpg",
+    "source": "bing:荣耀 Earbuds X7 耳机",
+    "image": "https://img.alicdn.com/imgextra/i4/2276391907/O1CN01zs9JLe1PxSHl4gQT6_!!2276391907.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "huawei-freebuds-se-3": {
+    "file": "/products/huawei-freebuds-se-3.jpg",
+    "source": "bing:华为 FreeBuds SE 3 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/00/0C/ChMkK2etJaiIUvWJAAEljcpJ-DcAAo40gHRJqkAASWl701.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "b-9783d9cb": {
+    "file": "/products/b-9783d9cb.jpg",
+    "source": "bing:绿联 S8 耳机",
+    "image": "https://img10.360buyimg.com/n1/s720x720_jfs/t1/243319/8/36214/92407/68f763dfF0179f255/87091eec817d17b4.jpg",
+    "size": [
+      720,
+      720
+    ]
+  },
+  "b-b431e0f0": {
+    "file": "/products/b-b431e0f0.jpg",
+    "source": "https://detail.zol.com.cn/2178/2177222/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/273_800x800/804/ce3qmCfgFOCV2.png",
+    "size": [
+      711,
+      533
+    ]
+  },
+  "b-5a200f02": {
+    "file": "/products/b-5a200f02.jpg",
+    "source": "https://g.pconline.com.cn/best/yuanchuang/31113267.html",
+    "image": "http://img4.pconline.com.cn/pconline/images/best/20260525/51179749.jpg?x-oss-process=image/crop,x_833,y_0,w_3966,h_3967",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "b-b36a257a": {
+    "file": "/products/b-b36a257a.jpg",
+    "source": "https://detail.zol.com.cn/2179/2178642/param.shtml",
+    "image": "https://2d.zol-img.com.cn/product/276_800x800/667/cenUMBF7embX6.png",
+    "size": [
+      711,
+      533
+    ]
+  },
+  "b-5ec35195": {
+    "file": "/products/b-5ec35195.jpg",
+    "source": "https://jd.zol.com.cn/1262/12627697.html",
+    "image": "https://doc-fd.zol-img.com.cn/t_s800x800/g8/M00/00/0C/ChMkLWrW34uIUkr_AAJK0Wk2-lAAAKCTQIFBYcAAkrp021.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-3a33cf26": {
+    "file": "/products/b-3a33cf26.jpg",
+    "source": "https://detail.zol.com.cn/2122/2121026/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/271_800x800/738/ceNeJxaSTban.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-3f30bb08": {
+    "file": "/products/b-3f30bb08.jpg",
+    "source": "bing:漫步者 FitBuds Turbo 耳机",
+    "image": "https://img-s.msn.cn/tenant/amp/entityid/AA268Eh3.img?w=600&h=452&m=6",
+    "size": [
+      600,
+      452
+    ]
+  },
+  "b-f196759d": {
+    "file": "/products/b-f196759d.jpg",
+    "source": "https://detail.zol.com.cn/2142/2141407/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/273_800x800/384/cecQaVJtHrEw2.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-03ad2b5c": {
+    "file": "/products/b-03ad2b5c.jpg",
+    "source": "https://detail.zol.com.cn/2144/2143087/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/273_800x800/804/ce3qmCfgFOCV2.png",
+    "size": [
+      711,
+      533
+    ]
+  },
+  "b-47515264": {
+    "file": "/products/b-47515264.jpg",
+    "source": "https://detail.zol.com.cn/2124/2123865/param.shtml",
+    "image": "https://2f.zol-img.com.cn/product/271_800x800/667/cemgeBuzJtgBY.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-6456a304": {
+    "file": "/products/b-6456a304.jpg",
+    "source": "bing:索尼 LinkBuds Clip 耳机",
+    "image": "https://changiairport.scene7.com/is/image/changiairport/mp00841660-1-sony-1770777026930?$2x$",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "b-98fff9ab": {
+    "file": "/products/b-98fff9ab.jpg",
+    "source": "https://detail.zol.com.cn/1497/1496579/param.shtml",
+    "image": "https://2f.zol-img.com.cn/product/256_800x800/603/ce1vQ3PgFp2.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-3e0be31d": {
+    "file": "/products/b-3e0be31d.jpg",
+    "source": "https://detail.zol.com.cn/2132/2131515/param.shtml",
+    "image": "https://2d.zol-img.com.cn/product/272_800x800/503/ce8w5rgvi66Sk.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-3f7a0b7e": {
+    "file": "/products/b-3f7a0b7e.jpg",
+    "source": "https://detail.zol.com.cn/2153/2152359/param.shtml",
+    "image": "https://2f.zol-img.com.cn/product/274_800x800/253/ceg0cDaFhLfxY.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-bf5780c4": {
+    "file": "/products/b-bf5780c4.jpg",
+    "source": "https://detail.zol.com.cn/1795/1794828/param.shtml",
+    "image": "https://2a.zol-img.com.cn/product/273_800x800/518/ceiJ3mmwB4iO6.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-73116d28": {
+    "file": "/products/b-73116d28.jpg",
+    "source": "https://detail.zol.com.cn/2149/2148490/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/274_800x800/566/ceT5TGCM9H8dA.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-d8c0b0f3": {
+    "file": "/products/b-d8c0b0f3.jpg",
+    "source": "https://detail.zol.com.cn/2122/2121979/param.shtml",
+    "image": "https://2b.zol-img.com.cn/product/271_800x800/467/cezqdEjszS2AE.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "redmi-buds-6-pro": {
+    "file": "/products/redmi-buds-6-pro.jpg",
+    "source": "https://www.52audio.com/archives/220583.html",
+    "image": "https://www.52audio.com/uploads/2026/09/19/dljberf1fisxanw50b.jpg",
+    "size": [
+      884,
+      900
+    ]
+  },
+  "oppo-enco-air4-pro": {
+    "file": "/products/oppo-enco-air4-pro.jpg",
+    "source": "https://www.52audio.com/archives/230253.html",
+    "image": "https://www.52audio.com/uploads/2026/09/19/dljberf1fisxanw50b.jpg",
+    "size": [
+      884,
+      900
+    ]
+  },
+  "edifier-lolli-pro-5": {
+    "file": "/products/edifier-lolli-pro-5.jpg",
+    "source": "https://detail.zol.com.cn/2142/2141407/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/273_800x800/384/cecQaVJtHrEw2.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "qcy-melobuds-pro": {
+    "file": "/products/qcy-melobuds-pro.jpg",
+    "source": "https://www.52audio.com/archives/205038.html",
+    "image": "https://www.52audio.com/uploads/2026/09/19/dljberf1fisxanw50b.jpg",
+    "size": [
+      884,
+      900
+    ]
+  },
+  "xise-a-res2": {
+    "file": "/products/xise-a-res2.jpg",
+    "source": "https://best.pconline.com.cn/yuanchuang/31122131.html",
+    "image": "https://q4.itc.cn/images01/20261203/b4647a7cd4ed421ea264d39458cad840.png",
+    "size": [
+      900,
+      518
+    ]
+  },
+  "huawei-freebuds-6i": {
+    "file": "/products/huawei-freebuds-6i.jpg",
+    "source": "http://shop.dixintong.com/products-21884-2789.html",
+    "image": "http://img.dixintong.com/InUpImg/ProImg/2025-06-26/250626183926955733.jpg",
+    "size": [
+      750,
+      750
+    ]
+  },
+  "nanka-thor": {
+    "file": "/products/nanka-thor.jpg",
+    "source": "bing:南卡 Thor 耳机",
+    "image": "https://pic2.zhimg.com/v2-e1a45dd84a974099409b97dc0f0bec87_r.jpg",
+    "size": [
+      900,
+      675
+    ]
+  },
+  "ugreen-x8": {
+    "file": "/products/ugreen-x8.jpg",
+    "source": "https://www.ithome.com/0/944/347.htm",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/426910/6/4927/90917/69f00fdbFfea0c7fd/00833203202914b6.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "1more-q21": {
+    "file": "/products/1more-q21.jpg",
+    "source": "https://article.pchome.net/content-2182939-1.html",
+    "image": "https://img-cms.pchome.net/article/1k9/3e/37/smb1d6-197u.png",
+    "size": [
+      718,
+      586
+    ]
+  },
+  "oppo-enco-x4": {
+    "file": "/products/oppo-enco-x4.jpg",
+    "source": "https://digital.cnmo.com/news/819151.html",
+    "image": "https://img.cnmo.com/2397_600x2000/2396725.png",
+    "size": [
+      600,
+      330
+    ]
+  },
+  "b-3831700d": {
+    "file": "/products/b-3831700d.jpg",
+    "source": "https://www.qcy.com.cn/lang-cn/newsview/2745.html",
+    "image": "https://www.qcy.com.cn/html/phone/images/cn.png",
+    "size": [
+      610,
+      400
+    ]
+  },
+  "b-fb4f0ff0": {
+    "file": "/products/b-fb4f0ff0.jpg",
+    "source": "https://detail.zol.com.cn/1293/1292562/param.shtml",
+    "image": "https://2d.zol-img.com.cn/product/221_800x800/447/ceUqxAVhOd5ic.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-ff80b51c": {
+    "file": "/products/b-ff80b51c.jpg",
+    "source": "https://detail.zol.com.cn/2129/2128376/param.shtml",
+    "image": "https://2a.zol-img.com.cn/product/272_800x800/512/ceqs8hY45vAMs.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-69c5ae49": {
+    "file": "/products/b-69c5ae49.jpg",
+    "source": "bing:声阔 AeroClip 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g8/M00/02/0B/ChMkLWhXocSIHY0mAARzWhrOqo0AAAK5wAFU9oABHNy476.png",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "b-1551b8b4": {
+    "file": "/products/b-1551b8b4.jpg",
+    "source": "bing:漫步者 Comfo Clip 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/0C/09/ChMkK2fpOUmIOOxGAAFjLM3DdUAAAqnZgH381IAAWNE506.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "b-1ca06bfa": {
+    "file": "/products/b-1ca06bfa.jpg",
+    "source": "https://jd.zol.com.cn/1230/12305826.html",
+    "image": "https://doc-fd.zol-img.com.cn/t_s800x800/g8/M00/06/03/ChMkLWp6ThaIPfs4AAI9c3Av-IEAAJYTwErjFQAAj2L855.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-c73db9cd": {
+    "file": "/products/b-c73db9cd.jpg",
+    "source": "bing:漫步者 FitClip Ultra 耳机",
+    "image": "https://zhongces3.sina.com.cn/product/20251025/8cf15a0aebdb70e7651115b413c6689e.jpeg",
+    "size": [
+      720,
+      540
+    ]
+  },
+  "b-1c137850": {
+    "file": "/products/b-1c137850.jpg",
+    "source": "https://ai.zol.com.cn/984/9841894.html",
+    "image": "https://doc-fd.zol-img.com.cn/t_s800x800/g8/M00/07/07/ChMkLWsLZmeIQ8qmAACnw-GSjoUAAKc1QIxvEEAAKfb823.jpg",
+    "size": [
+      550,
+      412
+    ]
+  },
+  "b-5c308938": {
+    "file": "/products/b-5c308938.jpg",
+    "source": "https://detail.zol.com.cn/2153/2152139/param.shtml",
+    "image": "https://2a.zol-img.com.cn/product/274_800x800/268/ceHJytc9ROpxw.png",
+    "size": [
+      700,
+      525
+    ]
+  },
+  "b-2b538a69": {
+    "file": "/products/b-2b538a69.jpg",
+    "source": "https://detail.zol.com.cn/2122/2121075/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/271_800x800/106/cete1FPjF7DrY.png",
+    "size": [
+      688,
+      516
+    ]
+  },
+  "b-3103addc": {
+    "file": "/products/b-3103addc.jpg",
+    "source": "https://detail.zol.com.cn/2167/2166979/param.shtml",
+    "image": "https://2e.zol-img.com.cn/product/275_800x800/234/ceo9GOxS0wWew.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-87647c34": {
+    "file": "/products/b-87647c34.jpg",
+    "source": "bing:漫步者 Auro Clip 耳机",
+    "image": "https://img.alicdn.com/imgextra/i4/1973812126/O1CN019G5aL51RZl99Bw9ja_!!1973812126.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "b-91a13994": {
+    "file": "/products/b-91a13994.jpg",
+    "source": "bing:漫步者 Lolli Clip 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/289256/1/16830/43075/68678286F6fefc7dd/19e6ec054219d37d.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "b-b6a6dced": {
+    "file": "/products/b-b6a6dced.jpg",
+    "source": "bing:科大讯飞 Air2 耳机",
+    "image": "https://img14.360buyimg.com/n1/s720x720_jfs/t1/342989/18/11638/130875/68ea0546F7a88268d/ac7d3d9d94b0e067.jpg",
+    "size": [
+      720,
+      720
+    ]
+  },
+  "b-0acbeeca": {
+    "file": "/products/b-0acbeeca.jpg",
+    "source": "bing:三星 Buds Pro 耳机",
+    "image": "https://n.sinaimg.cn/sinakd20210120ac/577/w1287h890/20210120/508c-khxeamv9100070.png",
+    "size": [
+      900,
+      622
+    ]
+  },
+  "b-3f352438": {
+    "file": "/products/b-3f352438.jpg",
+    "source": "https://detail.zol.com.cn/2150/2149965/param.shtml",
+    "image": "https://2d.zol-img.com.cn/product/274_800x800/121/cei9YdZclg2g.jpg",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-ac0450b4": {
+    "file": "/products/b-ac0450b4.jpg",
+    "source": "https://detail.zol.com.cn/2131/2130653/param.shtml",
+    "image": "https://2f.zol-img.com.cn/product/272_800x800/451/cebJWk4dAShac.png",
+    "size": [
+      800,
+      600
+    ]
+  },
+  "b-70539892": {
+    "file": "/products/b-70539892.jpg",
+    "source": "https://detail.zol.com.cn/2005/2004278/param.shtml",
+    "image": "https://2d.zol-img.com.cn/product/262_800x800/421/ce7NWOR8q8mZ.png",
+    "size": [
+      711,
+      533
+    ]
+  },
+  "sony-linkbuds-open": {
+    "file": "/products/sony-linkbuds-open.jpg",
+    "source": "bing:索尼 LinkBuds Open 耳机",
+    "image": "http://k.sinaimg.cn/n/sinakd20241206s/266/w640h426/20241206/1f97-3dbea47b8787b994d7f8fa1d759459f2.jpg/w700d1q75cms.jpg",
+    "size": [
+      640,
+      426
+    ]
+  },
+  "sony-linkbuds-fit": {
+    "file": "/products/sony-linkbuds-fit.jpg",
+    "source": "bing:索尼 LinkBuds Fit 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/05/0A/ChMkK2cskomIJMBmAABb1of5YtcAAlWrAH6iT0AAFvu364.jpg",
+    "size": [
+      900,
+      675
+    ]
+  },
+  "bose-qc-ultra-earbuds": {
+    "file": "/products/bose-qc-ultra-earbuds.jpg",
+    "source": "bing:Bose QuietComfort Ultra Earbuds 耳机",
+    "image": "https://dspaceaudio.vn/wp-content/uploads/2025/07/ultra-earbuds-gen-2-0019.webp",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "jbl-tour-pro-3": {
+    "file": "/products/jbl-tour-pro-3.jpg",
+    "source": "bing:JBL Tour Pro 3 耳机",
+    "image": "https://imgcache.dealmoon.com/thumbimg.dealmoon.com/us2502/dealmoon/f3d/caa/115/2ca2e40eb84db9bb2e6601ax535x535x39.jpg_480_0_3_2147.jpg",
+    "size": [
+      480,
+      480
+    ]
+  },
+  "nothing-ear-open": {
+    "file": "/products/nothing-ear-open.jpg",
+    "source": "bing:Nothing Ear (open) 耳机",
+    "image": "https://n.sinaimg.cn/spider20240924/200/w900h900/20240924/84aa-f7e70b881b02712cd04a66fc46d11bd5.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "nothing-ear-a": {
+    "file": "/products/nothing-ear-a.jpg",
+    "source": "bing:Nothing Ear (a) 耳机",
+    "image": "https://q1.itc.cn/q_70/images03/20240419/e3177b2e762340d6907e8652dfbb53e9.png",
+    "size": [
+      714,
+      776
+    ]
+  },
+  "samsung-buds3-pro": {
+    "file": "/products/samsung-buds3-pro.jpg",
+    "source": "bing:三星 Galaxy Buds3 Pro 耳机",
+    "image": "https://pic1.zhimg.com/v2-07d2c562e705a6c4b476ac7ab8f7fede_r.jpg",
+    "size": [
+      900,
+      600
+    ]
+  },
+  "google-pixel-buds-pro-2": {
+    "file": "/products/google-pixel-buds-pro-2.jpg",
+    "source": "bing:Google Pixel Buds Pro 2 耳机",
+    "image": "https://soyacincau.com/wp-content/uploads/2024/08/240814-google-pixel-buds-pro-2-05.jpg",
+    "size": [
+      900,
+      504
+    ]
+  },
+  "soundcore-liberty-4-nc": {
+    "file": "/products/soundcore-liberty-4-nc.jpg",
+    "source": "bing:soundcore Liberty 4 NC 耳机",
+    "image": "https://img.pchome.com.tw/cs/items/DYAQ0AA900GJFCK/000001_1734947457.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "soundcore-aerofit-2": {
+    "file": "/products/soundcore-aerofit-2.jpg",
+    "source": "bing:soundcore AeroFit 2 耳机",
+    "image": "https://www.soundcore.com.tw/cdn/shop/files/soundcore-aerofit2-listing-05.jpg?v=1779785798&width=1646",
+    "size": [
+      720,
+      900
+    ]
+  },
+  "shokz-openfit-2": {
+    "file": "/products/shokz-openfit-2.jpg",
+    "source": "bing:韶音 OpenFit 2 耳机",
+    "image": "https://img.shokz.com.cn/assets/img/OpenFit2/OpenFit2_white.png",
+    "size": [
+      600,
+      600
+    ]
+  },
+  "shokz-openrun-pro-2": {
+    "file": "/products/shokz-openrun-pro-2.jpg",
+    "source": "bing:韶音 OpenRun Pro 2 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/89691/19/49780/15837/66bc50aaF34870d30/e3fb80810fc8fe09.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "cleer-arc-3": {
+    "file": "/products/cleer-arc-3.jpg",
+    "source": "bing:Cleer ARC 3 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/90495/4/45747/29508/66cfe311Fda9c246e/9731c0a571fed924.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "oladance-ows-pro": {
+    "file": "/products/oladance-ows-pro.jpg",
+    "source": "bing:Oladance OWS Pro 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/0E/08/ChMkK2biNbKIO8iEAADaxkrwLA0AAi6ogGDsrkAANre511.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "sennheiser-momentum-tw4": {
+    "file": "/products/sennheiser-momentum-tw4.jpg",
+    "source": "bing:森海塞尔 MOMENTUM True Wireless 4 耳机",
+    "image": "https://pic3.zhimg.com/v2-5c0635e369c7a7ca370dca3e3e9f46c4_1440w.jpg",
+    "size": [
+      900,
+      600
+    ]
+  },
+  "technics-eah-az100": {
+    "file": "/products/technics-eah-az100.jpg",
+    "source": "bing:Technics EAH-AZ100 耳机",
+    "image": "https://technics-cn.cn/static/upload/image/20250108/1736315083142708.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "soundpeats-air5-pro": {
+    "file": "/products/soundpeats-air5-pro.jpg",
+    "source": "bing:SoundPEATS Air5 Pro 耳机",
+    "image": "https://soundpeats.com.tw/images/1752555663813.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "earfun-air-pro-4": {
+    "file": "/products/earfun-air-pro-4.jpg",
+    "source": "bing:EarFun Air Pro 4 耳机",
+    "image": "https://img.shoplineapp.com/media/image_clips/66b0d9eca11ba7001cfd8d97/original.jpg?1722866155",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "huawei-freebuds-6": {
+    "file": "/products/huawei-freebuds-6.jpg",
+    "source": "bing:华为 FreeBuds 6 耳机",
+    "image": "https://img-s.msn.cn/tenant/amp/entityid/AA2iMPpy.img?w=600&h=450&m=6",
+    "size": [
+      600,
+      450
+    ]
+  },
+  "vivo-tws-4": {
+    "file": "/products/vivo-tws-4.jpg",
+    "source": "bing:vivo TWS 4 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/234053/10/12819/184794/66022e25F3c69a4ac/54b3debfe7c0f414.png",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "airpods-4": {
+    "file": "/products/airpods-4.jpg",
+    "source": "bing:苹果 AirPods 4 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/0D/01/ChMkK2bfVW-IRgLxAACaNGit11MAAi01AL1vC0AAJpM719.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "sony-wf1000xm5": {
+    "file": "/products/sony-wf1000xm5.jpg",
+    "source": "bing:索尼 WF-1000XM5 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s640x2000/g7/M00/0F/0C/ChMkLGVOshuIHEqQAADn0AaY2T0AAW9XwOgvzcAAOfo324.jpg",
+    "size": [
+      640,
+      640
+    ]
+  },
+  "sony-wfc710n": {
+    "file": "/products/sony-wfc710n.jpg",
+    "source": "bing:索尼 WF-C710N 耳机",
+    "image": "https://n.sinaimg.cn/spider20250507/0/w800h800/20250507/2e5a-0738a2ed53e940d1a274d5555f82d053.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "bose-ultra-open": {
+    "file": "/products/bose-ultra-open.jpg",
+    "source": "bing:Bose Ultra Open Earbuds 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s640x2000/g7/M00/0C/09/ChMkK2XQvKqIMPbFAAObvCRejSUAAazaACx428AA5vU266.jpg",
+    "size": [
+      640,
+      480
+    ]
+  },
+  "beats-fit-pro": {
+    "file": "/products/beats-fit-pro.jpg",
+    "source": "bing:Beats Fit Pro 耳机",
+    "image": "https://static.leiphone.com/uploads/new/article/pic/202111/6180a206b775d.jpg?watermark/1/image/aHR0cHM6Ly93d3cuaWdhbzcuY29tL3Jlc1dlYi9pbWFnZXMvc2h1aXlpbjEucG5n/dissolve/80/gravity/South/dx/20/dy/20",
+    "size": [
+      900,
+      409
+    ]
+  },
+  "jbl-live-beam-3": {
+    "file": "/products/jbl-live-beam-3.jpg",
+    "source": "bing:JBL Live Beam 3 耳机",
+    "image": "https://img.alicdn.com/imgextra/i1/2215050965/O1CN01SaKmMp1J01KCqK3FE_!!4611686018427387605-0-item_pic.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "samsung-buds2-pro": {
+    "file": "/products/samsung-buds2-pro.jpg",
+    "source": "bing:三星 Galaxy Buds2 Pro 耳机",
+    "image": "https://m.360buyimg.com/mobilecms/s750x750_jfs/t1/125563/35/27312/50150/6370b837Eed98c1f4/ea7a56a6501807a3.jpg!q80.dpg",
+    "size": [
+      750,
+      750
+    ]
+  },
+  "soundcore-c30i": {
+    "file": "/products/soundcore-c30i.jpg",
+    "source": "bing:Anker Soundcore C30i 耳机",
+    "image": "https://down-id.img.susercontent.com/file/id-11134207-7r98u-lz9yz289ve3k26",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "shokz-openfit-air": {
+    "file": "/products/shokz-openfit-air.jpg",
+    "source": "bing:韶音 OpenFit Air 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g7/M00/04/0E/ChMkLGdxImOIUQN1AAH_O8V4H78AAnTZACMl0IAAf9T893.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "cleer-arc-5": {
+    "file": "/products/cleer-arc-5.jpg",
+    "source": "bing:Cleer ARC 5 耳机",
+    "image": "http://s.laoyaoba.com/jwImg/1417650451866.4924.png",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "oladance-ows-2": {
+    "file": "/products/oladance-ows-2.jpg",
+    "source": "bing:Oladance OWS 2 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s640x2000/g7/M00/00/01/ChMkK2Wy3kuIdD9OAADerOyndLQAAaBiwI1pOcAAN7E985.jpg",
+    "size": [
+      640,
+      640
+    ]
+  },
+  "huawei-freebuds-pro-4": {
+    "file": "/products/huawei-freebuds-pro-4.jpg",
+    "source": "bing:华为 FreeBuds Pro 4 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/148392/33/48794/40439/67442e79F21c8e4d7/4ec6907f29c3ac36.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "xiaomi-buds-5": {
+    "file": "/products/xiaomi-buds-5.jpg",
+    "source": "bing:小米 Buds 5 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g8/M00/08/08/ChMkLWjdH7-IDR1AAAG5e-069EAAAEjAAP0Ys4AAbmT656.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "oppo-enco-free4": {
+    "file": "/products/oppo-enco-free4.jpg",
+    "source": "bing:OPPO Enco Free4 耳机",
+    "image": "https://msecfs.opposhop.cn/commons-media-picture/GOODS/20250323/2900d0251916f3f96c455ce64cbda2be-1803417064.png?_w_=1440&_h_=1440&x-oss-process=image%2Fresize%2Cm_mfit%2Climit_1%2Cw_1440%2Ch_1440",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "vivo-tws-5": {
+    "file": "/products/vivo-tws-5.jpg",
+    "source": "bing:vivo TWS 5 耳机",
+    "image": "https://doc-fd.zol-img.com.cn/t_s2000x2000/g8/M00/00/08/ChMkLWjtAcqIM22oAACEIX02dSsAAFC9wN1NLoAAIQ5990.jpg",
+    "size": [
+      900,
+      675
+    ]
+  },
+  "sennheiser-accentum-tw": {
+    "file": "/products/sennheiser-accentum-tw.jpg",
+    "source": "bing:森海塞尔 Accentum True Wireless 耳机",
+    "image": "https://down-tw.img.susercontent.com/file/tw-11134207-7r98q-lxm0d8d4u2wg7e",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "technics-az80": {
+    "file": "/products/technics-az80.jpg",
+    "source": "bing:Technics EAH-AZ80 耳机",
+    "image": "https://img.pchome.com.tw/cs/items/DYAQ04A900GCVA4/000001_1732845726.jpg",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "1more-evo": {
+    "file": "/products/1more-evo.jpg",
+    "source": "bing:万魔 1MORE EVO 耳机",
+    "image": "https://pic2.zhimg.com/v2-ff49ab3a64c05c5818ba643c61f00331_r.jpg",
+    "size": [
+      900,
+      563
+    ]
+  },
+  "edifier-neobuds-pro-3": {
+    "file": "/products/edifier-neobuds-pro-3.jpg",
+    "source": "bing:漫步者 NeoBuds Pro 3 耳机",
+    "image": "https://img.shoplineapp.com/media/image_clips/68492630bf92de000f8fd9bd/original.jpg?1749624367",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "baseus-bowie-ma10": {
+    "file": "/products/baseus-bowie-ma10.jpg",
+    "source": "bing:倍思 Bowie MA10 耳机",
+    "image": "https://pic4.zhimg.com/v2-23931205ee5b7d85123f93043e270419_r.jpg",
+    "size": [
+      900,
+      601
+    ]
+  },
+  "jbl-tune-beam-2": {
+    "file": "/products/jbl-tune-beam-2.jpg",
+    "source": "bing:JBL Tune Beam 2 耳机",
+    "image": "https://pic1.zhimg.com/v2-3394fb7aff3664eac8f3185469f2cfac_r.jpg",
+    "size": [
+      900,
+      506
+    ]
+  },
+  "nothing-ear-2": {
+    "file": "/products/nothing-ear-2.jpg",
+    "source": "bing:Nothing Ear (2) 耳机",
+    "image": "https://picx.zhimg.com/v2-117d1c00778c6b69979635df1e4ca7de_r.jpg?source=1def8aca",
+    "size": [
+      900,
+      900
+    ]
+  },
+  "qcy-crossky-c30": {
+    "file": "/products/qcy-crossky-c30.jpg",
+    "source": "bing:QCY CrossKy C30 耳机",
+    "image": "https://www.qcy.com.cn/upfile/1738832594562918.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "jbl-soundgear-sense": {
+    "file": "/products/jbl-soundgear-sense.jpg",
+    "source": "bing:JBL Soundgear Sense 耳机",
+    "image": "https://img14.360buyimg.com/pop/jfs/t1/135023/33/40136/222466/64db165cF3f6fb52b/67eb96dcc5ab7abf.png",
+    "size": [
+      800,
+      800
+    ]
+  },
+  "sony-float-run": {
+    "file": "/products/sony-float-run.jpg",
+    "source": "bing:索尼 Float Run 耳机",
+    "image": "https://s3.ifanr.com/wp-content/uploads/2023/02/DSC07292-1024x683.jpg",
+    "size": [
+      900,
+      600
+    ]
+  },
+  "huawei-freebuds-5": {
+    "file": "/products/huawei-freebuds-5.jpg",
+    "source": "bing:华为 FreeBuds 5 耳机",
+    "image": "https://m.360buyimg.com/mobilecms/s750x750_jfs/t1/196174/9/34238/32542/642a2afeFa49100b8/098cfdf20c0a348b.jpg!q80.dpg",
+    "size": [
+      750,
+      750
+    ]
+  },
+  "sony-wh-1000xm5": {
+    "file": "/products/sony-wh-1000xm5.jpg",
+    "source": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm5/wh_1000xm5_s.html",
+    "image": null,
+    "size": [
+      800,
+      800
+    ]
+  },
+  "marshall-major-v": {
+    "file": "/products/marshall-major-v.webp",
+    "source": "https://www.marshall.com/us/en/product/major-v",
+    "image": "https://ec-res.marshall.cn/2/2026/11/3/17936880061954236_1800x1800.png",
+    "size": [
+      535,
+      698
+    ]
+  },
+  "shokz-openrun-air-s803": {
+    "file": "/products/shokz-openrun-air-s803.webp",
+    "source": "https://shokz.com.cn/OpenRunAir",
+    "image": "https://img.shokz.com.cn/assets/img/OpenRunAir/openrunair_black_pc.png",
+    "size": [
+      698,
+      321
+    ]
+  }
+}

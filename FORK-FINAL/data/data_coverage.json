@@ -1,0 +1,2977 @@
+{
+  "summary": {
+    "batch": "catalog-evidence-review",
+    "data_version": "2026-12-06",
+    "selected": 69,
+    "p0_complete": 40,
+    "forms": {
+      "in-ear": 34,
+      "half-in-ear": 7,
+      "clip": 10,
+      "open": 16,
+      "over-ear": 1,
+      "on-ear": 1
+    },
+    "spec_known_total": 792,
+    "spec_unknown_total": 719,
+    "spec_disputed_total": 10,
+    "products_audited": 69,
+    "products_opened_sources": 69,
+    "products_updated": 69,
+    "new_evidence": 435,
+    "newly_known_specs": 220,
+    "new_evidence_by_source_type": {
+      "independent_report": 15,
+      "official": 411,
+      "independent_measurement": 9
+    },
+    "products_without_current_mainland_price": 69,
+    "products_with_core_gaps_besides_price": 10,
+    "products_with_priority_spec_gaps": 43,
+    "previous_review": "expand-02"
+  },
+  "products": [
+    {
+      "id": "edifier-x3-air",
+      "name": "漫步者 X3 Air",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 5,
+      "spec_unknown": 15,
+      "spec_disputed": 3,
+      "evidence_count": 18,
+      "verified_pages_this_review": [
+        "https://cn-oss.edifier.com/Uploads/images/2023/06/20/2023062014244016872422805724.pdf#page=1",
+        "https://cnweb.edifier.com/product/product-629.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "单次听音续航"
+      ],
+      "priority_spec_gaps": [
+        "bluetooth_version",
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "bluetooth_version",
+        "case_weight_g",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "colors",
+        "driver",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "厂商当前页与旧渠道的蓝牙、续航数据口径不同，缺少批次可验证的对应关系。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "huawei-freebuds-se-3",
+      "name": "华为 FreeBuds SE 3",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 12,
+      "spec_disputed": 0,
+      "evidence_count": 17,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "battery_talk_h",
+        "battery_talk_total_h",
+        "charging_interface"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "colors",
+        "frequency_response",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "1more-q21",
+      "name": "万魔 Q21",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 13,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 16,
+      "verified_pages_this_review": [
+        "https://usa.1more.com/products/1more-true-wireless-headphones-q21"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "mic_enc",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "anc_modes",
+        "app_support",
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "colors",
+        "frequency_response",
+        "latency_ms",
+        "transparency_modes",
+        "weight_g",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-9783d9cb",
+      "name": "绿联 S8",
+      "form": "clip",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 6,
+      "spec_unknown": 18,
+      "spec_disputed": 0,
+      "evidence_count": 11,
+      "verified_pages_this_review": [
+        "https://www.lulian.cn/product/1235.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "开主动降噪单次听音续航"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "multipoint",
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "charging_interface",
+        "colors",
+        "frequency_response",
+        "ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "multipoint",
+        "transparency_modes",
+        "weight_g",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "qcy-melobuds-pro",
+      "name": "QCY MeloBuds Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 16,
+      "spec_unknown": 8,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://www.qcy.com/products/qcy-melobuds-pro"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "mic_enc",
+        "microphone_count",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "ip_rating"
+      ],
+      "missing": [
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "colors",
+        "frequency_response",
+        "ip_rating",
+        "weight_g",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-5a200f02",
+      "name": "南卡 OE GT2",
+      "form": "open",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 5,
+      "spec_unknown": 18,
+      "spec_disputed": 0,
+      "evidence_count": 9,
+      "verified_pages_this_review": [
+        "https://nineka.cn/product"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "bluetooth_version"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs",
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "colors",
+        "driver",
+        "frequency_response",
+        "ip_rating",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "honor-earbuds-x7",
+      "name": "荣耀 Earbuds X7",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 8,
+      "spec_unknown": 15,
+      "spec_disputed": 0,
+      "evidence_count": 14,
+      "verified_pages_this_review": [
+        "https://www.honor.com/cn/audio/honor-earbuds-x7/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "battery_single_h",
+        "battery_total_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "codecs",
+        "colors",
+        "driver",
+        "frequency_response",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "oppo-enco-air4-pro",
+      "name": "OPPO Enco Air4 Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 18,
+      "verified_pages_this_review": [
+        "https://www.oppo.com/en/accessories/enco-air4-pro/",
+        "https://www.oppo.com/ph/accessories/enco-air4-pro/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_anc_on_h",
+        "battery_total_anc_on_h",
+        "battery_single_anc_off_h",
+        "battery_total_anc_off_h",
+        "multipoint",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_modes",
+        "app_support",
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "colors",
+        "driver",
+        "frequency_response",
+        "mic_enc",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-ac0450b4",
+      "name": "倍思 MC1 Pro",
+      "form": "clip",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 19,
+      "verified_pages_this_review": [
+        "https://eu.baseus.com/products/bowie-mc1-pro-open-ear-tws-earbuds?sku=A0102504"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "battery_total_h",
+        "multipoint",
+        "codecs",
+        "app_support",
+        "mic_enc",
+        "driver"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "case_weight_g",
+        "colors",
+        "frequency_response",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-1551b8b4",
+      "name": "漫步者 Comfo Clip",
+      "form": "clip",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 7,
+      "spec_unknown": 16,
+      "spec_disputed": 0,
+      "evidence_count": 17,
+      "verified_pages_this_review": [
+        "https://www.edifier.com.cn/news/news-3257.html",
+        "https://www.edifier.com.cn/product/product-specs-744.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "bluetooth_version",
+        "battery_single_h",
+        "weight_g",
+        "battery_total_h",
+        "multipoint"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "case_weight_g",
+        "charge_time_min",
+        "codecs",
+        "colors",
+        "driver",
+        "frequency_response",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-5ec35195",
+      "name": "南卡 ClipE",
+      "form": "clip",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 7,
+      "spec_unknown": 16,
+      "spec_disputed": 0,
+      "evidence_count": 13,
+      "verified_pages_this_review": [
+        "https://nineka.cn/product",
+        "https://zhongce.sina.com.cn/article/view/200624"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "charging_interface"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "charge_time_min",
+        "colors",
+        "driver",
+        "frequency_response",
+        "ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "单耳时长来自上手报道的标称，独立标准放电、国内现货价仍缺。含盒总值的不同公开口径继续分列。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "huawei-freebuds-6i",
+      "name": "华为 FreeBuds 6i",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 24,
+      "spec_unknown": 5,
+      "spec_disputed": 0,
+      "evidence_count": 28,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/headphones/freebuds6i/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "battery_total_anc_on_h",
+        "battery_total_anc_off_h",
+        "charging_interface",
+        "case_ip_rating",
+        "mic_enc",
+        "charging_case_charge_time_min",
+        "weight_g"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_modes",
+        "app_support",
+        "colors",
+        "latency_ms",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "redmi-buds-6-pro",
+      "name": "Redmi Buds 6 Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 17,
+      "spec_unknown": 8,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://www.mi.com/global/product/redmi-buds-6-pro/specs/",
+        "https://www.mi.com/uk/support/faq/details/KA-516443/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "charging_interface",
+        "ip_rating",
+        "multipoint",
+        "app_support",
+        "codecs",
+        "battery_single_anc_on_h",
+        "battery_total_anc_on_h",
+        "battery_talk_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "anc_modes",
+        "charge_time_min",
+        "colors",
+        "frequency_response",
+        "mic_enc",
+        "transparency_modes",
+        "weight_g",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-ff80b51c",
+      "name": "华为 FreeArc",
+      "form": "open",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 13,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 17,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/headphones/freearc/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "battery_talk_total_h",
+        "charging_interface"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "colors",
+        "driver",
+        "frequency_response",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-3f7a0b7e",
+      "name": "小米 Buds6",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 22,
+      "verified_pages_this_review": [
+        "https://www.mi.com/global/product/xiaomi-buds-6/",
+        "https://www.mi.com/global/support/faq/details/KA-703593/",
+        "https://www.mi.com/jp/support/faq/details/KA-704026/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "battery_total_anc_off_h",
+        "charging_interface",
+        "features.anc",
+        "ip_rating",
+        "case_ip_rating",
+        "multipoint"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_talk_h",
+        "charge_time_min",
+        "colors",
+        "driver",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-2b538a69",
+      "name": "华为 FreeClip",
+      "form": "clip",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 12,
+      "spec_disputed": 0,
+      "evidence_count": 16,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/headphones/freeclip/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "case_ip_rating"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "app_support",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "colors",
+        "driver",
+        "frequency_response",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-b6a6dced",
+      "name": "科大讯飞 Air 2 XFVI-E08",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 26,
+      "verified_pages_this_review": [
+        "https://www.52audio.com/archives/238590.html",
+        "https://www.52audio.com/archives/238606.html"
+      ],
+      "updated_fields": [
+        "battery_total_h",
+        "driver",
+        "identity.source_url",
+        "mic_enc",
+        "microphone_count",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "charge_time_min",
+        "latency_ms",
+        "multipoint",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "Air 2 与 Pro 3 已拆分。听音 ANC 目前为有争议；中国大陆当前可购价格和双连仍需明确资料。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-69c5ae49",
+      "name": "声阔 AeroClip A3388",
+      "form": "clip",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 10,
+      "spec_unknown": 9,
+      "spec_disputed": 0,
+      "evidence_count": 25,
+      "verified_pages_this_review": [
+        "https://www.soundcore.com/products/a3388-aeroclip-open-earbuds?variant=45270251667646",
+        "https://www.techradar.com/audio/earbuds-airpods/anker-soundcore-aeroclip-review"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "battery_single_h",
+        "battery_total_h",
+        "multipoint",
+        "microphone_count",
+        "mic_enc",
+        "driver",
+        "form",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "初代独立上手明确无听音 ANC，另有官方通话拾音降噪。当前国内现货价待核。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-c73db9cd",
+      "name": "漫步者 FitClip Ultra",
+      "form": "clip",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://www.edifier.com.cn/product/product-specs-875.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "bluetooth_version",
+        "codecs",
+        "multipoint",
+        "mic_enc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "charge_time_min",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "缺少可核的单耳克重以及听音主动降噪状态。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "b-0acbeeca",
+      "name": "三星 Galaxy Buds Pro unknown",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 15,
+      "spec_unknown": 5,
+      "spec_disputed": 0,
+      "evidence_count": 28,
+      "verified_pages_this_review": [
+        "https://news.samsung.com/uk/meet-galaxy-buds-pro-epic-sound-for-every-moment",
+        "https://www.soundguys.com/samsung-galaxy-buds-pro-review-46564/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "battery_single_anc_on_h",
+        "battery_single_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_talk_h",
+        "anc_modes",
+        "transparency_modes",
+        "wind_noise"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "charge_time_min",
+        "latency_ms",
+        "microphone_count",
+        "multipoint"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-linkbuds-open",
+      "name": "索尼 LinkBuds Open",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 25,
+      "verified_pages_this_review": [
+        "https://electronics.sony.com/audio/headphones/all-headphones/p/wfl910-b?mg=shopping",
+        "https://www.sonystyle.com.cn/products/headphone/linkbuds_open/linkbuds_open_w.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "charging_interface",
+        "app_support",
+        "battery_total_h",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "具备明确形态与功能资料，当前国内可购价未核实；不混入初代 WF-L900。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-linkbuds-fit",
+      "name": "索尼 LinkBuds Fit",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 29,
+      "verified_pages_this_review": [
+        "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-ls910n/specifications",
+        "https://www.soundguys.com/sony-linkbuds-fit-review-127506/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "charging_interface",
+        "transparency_modes",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "bose-qc-ultra-earbuds",
+      "name": "Bose QuietComfort Ultra Earbuds 2023",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 8,
+      "spec_unknown": 15,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://www.bose.com/p/service/bose-quietcomfort-ultra-earbuds/QCUE-HEADPHONEIN-D60E-WW.html",
+        "https://www.soundguys.com/bose-quietcomfort-ultra-earbuds-review-101362/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "codecs",
+        "battery_single_anc_on_h",
+        "multipoint",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "jbl-tour-pro-3",
+      "name": "JBL Tour Pro 3",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 16,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 26,
+      "verified_pages_this_review": [
+        "https://www.jbl.com/TOUR-PRO-3.html/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "ip_rating",
+        "battery_total_anc_off_h",
+        "microphone_count",
+        "app_support",
+        "driver",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "nothing-ear-open",
+      "name": "Nothing Ear (open)",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://checkout.nothing.tech/products/ear-open?jdgm_referral_location=product",
+        "https://support.nothing.tech/hc/en-us/articles/28228815355153-Does-Ear-open-support-ANC"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "codecs",
+        "charging_interface",
+        "case_ip_rating",
+        "multipoint",
+        "mic_enc",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "charge_time_min",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "厂商页面的低延迟模式无标准横测数值；没有核对当期国内无条件报价。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "nothing-ear-a",
+      "name": "Nothing Ear (a)",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 16,
+      "spec_unknown": 7,
+      "spec_disputed": 0,
+      "evidence_count": 26,
+      "verified_pages_this_review": [
+        "https://checkout-us.nothing.tech/products/ear-a"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "bluetooth_version",
+        "weight_g",
+        "case_weight_g",
+        "codecs",
+        "ip_rating",
+        "case_ip_rating",
+        "charging_interface",
+        "anc_max_db",
+        "anc_modes",
+        "transparency_modes"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "battery_single_h",
+        "battery_total_h",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint"
+      ],
+      "notes": "已有 88VIP 历史促销只作条件记录；国内常规价格待核。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "samsung-buds3-pro",
+      "name": "三星 Galaxy Buds3 Pro",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 13,
+      "spec_disputed": 0,
+      "evidence_count": 16,
+      "verified_pages_this_review": [
+        "https://www.samsung.com/pl/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaaeue/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "bluetooth_version"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "学生优惠有适用条件；当前同代 SM-R630 国行普通购买价待核实。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "google-pixel-buds-pro-2",
+      "name": "Google Pixel Buds Pro 2",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 10,
+      "spec_unknown": 12,
+      "spec_disputed": 0,
+      "evidence_count": 19,
+      "verified_pages_this_review": [
+        "https://support.google.com/googlepixelbuds/answer/7544332?hl=en"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "wind_noise",
+        "bluetooth_version"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "海外购的促销、进口版本及保修需单独核对。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "soundcore-liberty-4-nc",
+      "name": "soundcore Liberty 4 NC",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 13,
+      "spec_unknown": 8,
+      "spec_disputed": 1,
+      "evidence_count": 22,
+      "verified_pages_this_review": [
+        "https://us.soundcore.com/products/liberty-4-nc-a3947z11?variant=44244866138302"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_anc_on_h",
+        "battery_single_anc_off_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "anc_max_db",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "soundcore-aerofit-2",
+      "name": "soundcore AeroFit 2",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 13,
+      "spec_disputed": 0,
+      "evidence_count": 19,
+      "verified_pages_this_review": [
+        "https://service.soundcore.com/article-description/soundcore-AeroFit-2-Earbuds-FAQ",
+        "https://www.soundcore.com/uk/products/a3874-aerofit-2-open-earbuds?position=AeroFit+2"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "codecs",
+        "bluetooth_version",
+        "features.anc",
+        "weight_g",
+        "multipoint"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "尚无中国大陆相同 A3874 的无条件当前报价。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "shokz-openfit-2",
+      "name": "韶音 OpenFit 2 T920",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 1,
+      "evidence_count": 24,
+      "verified_pages_this_review": [
+        "https://shokz.com.cn/OpenFit2",
+        "https://shokz.com/pages/faq"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "codecs",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "shokz-openrun-pro-2",
+      "name": "韶音 OpenRun Pro 2 S820",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 12,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 25,
+      "verified_pages_this_review": [
+        "https://shokz.com.cn/OpenRunPro2",
+        "https://shokz.com/pages/faq"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "codecs",
+        "multipoint",
+        "app_support",
+        "charging_interface",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "cleer-arc-3",
+      "name": "Cleer ARC 3",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 11,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://audioxpress.com/article/fresh-from-the-bench-cleer-arc-3-open-wireless-earbuds-with-noise-cancelling",
+        "https://cleeraudio.com/products/arc-3-open-ear-earbuds-black"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "driver",
+        "mic_enc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "已找到带 ANC 版实测。标准版、运动版及 ANC 版不能仅凭 ARC 3 名称合并。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "oladance-ows-pro",
+      "name": "Oladance OWS Pro",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 14,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://prtimes.jp/main/html/rd/p/000000005.000101765.html",
+        "https://www.headphonesty.com/2023/11/review-oladance-ows-pro/",
+        "https://www.prnewswire.com/news-releases/oladance-introduces-ows-pro-301886348.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "battery_single_h",
+        "bluetooth_version",
+        "driver",
+        "ip_rating",
+        "anc_modes"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "已记录 Quiet 专注模式，具体原理、听音 ANC 归类及可比降噪水平待核。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sennheiser-momentum-tw4",
+      "name": "森海塞尔 MOMENTUM True Wireless 4",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 6,
+      "spec_unknown": 15,
+      "spec_disputed": 1,
+      "evidence_count": 17,
+      "verified_pages_this_review": [
+        "https://support.sennheiser-hearing.com/hc/en-dk/articles/37818069144221-MOMENTUM-True-Wireless-4-Specifications"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "battery_total_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs",
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "technics-eah-az100",
+      "name": "Technics EAH-AZ100",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 14,
+      "spec_unknown": 9,
+      "spec_disputed": 0,
+      "evidence_count": 25,
+      "verified_pages_this_review": [
+        "https://jp.technics.com/support/downloads/TWS/oi/sc/sc/5/pages/id_oi01_761.html",
+        "https://www.soundguys.com/sony-wf-1000xm6-vs-technics-eah-az100-flagship-face-off-153090/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "charge_time_min"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "soundpeats-air5-pro",
+      "name": "SoundPEATS Air5 Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 16,
+      "spec_unknown": 7,
+      "spec_disputed": 0,
+      "evidence_count": 24,
+      "verified_pages_this_review": [
+        "https://eu.soundpeats.com/products/air5-pro",
+        "https://www.soundguys.com/soundpeats-air5-pro-review-141870/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "transparency_modes",
+        "anc_modes",
+        "features.transparency",
+        "battery_single_anc_on_measured_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "latency_ms"
+      ],
+      "notes": "已补开 ANC 单次独立实测。品牌标称最长值的 ANC 口径仍未核实。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "earfun-air-pro-4",
+      "name": "EarFun Air Pro 4",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 7,
+      "spec_disputed": 0,
+      "evidence_count": 27,
+      "verified_pages_this_review": [
+        "https://www.myearfun.com/eu/headphones/earfun-air-pro-4-adaptive-anc-true-wireless-earbuds-black",
+        "https://www.soundguys.com/earfun-air-pro-4-review-122469/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "charge_time_min"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g"
+      ],
+      "missing": [
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "mic_enc",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "huawei-freebuds-6",
+      "name": "华为 FreeBuds 6",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 18,
+      "spec_unknown": 6,
+      "spec_disputed": 0,
+      "evidence_count": 28,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/headphones/freebuds6/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "codecs",
+        "case_ip_rating"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "battery_single_h",
+        "battery_total_h",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "vivo-tws-4",
+      "name": "vivo TWS 4",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 17,
+      "spec_unknown": 5,
+      "spec_disputed": 0,
+      "evidence_count": 26,
+      "verified_pages_this_review": [
+        "https://www.vivo.com.cn/vivo/vivotws4"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "wind_noise",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "airpods-4",
+      "name": "苹果 AirPods 4 普通版",
+      "form": "half-in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 14,
+      "spec_disputed": 0,
+      "evidence_count": 23,
+      "verified_pages_this_review": [
+        "https://support.apple.com/zh-cn/121203",
+        "https://www.apple.com.cn/newsroom/2024/09/apple-introduces-all-new-airpods-4-with-industry-defining-audio-and-design/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "charging_interface",
+        "battery_single_h",
+        "battery_total_h",
+        "case_weight_g",
+        "case_ip_rating",
+        "features.anc",
+        "features.transparency",
+        "price_offers"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "已核实普通版功能；启动时仅展示已记录报价，不视为现货成交价。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-wf1000xm5",
+      "name": "索尼 WF-1000XM5",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 13,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 23,
+      "verified_pages_this_review": [
+        "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wf-1000xm5/specifications",
+        "https://www.soundguys.com/sony-wf-1000xm5-vs-apple-airpods-pro-2-95460/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g",
+        "charging_interface",
+        "transparency_modes",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-wfc710n",
+      "name": "索尼 WF-C710N",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 16,
+      "spec_unknown": 7,
+      "spec_disputed": 0,
+      "evidence_count": 24,
+      "verified_pages_this_review": [
+        "https://electronics.sony.com/audio/headphones/all-headphones/p/wfc710n-w"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_total_anc_on_h",
+        "battery_total_anc_off_h",
+        "app_support",
+        "case_ip_rating",
+        "transparency_modes",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_h",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "bose-ultra-open",
+      "name": "Bose Ultra Open Earbuds",
+      "form": "clip",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 7,
+      "spec_unknown": 15,
+      "spec_disputed": 0,
+      "evidence_count": 16,
+      "verified_pages_this_review": [
+        "https://www.bose.com/p/earbuds/bose-ultra-open-earbuds/ULT-HEADPHONEOPN.html?dwvar_ULT-HEADPHONEOPN_color=BLACK"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "features.anc",
+        "form"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "国内原购价记录需核对包件或渠道；不套用第二代量测。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "beats-fit-pro",
+      "name": "Beats Fit Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 23,
+      "verified_pages_this_review": [
+        "https://manuals.plus/m/4ab55582c5a20f405539a97a1e761924936575b94587c1f16afb09ceef4a278d.pdf#page=9",
+        "https://support.apple.com/guide/beats/about-charging-and-playback-time-devc8a939c17/web",
+        "https://www.beatsbydre.com/support/earbuds/beats-fit-pro"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "charging_interface",
+        "app_support",
+        "microphone_count",
+        "transparency_modes",
+        "features.transparency",
+        "battery_total_anc_on_h",
+        "battery_total_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_single_anc_off_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "bluetooth_version",
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_talk_h",
+        "bluetooth_version",
+        "case_ip_rating",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "multipoint"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "jbl-live-beam-3",
+      "name": "JBL Live Beam 3",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 14,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 22,
+      "verified_pages_this_review": [
+        "https://global.jbl.com/wireless-earbuds/LIVEBEAM3.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "app_support",
+        "microphone_count",
+        "battery_total_anc_off_h",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "samsung-buds2-pro",
+      "name": "三星 Galaxy Buds2 Pro",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 10,
+      "spec_disputed": 0,
+      "evidence_count": 19,
+      "verified_pages_this_review": [
+        "https://www.samsung.com/ie/business/audio-sound/galaxy-buds/galaxy-buds2-pro-graphite-sm-r510nzaaeua/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "soundcore-c30i",
+      "name": "Anker Soundcore C30i",
+      "form": "clip",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 7,
+      "spec_unknown": 14,
+      "spec_disputed": 0,
+      "evidence_count": 16,
+      "verified_pages_this_review": [
+        "https://service.soundcore.com/article-description/soundcore-C30i-Ear-Clips-FAQ"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "shokz-openfit-air",
+      "name": "韶音 OpenFit Air",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 11,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://img.shokz.com.cn/static/pdf/OpenFitAir.pdf#page=29",
+        "https://shokz.com.cn/OpenFitAir",
+        "https://shokz.com/pages/faq"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "battery_total_h",
+        "codecs",
+        "ip_rating",
+        "bluetooth_version",
+        "mic_enc",
+        "multipoint",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charging_interface",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "cleer-arc-5",
+      "name": "Cleer ARC 5",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 13,
+      "spec_disputed": 0,
+      "evidence_count": 17,
+      "verified_pages_this_review": [
+        "https://cleeraudio.com/products/arc-5",
+        "https://www.techradar.com/audio/wireless-headphones/cleer-arc-5-review"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "已补型号和佩戴信息，继续保留普通版与 Gaming 的价格及延迟区分。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "oladance-ows-2",
+      "name": "Oladance OWS 2",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 6,
+      "spec_unknown": 15,
+      "spec_disputed": 0,
+      "evidence_count": 15,
+      "verified_pages_this_review": [
+        "https://prtimes.jp/main/html/rd/p/000000005.000101765.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "huawei-freebuds-pro-4",
+      "name": "华为 FreeBuds Pro 4",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 19,
+      "spec_unknown": 8,
+      "spec_disputed": 0,
+      "evidence_count": 26,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/support/content/zh-cn16026156/",
+        "https://consumer.huawei.com/uk/headphones/freebuds-pro-4/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "bluetooth_version",
+        "ip_rating",
+        "case_ip_rating",
+        "case_weight_g",
+        "multipoint",
+        "mic_enc",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_h",
+        "codecs",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "xiaomi-buds-5",
+      "name": "小米 Buds 5",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 10,
+      "spec_unknown": 10,
+      "spec_disputed": 2,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://www.mi.com/global/support/faq/details/KA-231243/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "oppo-enco-free4",
+      "name": "OPPO Enco Free4",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 12,
+      "spec_unknown": 9,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://www.52audio.com/archives/249119.html",
+        "https://www.opposhop.cn/cn/web/products/33454.html?download_app=0"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "ip_rating"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "标准款已按水漾蓝 ETED1 核对。中国大陆现货价尚未核实。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "vivo-tws-5",
+      "name": "vivo TWS 5",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 6,
+      "spec_disputed": 0,
+      "evidence_count": 22,
+      "verified_pages_this_review": [
+        "https://www.vivo.com.cn/vivo/param/vivotws5"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "transparency_modes",
+        "anc_modes",
+        "charging_interface",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sennheiser-accentum-tw",
+      "name": "森海塞尔 Accentum True Wireless",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 8,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://eu.sennheiser-hearing.com/en-it/pages/acc-tw-faq",
+        "https://support.sennheiser-hearing.com/hc/en-cn/articles/37845152498973-ACCENTUM-True-Wireless-Specifications"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "case_weight_g",
+        "battery_total_anc_off_h",
+        "charging_interface",
+        "mic_enc",
+        "multipoint",
+        "app_support",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "technics-az80",
+      "name": "Technics EAH-AZ80",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 14,
+      "spec_disputed": 0,
+      "evidence_count": 15,
+      "verified_pages_this_review": [
+        "https://jp.technics.com/support/downloads/TWS/oi/gb/en/5/pages/id_oi01_1075.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "case_weight_g"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "bluetooth_version",
+        "multipoint",
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "bluetooth_version",
+        "case_ip_rating",
+        "charge_time_min",
+        "ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "1more-evo",
+      "name": "万魔 1MORE EVO",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 15,
+      "spec_unknown": 9,
+      "spec_disputed": 0,
+      "evidence_count": 23,
+      "verified_pages_this_review": [
+        "https://www.1more.com/product/show-887-1.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "app_support",
+        "mic_enc",
+        "microphone_count",
+        "driver",
+        "codecs"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "edifier-neobuds-pro-3",
+      "name": "漫步者 NeoBuds Pro 3",
+      "form": "in-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 7,
+      "spec_unknown": 14,
+      "spec_disputed": 1,
+      "evidence_count": 15,
+      "verified_pages_this_review": [
+        "https://www.edifier.com.cn/product/product-specs-783.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_total_anc_on_h",
+        "battery_total_anc_off_h",
+        "bluetooth_version",
+        "frequency_response"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "multipoint",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "已有预售历史不能证明当前国内可购价格。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "baseus-bowie-ma10",
+      "name": "倍思 Bowie MA10",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 9,
+      "spec_unknown": 12,
+      "spec_disputed": 0,
+      "evidence_count": 15,
+      "verified_pages_this_review": [
+        "https://eu.baseus.com/products/bowie-ma10-tws-wireless-earbuds",
+        "https://www.baseus.com/blogs/content/true-wireless-stereo-tws-earbuds-101"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_total_h",
+        "charging_interface",
+        "multipoint"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "开主动降噪单次听音续航"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "codecs"
+      ],
+      "missing": [
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "未找到明确测试条件的开 ANC 单次音频续航、中国大陆当前可购价格。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "jbl-tune-beam-2",
+      "name": "JBL Tune Beam 2 标准版",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 14,
+      "spec_unknown": 8,
+      "spec_disputed": 0,
+      "evidence_count": 24,
+      "verified_pages_this_review": [
+        "https://global.jbl.com/wireless-earbuds/JBLTBEAM2WHTAM.html"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "app_support",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "nothing-ear-2",
+      "name": "Nothing Ear (2)",
+      "form": "in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 13,
+      "spec_unknown": 9,
+      "spec_disputed": 1,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://checkout-us.nothing.tech/products/ear-2",
+        "https://support.nothing.tech/hc/en-us/articles/13597589628049-What-is-the-battery-life-of-Ear-2"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "charging_interface",
+        "codecs",
+        "multipoint",
+        "case_ip_rating",
+        "app_support",
+        "features.transparency",
+        "battery_talk_total_h"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "bluetooth_version"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_total_h",
+        "bluetooth_version",
+        "charge_time_min",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "qcy-crossky-c30",
+      "name": "QCY CrossKy C30",
+      "form": "clip",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 11,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://www.qcy.com/products/qcy-crossky-c30"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint",
+        "battery_single_h",
+        "battery_total_h",
+        "driver"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "ip_rating"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_talk_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "ip_rating",
+        "latency_ms",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "jbl-soundgear-sense",
+      "name": "JBL Soundgear Sense",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 14,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://www.jbl.com/SOUNDGEAR-SENSE.html",
+        "https://www.test.de/Bluetooth-Kopfhoerer-Test-4378783-detail/CT-113-2023%21IC21776-0304-00/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "battery_single_h",
+        "battery_total_h",
+        "multipoint",
+        "microphone_count",
+        "driver",
+        "form",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "weight_g",
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "charging_interface",
+        "codecs",
+        "latency_ms",
+        "mic_enc",
+        "transparency_modes",
+        "weight_g"
+      ],
+      "notes": "现有目录的冲突形态已按 JBL 原版说明纠正；实际现货价与听音 ANC 需独立核验。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-float-run",
+      "name": "索尼 Float Run",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 13,
+      "spec_disputed": 0,
+      "evidence_count": 20,
+      "verified_pages_this_review": [
+        "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/float-run/specifications"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "weight_g",
+        "battery_single_h",
+        "battery_talk_h",
+        "charging_interface",
+        "codecs",
+        "driver",
+        "form"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格",
+        "听音主动降噪"
+      ],
+      "priority_spec_gaps": [
+        "multipoint"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_anc_off_h",
+        "battery_single_anc_on_h",
+        "battery_total_anc_off_h",
+        "battery_total_anc_on_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "latency_ms",
+        "mic_enc",
+        "microphone_count",
+        "multipoint",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "huawei-freebuds-5",
+      "name": "华为 FreeBuds 5 标准版",
+      "form": "half-in-ear",
+      "pool": "candidate",
+      "p0_complete": true,
+      "spec_known": 10,
+      "spec_unknown": 11,
+      "spec_disputed": 0,
+      "evidence_count": 21,
+      "verified_pages_this_review": [
+        "https://consumer.huawei.com/cn/support/content/zh-cn15946606/",
+        "https://consumer.huawei.com/tw/headphones/freebuds5/specs/"
+      ],
+      "updated_fields": [
+        "identity.source_url",
+        "multipoint"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "codecs"
+      ],
+      "missing": [
+        "anc_max_db",
+        "anc_modes",
+        "battery_single_h",
+        "battery_talk_h",
+        "battery_total_h",
+        "case_ip_rating",
+        "charge_time_min",
+        "codecs",
+        "latency_ms",
+        "microphone_count",
+        "transparency_modes"
+      ],
+      "notes": "",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5",
+      "form": "over-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 8,
+      "spec_unknown": 0,
+      "spec_disputed": 0,
+      "evidence_count": 10,
+      "verified_pages_this_review": [
+        "https://www.sonystyle.com.cn/products/headphone/wh_1000xm5/wh_1000xm5_b.html",
+        "https://www.sonystyle.com.cn/products/headphone/wh_1000xm5_feature.html"
+      ],
+      "updated_fields": [
+        "codecs",
+        "multipoint",
+        "transparency_modes",
+        "driver",
+        "app_support",
+        "features.transparency"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [
+        "ip_rating"
+      ],
+      "missing": [
+        "中国大陆当前可购价格"
+      ],
+      "notes": "国行发售价资料有出处，当前可购价格仍未核实。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "marshall-major-v",
+      "name": "Marshall Major V",
+      "form": "on-ear",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 9,
+      "spec_unknown": 0,
+      "spec_disputed": 0,
+      "evidence_count": 9,
+      "verified_pages_this_review": [
+        "https://www.marshall.com/us/en/product/major-v"
+      ],
+      "updated_fields": [
+        "multipoint",
+        "ip_rating",
+        "codecs",
+        "driver",
+        "charging_interface",
+        "app_support"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "中国大陆当前可购价格"
+      ],
+      "notes": "中国大陆历史首发价仅作对照，现价未核实。",
+      "unresolved_legacy_evidence_ids": []
+    },
+    {
+      "id": "shokz-openrun-air-s803",
+      "name": "韶音 OpenRun Air S803",
+      "form": "open",
+      "pool": "pending",
+      "p0_complete": false,
+      "spec_known": 10,
+      "spec_unknown": 0,
+      "spec_disputed": 0,
+      "evidence_count": 10,
+      "verified_pages_this_review": [
+        "https://shokz.com.cn/OpenRunAir",
+        "https://shokz.com/pages/faq"
+      ],
+      "updated_fields": [
+        "codecs",
+        "multipoint",
+        "microphone_count",
+        "mic_enc",
+        "charge_time_min",
+        "charging_interface",
+        "features.anc"
+      ],
+      "core_gaps": [
+        "中国大陆当前可购价格"
+      ],
+      "priority_spec_gaps": [],
+      "missing": [
+        "中国大陆当前可购价格"
+      ],
+      "notes": "中国大陆验证到的促销为历史活动，当前无条件售价待核实。",
+      "unresolved_legacy_evidence_ids": []
+    }
+  ]
+}

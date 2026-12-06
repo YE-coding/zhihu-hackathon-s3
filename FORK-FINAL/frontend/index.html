@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html data-state="entry" lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>岔口 · FORK 消费决策实验室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f0e7'/%3E%3Cpath d='M16 4v9M16 13 6 27M16 13l10 14' fill='none' stroke='%231c1a18' stroke-width='2'/%3E%3Ccircle cx='16' cy='5' r='2' fill='%23a47735'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/refinement.css" />
+  <link rel="stylesheet" href="/src/fork-final.css" />
+  <link rel="stylesheet" href="/src/workbench.css" />
+</head>
+<body>
+  <div class="site">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="brandHome" class="brand" type="button" aria-label="回到入口">
+          <span class="brand-mark">
+            <svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M14 3v9M14 12L5 25M14 12l9 13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" />
+              <circle cx="14" cy="3" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-copy"><b>岔口 <em>FORK</em></b><small>DECISION RESEARCH UNIT</small></span>
+        </button>
+
+        <nav class="stage-nav" aria-label="决策阶段">
+          <span class="stage-nav-item is-active" data-nav-stage="entry"><i>01</i><b>入口<small>ORIGIN</small></b></span>
+          <span class="stage-nav-line"></span>
+          <span class="stage-nav-item" data-nav-stage="workbench"><i>02</i><b>判断<small>ANALYSIS</small></b></span>
+          <span class="stage-nav-line"></span>
+          <span class="stage-nav-item" data-nav-stage="result"><i>03</i><b>结论<small>RESOLUTION</small></b></span>
+        </nav>
+
+        <div class="topbar-actions">
+          <span id="backendStatusBadge" class="status-pill" title="后端决策引擎状态">连接检查中...</span>
+          <button id="btnRecordDrawer" class="btn-ghost" type="button" aria-haspopup="dialog" aria-controls="recordDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2 5.3M4 5v7h6m2-4v4l3 2"/></svg>记录 <span id="recordCount">0</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <!-- 1. 首页 (Entry View - 参考第3张排布) -->
+      <section id="view-entry" class="view-section is-active">
+        <div class="entry-hero">
+          <p class="eyebrow">FORK / 消费决策支持系统</p>
+          <h1 class="entry-title">把犹豫的事，写下来。</h1>
+          <p class="entry-subtitle">从产生消费念头到形成可解释的购买决策。不堆参数、不强迫成交。</p>
+
+          <form id="entryForm" class="entry-input-wrap">
+            <input
+              id="entryInput"
+              class="entry-input"
+              type="text"
+              placeholder="例如：想买一款 500 元左右通勤降噪耳机，或者输入型号 Sony WF-1000XM5..."
+              autocomplete="off"
+            />
+            <button class="entry-submit" type="submit" aria-label="开始判断">
+              <span>→</span>
+            </button>
+          </form>
+
+          <div id="entryCatalogNote" class="entry-catalog-note">正在读取真实商品库与问题图...</div>
+          <div id="entryDomainNotice" class="domain-notice" hidden></div>
+
+          <!-- 已有品类：耳机 卡片（首屏可见，不需大幅滚动） -->
+          <div class="category-grid">
+            <button id="btnCategoryHeadphone" class="category-card is-available" type="button">
+              <div class="cat-icon">🎧</div>
+              <div class="cat-body">
+                <div class="cat-title-row">
+                  <strong>已有品类：耳机</strong>
+                  <span class="cat-tag">已就绪</span>
+                </div>
+                <p id="headphoneCatDesc" class="cat-desc">覆盖真无线入耳、半入耳、开放耳挂、耳夹等真实在售数据</p>
+              </div>
+              <span class="cat-arrow">进入 →</span>
+            </button>
+
+            <div class="category-card is-disabled" aria-disabled="true">
+              <div class="cat-icon">💻</div>
+              <div class="cat-body">
+                <div class="cat-title-row">
+                  <strong>电脑 / 显示器</strong>
+                  <span class="cat-tag muted">暂未支持</span>
+                </div>
+                <p class="cat-desc">通用决策架构预留品类，当前仅耳机品类可执行真实决策</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 耳机品类入口 (Branch View - 参考第4张 UI 与布局) -->
+      <section id="view-branch" class="view-section" hidden>
+        <div class="branch-container">
+          <header class="branch-header">
+            <button id="btnBackToEntry" class="btn-link" type="button">← 返回首页</button>
+            <h1 class="branch-title">先确认，你现在在哪一步。</h1>
+            <p class="branch-sub">不同起点共用同一套 91 节点决策引擎与全库候选池；预算均会在实质探索前确认。</p>
+          </header>
+
+          <div class="branch-options">
+            <!-- 入口 A：已有想买的产品 -->
+            <div class="branch-card">
+              <div class="branch-badge">入口 A · 快捷对比</div>
+              <h2>我已经有想买的产品</h2>
+              <p>搜索并添加一款或多款型号，立即展示真实商品卡与参考价，跳过冗余动机问答。</p>
+
+              <div class="search-box-wrap">
+                <input id="quickSearchInput" class="search-input" type="text" placeholder="搜索品牌或型号（如 FreeBuds 6i、XM5、AirPods 4）" autocomplete="off" />
+                <div id="quickSearchDropdown" class="search-dropdown" hidden></div>
+              </div>
+
+              <div id="selectedCandidatesList" class="selected-chips"></div>
+              <p id="selectionNotice" class="picker-notice" role="status">可选 1–3 款耳机</p>
+              <p id="startError" class="picker-notice is-error" role="alert" hidden></p>
+
+              <button id="btnStartQuick" class="btn-primary" type="button" disabled>
+                确认候选并开始判断
+              </button>
+            </div>
+
+            <!-- 入口 B：还没想好买什么 -->
+            <div class="branch-card">
+              <div class="branch-badge">入口 B · 需求探索</div>
+              <h2>我还没想好买什么</h2>
+              <p>从「你目前已经拥有耳机了吗？」开始，随有效回答自动发现并排序真实商品。</p>
+              <div class="branch-preview-note">
+                <span>先呈现通用耳机结构拆解，不提前塞入固定旗舰。</span>
+              </div>
+              <button id="btnStartExplore" class="btn-primary" type="button">
+                从现状开始探索 →
+              </button>
+            </div>
+          </div>
+
+          <!-- 少量不同形态耳机结构示例（仅示意，不入库） -->
+          <div class="form-samples">
+            <div class="samples-label">常见耳机形态参考（仅结构示意，不作为正式候选）：</div>
+            <div class="samples-row">
+              <span class="sample-pill">真无线入耳式（被动隔音/ANC）</span>
+              <span class="sample-pill">半入耳 TWS（无耳道压迫）</span>
+              <span class="sample-pill">开放式耳挂（户外感知）</span>
+              <span class="sample-pill">开放式耳夹（轻量稳固）</span>
+              <span class="sample-pill">头戴包耳式 / 骨传导</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 判断工作台 (Workbench View - 第1张结构 + 第2张视觉细节) -->
+      <section id="view-workbench" class="view-section" hidden>
+        <div class="workbench-shell">
+          <!-- 上方：四阶段横向剧情概览（映射 00-10 章节，不是四道题） -->
+          <div class="stage-overview-bar" aria-label="决策阶段概览">
+            <div class="overview-card" data-overview-stage="现状">
+              <span class="ov-step">00–01</span>
+              <strong>现状</strong>
+              <small id="ov-status-现状">进行中</small>
+            </div>
+            <div class="overview-card" data-overview-stage="使用探索">
+              <span class="ov-step">02–07</span>
+              <strong>使用探索（频率与场景）</strong>
+              <small id="ov-status-使用探索">待判断</small>
+            </div>
+            <div class="overview-card" data-overview-stage="痛点与取舍">
+              <span class="ov-step">08–09</span>
+              <strong>痛点与取舍</strong>
+              <small id="ov-status-痛点与取舍">待判断</small>
+            </div>
+            <div class="overview-card" data-overview-stage="结论">
+              <span class="ov-step">10</span>
+              <strong>结论</strong>
+              <small id="ov-status-结论">待结算</small>
+            </div>
+          </div>
+
+          <!-- 状态摘要条 -->
+          <div class="session-meta-bar">
+            <div class="meta-pills" id="confirmedFactsBar">
+              <span class="meta-chip">当前章节：<b id="curChapterBadge">00</b></span>
+              <span class="meta-chip">已答：<b id="answeredCountBadge">0</b></span>
+              <span class="meta-chip" id="poolCountBadge">读取候选中</span>
+              <span class="meta-chip" id="budgetBadge">预算：待确认</span>
+            </div>
+            <div class="meta-actions">
+              <label class="opt-toggle" title="G3 决策效率优化：保守跳过无决策影响的子问题">
+                <input id="toggleConservativeSkip" type="checkbox" />
+                <span>智能跳题 (G3)</span>
+              </label>
+              <button id="btnStepBack" class="btn-ghost btn-sm" type="button" disabled>← 上一步</button>
+            </div>
+          </div>
+
+          <!-- 错误/异常提示条 -->
+          <div id="workbenchErrorBanner" class="error-banner" hidden>
+            <span id="workbenchErrorText"></span>
+            <button id="btnRetryAction" class="btn-ghost btn-sm" type="button">重试</button>
+          </div>
+
+          <div class="decision-workspace">
+            <section id="singleProduct" class="product-heading" hidden></section>
+            <div class="judgment-display">
+            <section id="candidatePanel" class="comparison-panel" aria-labelledby="candidatesPanelTitle">
+              <header class="comparison-heading">
+                <div>
+                  <h2 id="candidatesPanelTitle">本次比较的耳机</h2>
+                  <p id="turnRankReason" class="panel-sub"></p>
+                </div>
+                <span id="rankModeTag" class="workbench-kicker"></span>
+              </header>
+              <div id="stageSummaryBanner" class="stage-summary-banner" hidden></div>
+              <div id="candidateCardsContainer" class="comparison-cards" aria-label="候选排名"></div>
+              <div id="expandCandidatesWrap" class="expand-wrap" hidden>
+                <button id="btnToggleAllCandidates" type="button" aria-controls="candidateCardsContainer" aria-expanded="false">查看更多排名 ↓</button>
+              </div>
+              <details id="candidateSpecsDetails" class="comparison-parameters" hidden>
+                <summary>查看参数对照</summary>
+                <div id="candidateSpecs" class="comparison-specs"></div>
+              </details>
+            </section>
+
+            <section id="structureStage" class="structure-stage" aria-labelledby="structureTitle">
+              <div class="structure-workarea">
+                <header class="structure-heading">
+                  <div><h3 id="structureTitle">耳机三维结构</h3><span id="structureScope"></span></div>
+                  <label id="structureExampleLabel">查看形态 <select id="structureExample" aria-label="查看其他结构示例"></select></label>
+                </header>
+                <div class="structure-photo-pane">
+                  <button id="structurePhotoButton" class="structure-photo-button" type="button" aria-label="展开或收拢三维结构">
+                    <img id="structurePhoto" alt="" hidden>
+                    <span id="structurePhotoFallback"></span>
+                  </button>
+                  <button id="structurePhotoToggle" class="structure-photo-toggle" type="button">− 收拢结构</button>
+                  <p>完整产品对照</p>
+                </div>
+                <div class="structure-model-pane">
+                  <div id="modelHost" class="model-host" aria-hidden="true"></div>
+                  <div id="modelLabels" class="model-labels"></div>
+                  <p id="modelStatus" class="model-status" role="status" hidden></p>
+                </div>
+                <p id="structurePartDetail" class="structure-part-detail" aria-live="polite"></p>
+              </div>
+              <div id="structureControls" class="structure-controls">
+                <button id="structureToggle" type="button" class="structure-toggle">−　收拢结构</button>
+                <label for="structureProgress">拆解进度</label>
+                <input id="structureProgress" type="range" min="0" max="100" value="100">
+                <output id="structurePercent" for="structureProgress">100%</output>
+                <button id="structureAngle" type="button">旋转</button>
+                <button id="structureReplay" type="button">↻ 重播</button>
+              </div>
+            </section>
+            </div>
+            <div id="knowledgePanel" class="knowledge-panel" hidden>
+              <div id="scienceKnowledge" hidden></div>
+              <section id="zhihuKnowledge" aria-label="知乎怎么说" hidden></section>
+            </div>
+
+            <!-- 当前问题 / 冲突 / 两两比较 -->
+          <div class="question-dock" id="questionDock">
+            <div id="questionCard" class="question-card">
+              <div class="q-top-row">
+                <span id="qNodeId" class="q-node-badge">00.01</span>
+                <div class="q-helpers">
+                  <button id="btnWhyAsk" class="btn-link btn-sm" type="button">为什么问这个？</button>
+                  <button id="btnCustomNote" class="btn-link btn-sm" type="button">补充说明</button>
+                </div>
+              </div>
+              <div class="question-prompt-column">
+                <h2 id="qPromptText" class="q-prompt">正在加载问题…</h2>
+                <div id="qWhyBox" class="q-why-box" hidden></div>
+              </div>
+
+              <!-- 动态输入区（YES/NO、金额、型号搜索、单选、文本、两两比较、冲突） -->
+              <div id="qControlArea" class="q-control-area"></div>
+
+              <!-- 自由补充输入抽屉 -->
+              <div id="customNoteBox" class="custom-note-box" hidden>
+                <input id="customNoteInput" class="search-input" type="text" placeholder="输入特殊情况说明（不会直接绕过硬约束确认）" />
+                <button id="btnSubmitCustomNote" class="btn-ghost btn-sm" type="button">记录</button>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 最终结论页 (Result View) -->
+      <section id="view-result" class="view-section" hidden>
+        <div class="result-shell" id="resultContainer"></div>
+      </section>
+    </main>
+
+    <!-- 眨眼转场层 (复用 huang 眨眼转场机制) -->
+    <div id="pageTransition" class="page-transition" aria-hidden="true">
+      <div class="pt-curtain">
+        <div class="pt-inner">
+          <span id="opsPhase" class="pt-phase">PHASE 02</span>
+          <strong id="opsTitle" class="pt-title">判断工作台</strong>
+          <small id="opsMeta" class="pt-meta">01 入口 → 03 判断</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 历史记录与证据抽屉 -->
+    <dialog id="recordDrawer" class="record-drawer" aria-labelledby="recordTitle">
+      <div class="record-inner">
+        <header>
+          <h2 id="recordTitle">决策记录</h2>
+          <button id="btnCloseDrawer" class="btn-ghost btn-sm" type="button" autofocus>关闭</button>
+        </header>
+        <div id="drawerBody" class="record-body"></div>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

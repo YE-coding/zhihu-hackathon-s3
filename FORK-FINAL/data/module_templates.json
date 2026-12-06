@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "note": "Material 七张拆解图与形态映射清单。保留原图完整不破坏，使用非破坏性高亮区域标注部件。",
+  "templates": [
+    {
+      "template_id": "tpl-generic-tws",
+      "form": "generic",
+      "label": "真无线与主流耳机通用结构示意",
+      "image": "/api/assets/material/三类主流耳机结构爆炸示意图-2.png",
+      "modules": {
+        "acoustic": { "label": "发声单元与声学腔体", "box": [18, 22, 28, 28] },
+        "noise": { "label": "主动降噪与麦克风阵列", "box": [52, 18, 28, 24] },
+        "microphone": { "label": "通话麦克风与防风网", "box": [52, 44, 26, 22] },
+        "battery": { "label": "电池与电源管理", "box": [20, 56, 28, 26] },
+        "connection": { "label": "蓝牙主控与天线", "box": [48, 68, 28, 22] },
+        "fit": { "label": "耳塞套与佩戴接触面", "box": [12, 34, 24, 24] },
+        "shell": { "label": "外壳与声学密封结构", "box": [36, 36, 28, 26] },
+        "case": { "label": "充电收纳盒", "box": [66, 56, 26, 30] }
+      }
+    },
+    {
+      "template_id": "tpl-in-ear",
+      "form": "in-ear",
+      "label": "真无线入耳式结构拆解图",
+      "image": "/api/assets/material/真无线耳机结构拆解图-8.png",
+      "modules": {
+        "acoustic": { "label": "动圈/动铁发声单元", "box": [22, 24, 26, 26] },
+        "noise": { "label": "前馈/反馈降噪麦克风", "box": [54, 20, 26, 22] },
+        "microphone": { "label": "通话拾音麦克风", "box": [56, 46, 24, 20] },
+        "battery": { "label": "扣式/软包电池", "box": [24, 56, 26, 24] },
+        "connection": { "label": "蓝牙SoC与LDS天线", "box": [48, 66, 26, 22] },
+        "fit": { "label": "硅胶耳塞套与导管", "box": [10, 32, 22, 24] },
+        "shell": { "label": "声学前腔与泄压孔", "box": [36, 36, 26, 24] },
+        "case": { "label": "充电盒与触点", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-half-in-ear",
+      "form": "half-in-ear",
+      "label": "半入耳式 TWS 耳机结构拆解图",
+      "image": "/api/assets/material/半入耳式TWS耳机结构拆解图-9.png",
+      "modules": {
+        "acoustic": { "label": "大尺寸动圈单元", "box": [20, 24, 26, 26] },
+        "noise": { "label": "半开放降噪麦克风", "box": [54, 22, 26, 22] },
+        "microphone": { "label": "耳柄通话麦克风", "box": [56, 48, 24, 22] },
+        "battery": { "label": "耳柄圆柱电池", "box": [24, 58, 24, 26] },
+        "connection": { "label": "主控板与蓝牙天线", "box": [48, 66, 26, 22] },
+        "fit": { "label": "半入耳贴合曲面", "box": [12, 32, 22, 24] },
+        "shell": { "label": "调音泄气孔与外壳", "box": [36, 36, 26, 24] },
+        "case": { "label": "便携充电盒", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-open",
+      "form": "open",
+      "label": "开放式耳挂耳机结构拆解图",
+      "image": "/api/assets/material/开放式耳挂耳机结构拆解图-10.png",
+      "modules": {
+        "acoustic": { "label": "定向声场发声单元", "box": [20, 26, 28, 26] },
+        "noise": { "label": "防漏音定向声学孔", "box": [50, 22, 28, 22] },
+        "microphone": { "label": "通话降噪麦克风", "box": [54, 46, 26, 22] },
+        "battery": { "label": "耳挂配重电池", "box": [22, 56, 26, 26] },
+        "connection": { "label": "蓝牙模块与主控", "box": [48, 66, 26, 22] },
+        "fit": { "label": "柔性钛丝耳挂", "box": [12, 34, 24, 28] },
+        "shell": { "label": "亲肤硅胶外壳", "box": [36, 36, 26, 24] },
+        "case": { "label": "扁平充电收纳盒", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-clip",
+      "form": "clip",
+      "label": "开放式耳夹耳机结构拆解图",
+      "image": "/api/assets/material/开放式耳夹耳机结构拆解图-11.png",
+      "modules": {
+        "acoustic": { "label": "前腔发声球", "box": [20, 26, 26, 26] },
+        "noise": { "label": "逆声场防漏音开孔", "box": [52, 22, 26, 22] },
+        "microphone": { "label": "双麦通话阵列", "box": [54, 46, 24, 22] },
+        "battery": { "label": "耳背配重电池豆", "box": [22, 56, 26, 24] },
+        "connection": { "label": "主控芯片与天线", "box": [48, 66, 26, 22] },
+        "fit": { "label": "C形弹性夹持桥", "box": [34, 34, 24, 26] },
+        "shell": { "label": "轻量化外壳", "box": [14, 36, 22, 24] },
+        "case": { "label": "鹅卵石充电盒", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-over-ear",
+      "form": "over-ear",
+      "label": "包耳式头戴耳机结构拆解图",
+      "image": "/api/assets/material/包耳式耳机结构拆解图.png",
+      "modules": {
+        "acoustic": { "label": "大口径动圈/平板单元", "box": [22, 26, 28, 28] },
+        "noise": { "label": "多麦混合降噪系统", "box": [54, 22, 26, 24] },
+        "microphone": { "label": "波束成形通话麦", "box": [54, 48, 26, 22] },
+        "battery": { "label": "大容量锂电池", "box": [24, 58, 26, 24] },
+        "connection": { "label": "蓝牙/有线双模接口", "box": [48, 68, 26, 22] },
+        "fit": { "label": "记忆海绵耳垫与头梁", "box": [10, 20, 24, 40] },
+        "shell": { "label": "封闭式耳罩腔体", "box": [36, 36, 26, 26] },
+        "case": { "label": "便携收纳包/折叠铰链", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-on-ear",
+      "form": "on-ear",
+      "label": "压耳式无线耳机结构拆解图",
+      "image": "/api/assets/material/压耳式无线耳机结构拆解图-6.png",
+      "modules": {
+        "acoustic": { "label": "压耳动圈单元", "box": [22, 26, 26, 26] },
+        "noise": { "label": "降噪拾音单元", "box": [54, 22, 26, 22] },
+        "microphone": { "label": "通话麦克风", "box": [54, 48, 24, 22] },
+        "battery": { "label": "耳罩内置电池", "box": [24, 58, 24, 24] },
+        "connection": { "label": "蓝牙/USB-C接口", "box": [48, 68, 26, 22] },
+        "fit": { "label": "轻量头梁与压耳垫", "box": [12, 24, 24, 34] },
+        "shell": { "label": "旋转折叠外壳", "box": [36, 36, 26, 24] },
+        "case": { "label": "折叠收纳", "box": [68, 56, 24, 28] }
+      }
+    },
+    {
+      "template_id": "tpl-bone",
+      "form": "bone",
+      "label": "骨传导耳机结构拆解图",
+      "image": "/api/assets/material/骨传导耳机结构拆解图-1.png",
+      "modules": {
+        "acoustic": { "label": "骨传导振子换能器", "box": [18, 26, 28, 26] },
+        "noise": { "label": "防漏音/环境声保留", "box": [52, 22, 26, 22] },
+        "microphone": { "label": "双硅麦抗风噪", "box": [54, 46, 24, 22] },
+        "battery": { "label": "后挂平衡电池仓", "box": [24, 58, 26, 24] },
+        "connection": { "label": "蓝牙芯片与磁吸触点", "box": [48, 66, 26, 22] },
+        "fit": { "label": "钛合金记忆后挂", "box": [12, 34, 24, 30] },
+        "shell": { "label": "IP68 全密封硅胶机身", "box": [36, 36, 26, 24] },
+        "case": { "label": "便携收纳", "box": [68, 56, 24, 28] }
+      }
+    }
+  ]
+}

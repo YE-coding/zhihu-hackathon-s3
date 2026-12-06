@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --prefix frontend",
+  "buildCommand": "npm run build --prefix frontend && node scripts/copy-catalog-assets.mjs",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{assets/**,frontend/**,tests/**,docs/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/assets/:file*", "destination": "/catalog-assets/:file*" },
+    { "source": "/api/:route*", "destination": "/api/index?__fork_route=:route*" }
+  ]
+}

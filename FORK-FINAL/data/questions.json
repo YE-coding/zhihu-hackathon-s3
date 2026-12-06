@@ -1,0 +1,3029 @@
+{
+  "version": "1.0-draft",
+  "status": "product_consensus_plus_proposed_implementation",
+  "entry": "00.01",
+  "quick_entry": "01.02",
+  "early_finish": "08.01",
+  "terminal": "10.01",
+  "notes": [
+    "YES/NO 为主，型号/预算/设备等必要结构化输入例外。",
+    "skip_next 不执行 on.no 的任何更新；未知不得等同否定。",
+    "信号增量为可调工程默认值，不是科学测量或用户已确认权重。",
+    "guard 中 equals:null 表示字段缺失或未知。",
+    "chapter 08/09 动态生成节点，定义见开发规范。"
+  ],
+  "nodes": [
+    {
+      "id": "00.01",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你目前已经拥有耳机了吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.02",
+          "set": [
+            {
+              "path": "facts.has_current",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.05",
+          "set": [
+            {
+              "path": "facts.has_current",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.05",
+      "notes": "NO 后进入 00.05，识别损坏/丢失的替换型用户。"
+    },
+    {
+      "id": "00.02",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "原来的耳机还能正常使用吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.03",
+          "set": [
+            {
+              "path": "facts.old_working",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.10",
+          "set": [
+            {
+              "path": "facts.old_working",
+              "value": false
+            },
+            {
+              "path": "motivation.primary",
+              "value": "replacement"
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.10"
+    },
+    {
+      "id": "00.03",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "现在的耳机是否存在明显影响使用体验的问题？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.20",
+          "set": [
+            {
+              "path": "facts.old_pain",
+              "value": true
+            },
+            {
+              "path": "motivation.primary",
+              "value": "upgrade"
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.04",
+          "set": [
+            {
+              "path": "facts.old_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.04"
+    },
+    {
+      "id": "00.04",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你最近是否出现了新的耳机使用需求？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.30",
+          "set": [
+            {
+              "path": "facts.new_use",
+              "value": true
+            },
+            {
+              "path": "motivation.primary",
+              "value": "addition"
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.40",
+          "set": [
+            {
+              "path": "facts.new_use",
+              "value": false
+            },
+            {
+              "path": "motivation.primary",
+              "value": "desire"
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.40"
+    },
+    {
+      "id": "00.05",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你以前购买或使用过耳机，且这次是为了替换已损坏或丢失的耳机吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.10",
+          "set": [
+            {
+              "path": "facts.replacing_lost",
+              "value": true
+            },
+            {
+              "path": "motivation.primary",
+              "value": "replacement"
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.06",
+          "set": [
+            {
+              "path": "facts.replacing_lost",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.06"
+    },
+    {
+      "id": "00.06",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你已经有明确的使用需求了吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.30",
+          "set": [
+            {
+              "path": "facts.clear_use",
+              "value": true
+            },
+            {
+              "path": "motivation.primary",
+              "value": "addition"
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.40",
+          "set": [
+            {
+              "path": "facts.clear_use",
+              "value": false
+            },
+            {
+              "path": "motivation.primary",
+              "value": "desire"
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.40"
+    },
+    {
+      "id": "00.10",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你对原来耳机的使用体验整体满意吗？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.11",
+          "set": [
+            {
+              "path": "facts.old_satisfied",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.12",
+          "set": [
+            {
+              "path": "facts.old_satisfied",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.12"
+    },
+    {
+      "id": "00.11",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你希望新耳机保持原来的佩戴形式吗？",
+      "critical": false,
+      "attributes": [
+        "form"
+      ],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.13",
+          "set": [
+            {
+              "path": "facts.keep_form",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.12",
+          "set": [
+            {
+              "path": "facts.keep_form",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.12"
+    },
+    {
+      "id": "00.13",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你希望新耳机在某些方面有所提升吗？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.12",
+          "set": [
+            {
+              "path": "facts.want_upgrade",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.want_upgrade",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.01"
+    },
+    {
+      "id": "00.12",
+      "chapter": "00",
+      "kind": "text",
+      "question": "原来的耳机有哪些让你满意或不满意的地方？",
+      "field": "motivation.context",
+      "next": "01.01",
+      "skip_next": "01.01",
+      "critical": false,
+      "attributes": [],
+      "notes": "可跳过；只用于提取需求，不将旧耳机作为候选。"
+    },
+    {
+      "id": "00.20",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "现有耳机的问题是否频繁影响日常使用？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.21",
+          "set": [
+            {
+              "path": "facts.pain_frequent",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.21",
+          "set": [
+            {
+              "path": "facts.pain_frequent",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.21"
+    },
+    {
+      "id": "00.21",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "问题是否与佩戴体验有关？",
+      "critical": false,
+      "attributes": [
+        "comfort",
+        "form"
+      ],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.22",
+          "set": [
+            {
+              "path": "facts.pain_comfort",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 2
+          }
+        },
+        "no": {
+          "next": "00.22",
+          "set": [
+            {
+              "path": "facts.pain_comfort",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.22"
+    },
+    {
+      "id": "00.22",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "问题是否与你听到的声音或外界噪音有关？",
+      "critical": false,
+      "attributes": [
+        "sound",
+        "anc"
+      ],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.23",
+          "set": [
+            {
+              "path": "facts.pain_audio",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.23",
+          "set": [
+            {
+              "path": "facts.pain_audio",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.23"
+    },
+    {
+      "id": "00.23",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "问题是否与续航或连接有关？",
+      "critical": false,
+      "attributes": [
+        "battery",
+        "connection"
+      ],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.12",
+          "set": [
+            {
+              "path": "facts.pain_power_connection",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.pain_power_connection",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.01"
+    },
+    {
+      "id": "00.30",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你是否会在多个不同场景中使用新耳机？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.31",
+          "set": [
+            {
+              "path": "facts.multi_scene",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.multi_scene",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.01"
+    },
+    {
+      "id": "00.31",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你希望一副耳机覆盖这些使用场景吗？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.one_for_all",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.one_for_all",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.01"
+    },
+    {
+      "id": "00.40",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "你是否因为看到某款耳机的宣传或推荐而产生购买念头？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.41",
+          "set": [
+            {
+              "path": "facts.marketing_trigger",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.42",
+          "set": [
+            {
+              "path": "facts.marketing_trigger",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.42"
+    },
+    {
+      "id": "00.41",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "是否有某项新功能吸引了你？",
+      "critical": false,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "00.43",
+          "set": [
+            {
+              "path": "facts.feature_trigger",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "00.42",
+          "set": [
+            {
+              "path": "facts.feature_trigger",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "00.42"
+    },
+    {
+      "id": "00.43",
+      "chapter": "00",
+      "kind": "text",
+      "question": "是哪项功能吸引了你？",
+      "field": "motivation.attractive_feature",
+      "next": "00.42",
+      "skip_next": "00.42",
+      "critical": false,
+      "attributes": []
+    },
+    {
+      "id": "00.42",
+      "chapter": "00",
+      "kind": "boolean",
+      "question": "外观、品牌或设计是否是吸引你的主要原因？",
+      "critical": false,
+      "attributes": [
+        "design"
+      ],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.design_trigger",
+              "value": true
+            }
+          ],
+          "signals": {
+            "design": 1
+          }
+        },
+        "no": {
+          "next": "01.01",
+          "set": [
+            {
+              "path": "facts.design_trigger",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.01"
+    },
+    {
+      "id": "01.01",
+      "chapter": "01",
+      "kind": "boolean",
+      "question": "你已经有心仪的候选耳机了吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "01.02",
+          "set": [
+            {
+              "path": "facts.has_candidates",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.03",
+          "set": [
+            {
+              "path": "facts.has_candidates",
+              "value": false
+            },
+            {
+              "path": "entry.mode",
+              "value": "explore"
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.03"
+    },
+    {
+      "id": "01.02",
+      "chapter": "01",
+      "kind": "product_input",
+      "question": "输入你考虑的耳机型号，可以添加多款。",
+      "field": "candidate.user_ids",
+      "next": "01.03",
+      "skip_next": "01.03",
+      "critical": true,
+      "attributes": [],
+      "notes": "支持搜索/消歧；单品或多品卡片立即展示；不得凭空匹配型号。"
+    },
+    {
+      "id": "01.03",
+      "chapter": "01",
+      "kind": "boolean",
+      "question": "你已经有明确的购买预算了吗？",
+      "critical": true,
+      "attributes": [],
+      "highlight_module": null,
+      "on": {
+        "yes": {
+          "next": "01.04",
+          "set": [
+            {
+              "path": "facts.budget_known",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "01.05",
+          "set": [
+            {
+              "path": "facts.budget_known",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "01.05"
+    },
+    {
+      "id": "01.04",
+      "chapter": "01",
+      "kind": "money",
+      "question": "请输入预算上限（元）。",
+      "field": "budget.max",
+      "next": "02.01",
+      "skip_next": "02.01",
+      "critical": true,
+      "attributes": [],
+      "notes": "默认硬上限，需用户明确授权才可修改。"
+    },
+    {
+      "id": "01.05",
+      "chapter": "01",
+      "kind": "money",
+      "question": "请选择一个你能接受的最高价格，或输入其他金额。",
+      "field": "budget.max",
+      "next": "02.01",
+      "skip_next": "02.01",
+      "critical": true,
+      "attributes": [],
+      "notes": "先展示有来源的市场价格分布；不要自行猜测价格上限。"
+    },
+    {
+      "id": "02.01",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你主要使用手机连接耳机吗？",
+      "critical": true,
+      "attributes": [
+        "compatibility"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "02.02",
+          "set": [
+            {
+              "path": "facts.phone_primary",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "02.03",
+          "set": [
+            {
+              "path": "facts.phone_primary",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "02.03"
+    },
+    {
+      "id": "02.02",
+      "chapter": "02",
+      "kind": "choice",
+      "question": "主要连接的手机系统是什么？",
+      "field": "devices.primary",
+      "next": "02.04",
+      "skip_next": "02.04",
+      "critical": true,
+      "attributes": [],
+      "options": [
+        "ios",
+        "android",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "02.03",
+      "chapter": "02",
+      "kind": "choice",
+      "question": "主要连接哪类设备？",
+      "field": "devices.primary",
+      "next": "02.04",
+      "skip_next": "02.04",
+      "critical": true,
+      "attributes": [],
+      "options": [
+        "computer",
+        "console",
+        "player",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "02.04",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你经常在多台设备之间切换耳机吗？",
+      "critical": false,
+      "attributes": [
+        "connection",
+        "compatibility"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "02.05",
+          "set": [
+            {
+              "path": "facts.multi_device",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 2
+          }
+        },
+        "no": {
+          "next": "02.06",
+          "set": [
+            {
+              "path": "facts.multi_device",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "02.06"
+    },
+    {
+      "id": "02.05",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你希望切换设备时无需手动重新配对吗？",
+      "critical": false,
+      "attributes": [
+        "connection"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "02.06",
+          "set": [
+            {
+              "path": "facts.easy_switch",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 2
+          }
+        },
+        "no": {
+          "next": "02.06",
+          "set": [
+            {
+              "path": "facts.easy_switch",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "02.06"
+    },
+    {
+      "id": "02.06",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你希望使用时不受线材限制吗？",
+      "critical": false,
+      "attributes": [
+        "wireless"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "02.07",
+          "set": [
+            {
+              "path": "facts.wireless_preferred",
+              "value": true
+            }
+          ],
+          "signals": {
+            "wireless": 2
+          }
+        },
+        "no": {
+          "next": "02.07",
+          "set": [
+            {
+              "path": "facts.wireless_preferred",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "02.07"
+    },
+    {
+      "id": "02.07",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你是否有必须通过有线连接耳机的设备？",
+      "critical": false,
+      "attributes": [
+        "compatibility"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "02.08",
+          "set": [
+            {
+              "path": "facts.wired_required",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "02.09",
+          "set": [
+            {
+              "path": "facts.wired_required",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "02.09",
+      "notes": "YES 触发接口确认；只有确认必需后才成为硬约束。"
+    },
+    {
+      "id": "02.08",
+      "chapter": "02",
+      "kind": "choice",
+      "question": "请选择必需的连接接口。",
+      "field": "constraints.required_interface",
+      "next": "02.09",
+      "skip_next": "02.09",
+      "critical": true,
+      "attributes": [],
+      "options": [
+        "3.5mm",
+        "usb_c",
+        "lightning",
+        "other",
+        "unknown"
+      ]
+    },
+    {
+      "id": "02.09",
+      "chapter": "02",
+      "kind": "boolean",
+      "question": "你曾因连接中断或不稳定而感到困扰吗？",
+      "critical": false,
+      "attributes": [
+        "connection"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "03.01",
+          "set": [
+            {
+              "path": "facts.connection_pain",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 2
+          }
+        },
+        "no": {
+          "next": "03.01",
+          "set": [
+            {
+              "path": "facts.connection_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.01",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "03.01",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你已经有明确偏好的耳机佩戴形式了吗？",
+      "critical": false,
+      "attributes": [
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.02",
+          "set": [
+            {
+              "path": "facts.form_preferred",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "03.03",
+          "set": [
+            {
+              "path": "facts.form_preferred",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.03"
+    },
+    {
+      "id": "03.02",
+      "chapter": "03",
+      "kind": "choice",
+      "question": "请选择你偏好的佩戴形式。",
+      "field": "preferences.form",
+      "next": "03.03",
+      "skip_next": "03.03",
+      "critical": true,
+      "attributes": [],
+      "options": [
+        "in_ear",
+        "semi_in_ear",
+        "open_hook",
+        "ear_clip",
+        "over_ear",
+        "on_ear",
+        "bone_conduction",
+        "other",
+        "unknown"
+      ],
+      "notes": "偏好不是硬排除；可显示中性形态说明。"
+    },
+    {
+      "id": "03.03",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你能接受耳塞进入耳道吗？",
+      "critical": false,
+      "attributes": [
+        "form",
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.04",
+          "set": [
+            {
+              "path": "facts.accept_in_ear",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "03.05",
+          "set": [
+            {
+              "path": "facts.accept_in_ear",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.05"
+    },
+    {
+      "id": "03.04",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "入耳式耳机是否曾让你感到明显不适？",
+      "critical": false,
+      "attributes": [
+        "comfort",
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.05",
+          "set": [
+            {
+              "path": "facts.in_ear_pain",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 2
+          }
+        },
+        "no": {
+          "next": "03.06",
+          "set": [
+            {
+              "path": "facts.in_ear_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.06",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "03.05",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你完全不能接受入耳式耳机吗？",
+      "critical": false,
+      "attributes": [
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.06",
+          "set": [
+            {
+              "path": "facts.reject_in_ear",
+              "value": true
+            },
+            {
+              "path": "constraints.exclude_in_ear",
+              "value": true
+            }
+          ],
+          "signals": {
+            "non_in_ear": 2
+          }
+        },
+        "no": {
+          "next": "03.06",
+          "set": [
+            {
+              "path": "facts.reject_in_ear",
+              "value": false
+            },
+            {
+              "path": "constraints.exclude_in_ear",
+              "value": false
+            }
+          ],
+          "signals": {
+            "non_in_ear": 1
+          }
+        }
+      },
+      "skip_next": "03.06"
+    },
+    {
+      "id": "03.06",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你能接受耳机包裹整个耳朵吗？",
+      "critical": false,
+      "attributes": [
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.08",
+          "set": [
+            {
+              "path": "facts.accept_over_ear",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "03.07",
+          "set": [
+            {
+              "path": "facts.accept_over_ear",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.07"
+    },
+    {
+      "id": "03.07",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你完全不能接受包耳式头戴耳机吗？",
+      "critical": false,
+      "attributes": [
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.08",
+          "set": [
+            {
+              "path": "facts.reject_over_ear",
+              "value": true
+            },
+            {
+              "path": "constraints.exclude_over_ear",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "03.08",
+          "set": [
+            {
+              "path": "facts.reject_over_ear",
+              "value": false
+            },
+            {
+              "path": "constraints.exclude_over_ear",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.08"
+    },
+    {
+      "id": "03.08",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "佩戴耳机时你是否介意闷热感？",
+      "critical": false,
+      "attributes": [
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.09",
+          "set": [
+            {
+              "path": "facts.heat_sensitive",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 1
+          }
+        },
+        "no": {
+          "next": "03.09",
+          "set": [
+            {
+              "path": "facts.heat_sensitive",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.09"
+    },
+    {
+      "id": "03.09",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你平时经常佩戴眼镜吗？",
+      "critical": false,
+      "attributes": [
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.10",
+          "set": [
+            {
+              "path": "facts.glasses",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "03.10",
+          "set": [
+            {
+              "path": "facts.glasses",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.10"
+    },
+    {
+      "id": "03.10",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你是否介意耳机夹持耳廓？",
+      "critical": false,
+      "attributes": [
+        "form",
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.11",
+          "set": [
+            {
+              "path": "facts.clip_sensitive",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 1
+          }
+        },
+        "no": {
+          "next": "03.11",
+          "set": [
+            {
+              "path": "facts.clip_sensitive",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.11"
+    },
+    {
+      "id": "03.11",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你是否曾因耳机的重量而感到不舒服？",
+      "critical": false,
+      "attributes": [
+        "weight",
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "03.12",
+          "set": [
+            {
+              "path": "facts.weight_pain",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 2,
+            "weight": 2
+          }
+        },
+        "no": {
+          "next": "03.12",
+          "set": [
+            {
+              "path": "facts.weight_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "03.12",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "03.12",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "外观是否会明显影响你的购买决定？",
+      "critical": false,
+      "attributes": [
+        "design"
+      ],
+      "highlight_module": "shell",
+      "on": {
+        "yes": {
+          "next": "03.13",
+          "set": [
+            {
+              "path": "facts.design_matters",
+              "value": true
+            }
+          ],
+          "signals": {
+            "design": 2
+          }
+        },
+        "no": {
+          "next": "04.01",
+          "set": [
+            {
+              "path": "facts.design_matters",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.01"
+    },
+    {
+      "id": "03.13",
+      "chapter": "03",
+      "kind": "boolean",
+      "question": "你希望耳机佩戴时尽可能低调吗？",
+      "critical": false,
+      "attributes": [
+        "design"
+      ],
+      "highlight_module": "shell",
+      "on": {
+        "yes": {
+          "next": "04.01",
+          "set": [
+            {
+              "path": "facts.discreet_design",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "04.01",
+          "set": [
+            {
+              "path": "facts.discreet_design",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.01"
+    },
+    {
+      "id": "04.01",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "外界声音经常干扰你的使用吗？",
+      "critical": false,
+      "attributes": [
+        "anc",
+        "isolation"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.02",
+          "set": [
+            {
+              "path": "facts.noise_disturbance",
+              "value": true
+            }
+          ],
+          "signals": {
+            "anc": 3
+          }
+        },
+        "no": {
+          "next": "04.05",
+          "set": [
+            {
+              "path": "facts.noise_disturbance",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.05"
+    },
+    {
+      "id": "04.02",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "这些噪音主要来自车辆、空调等持续性声音吗？",
+      "critical": false,
+      "attributes": [
+        "anc"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.03",
+          "set": [
+            {
+              "path": "facts.low_noise",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "04.03",
+          "set": [
+            {
+              "path": "facts.low_noise",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.03"
+    },
+    {
+      "id": "04.03",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "周围人的谈话声经常让你感到困扰吗？",
+      "critical": false,
+      "attributes": [
+        "isolation",
+        "anc"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.04",
+          "set": [
+            {
+              "path": "facts.speech_noise",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "04.04",
+          "set": [
+            {
+              "path": "facts.speech_noise",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.04"
+    },
+    {
+      "id": "04.04",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你希望在不播放音乐时也能减少外界噪音吗？",
+      "critical": false,
+      "attributes": [
+        "anc"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.05",
+          "set": [
+            {
+              "path": "facts.silent_anc",
+              "value": true
+            }
+          ],
+          "signals": {
+            "anc": 1
+          }
+        },
+        "no": {
+          "next": "04.05",
+          "set": [
+            {
+              "path": "facts.silent_anc",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.05"
+    },
+    {
+      "id": "04.05",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你需要在使用耳机时留意周围的声音吗？",
+      "critical": false,
+      "attributes": [
+        "awareness"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.06",
+          "set": [
+            {
+              "path": "facts.awareness",
+              "value": true
+            }
+          ],
+          "signals": {
+            "awareness": 3
+          }
+        },
+        "no": {
+          "next": "04.08",
+          "set": [
+            {
+              "path": "facts.awareness",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.08"
+    },
+    {
+      "id": "04.06",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你经常需要临时与身边的人交流吗？",
+      "critical": false,
+      "attributes": [
+        "awareness"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.07",
+          "set": [
+            {
+              "path": "facts.face_talk",
+              "value": true
+            }
+          ],
+          "signals": {
+            "awareness": 1
+          }
+        },
+        "no": {
+          "next": "04.07",
+          "set": [
+            {
+              "path": "facts.face_talk",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.07"
+    },
+    {
+      "id": "04.07",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你希望不摘下耳机就能切换听音状态吗？",
+      "critical": false,
+      "attributes": [
+        "transparency",
+        "awareness"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.08",
+          "set": [
+            {
+              "path": "facts.transparency",
+              "value": true
+            }
+          ],
+          "signals": {
+            "transparency": 2
+          }
+        },
+        "no": {
+          "next": "04.08",
+          "set": [
+            {
+              "path": "facts.transparency",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.08"
+    },
+    {
+      "id": "04.08",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你是否曾因主动降噪而感到不适？",
+      "critical": false,
+      "attributes": [
+        "anc",
+        "comfort"
+      ],
+      "highlight_module": "noise",
+      "on": {
+        "yes": {
+          "next": "04.09",
+          "set": [
+            {
+              "path": "facts.anc_discomfort",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "04.09",
+          "set": [
+            {
+              "path": "facts.anc_discomfort",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "04.09",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "04.09",
+      "chapter": "04",
+      "kind": "boolean",
+      "question": "你是否介意旁人听到耳机播放的声音？",
+      "critical": false,
+      "attributes": [
+        "leakage"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.01",
+          "set": [
+            {
+              "path": "facts.leak_concern",
+              "value": true
+            }
+          ],
+          "signals": {
+            "leakage": 2
+          }
+        },
+        "no": {
+          "next": "05.01",
+          "set": [
+            {
+              "path": "facts.leak_concern",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.01"
+    },
+    {
+      "id": "05.01",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你会专门使用耳机欣赏音乐吗？",
+      "critical": false,
+      "attributes": [
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.02",
+          "set": [
+            {
+              "path": "facts.music",
+              "value": true
+            }
+          ],
+          "signals": {
+            "sound": 3
+          }
+        },
+        "no": {
+          "next": "05.06",
+          "set": [
+            {
+              "path": "facts.music",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.06"
+    },
+    {
+      "id": "05.02",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你对目前听到的音乐音质存在不满意吗？",
+      "critical": false,
+      "attributes": [
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.03",
+          "set": [
+            {
+              "path": "facts.sound_pain",
+              "value": true
+            }
+          ],
+          "signals": {
+            "sound": 2
+          }
+        },
+        "no": {
+          "next": "05.03",
+          "set": [
+            {
+              "path": "facts.sound_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.03",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "05.03",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你比较喜欢具有明显低音冲击力的音乐吗？",
+      "critical": false,
+      "attributes": [
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.04",
+          "set": [
+            {
+              "path": "facts.bass_preference",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "05.04",
+          "set": [
+            {
+              "path": "facts.bass_preference",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.04"
+    },
+    {
+      "id": "05.04",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你希望能够清晰分辨不同乐器和人声吗？",
+      "critical": false,
+      "attributes": [
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.05",
+          "set": [
+            {
+              "path": "facts.detail_preference",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "05.05",
+          "set": [
+            {
+              "path": "facts.detail_preference",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.05"
+    },
+    {
+      "id": "05.05",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你希望能够自行调整耳机的声音风格吗？",
+      "critical": false,
+      "attributes": [
+        "eq",
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.06",
+          "set": [
+            {
+              "path": "facts.eq_preference",
+              "value": true
+            }
+          ],
+          "signals": {
+            "eq": 2
+          }
+        },
+        "no": {
+          "next": "05.06",
+          "set": [
+            {
+              "path": "facts.eq_preference",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.06"
+    },
+    {
+      "id": "05.06",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常使用耳机进行语音交流吗？",
+      "critical": false,
+      "attributes": [
+        "microphone"
+      ],
+      "highlight_module": "microphone",
+      "on": {
+        "yes": {
+          "next": "05.07",
+          "set": [
+            {
+              "path": "facts.calls",
+              "value": true
+            }
+          ],
+          "signals": {
+            "microphone": 3
+          }
+        },
+        "no": {
+          "next": "05.09",
+          "set": [
+            {
+              "path": "facts.calls",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.09"
+    },
+    {
+      "id": "05.07",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常在嘈杂环境中接听电话吗？",
+      "critical": false,
+      "attributes": [
+        "microphone"
+      ],
+      "highlight_module": "microphone",
+      "on": {
+        "yes": {
+          "next": "05.08",
+          "set": [
+            {
+              "path": "facts.noisy_calls",
+              "value": true
+            }
+          ],
+          "signals": {
+            "microphone": 2
+          }
+        },
+        "no": {
+          "next": "05.08",
+          "set": [
+            {
+              "path": "facts.noisy_calls",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.08"
+    },
+    {
+      "id": "05.08",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你会使用耳机参加较长时间的线上会议吗？",
+      "critical": false,
+      "attributes": [
+        "microphone",
+        "battery"
+      ],
+      "highlight_module": "microphone",
+      "on": {
+        "yes": {
+          "next": "05.09",
+          "set": [
+            {
+              "path": "facts.long_calls",
+              "value": true
+            }
+          ],
+          "signals": {
+            "battery": 1
+          }
+        },
+        "no": {
+          "next": "05.09",
+          "set": [
+            {
+              "path": "facts.long_calls",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.09"
+    },
+    {
+      "id": "05.09",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常使用耳机玩游戏吗？",
+      "critical": false,
+      "attributes": [
+        "latency"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "05.10",
+          "set": [
+            {
+              "path": "facts.gaming",
+              "value": true
+            }
+          ],
+          "signals": {
+            "latency": 2
+          }
+        },
+        "no": {
+          "next": "05.12",
+          "set": [
+            {
+              "path": "facts.gaming",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.12"
+    },
+    {
+      "id": "05.10",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "声音延迟会明显影响你的游戏体验吗？",
+      "critical": false,
+      "attributes": [
+        "latency"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "05.11",
+          "set": [
+            {
+              "path": "facts.gaming_latency",
+              "value": true
+            }
+          ],
+          "signals": {
+            "latency": 2
+          }
+        },
+        "no": {
+          "next": "05.11",
+          "set": [
+            {
+              "path": "facts.gaming_latency",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.11"
+    },
+    {
+      "id": "05.11",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你需要通过声音判断游戏中的方向吗？",
+      "critical": false,
+      "attributes": [
+        "positioning"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.12",
+          "set": [
+            {
+              "path": "facts.game_position",
+              "value": true
+            }
+          ],
+          "signals": {
+            "positioning": 2
+          }
+        },
+        "no": {
+          "next": "05.12",
+          "set": [
+            {
+              "path": "facts.game_position",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.12"
+    },
+    {
+      "id": "05.12",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常使用耳机观看影视作品吗？",
+      "critical": false,
+      "attributes": [
+        "latency",
+        "sound"
+      ],
+      "highlight_module": "acoustic",
+      "on": {
+        "yes": {
+          "next": "05.13",
+          "set": [
+            {
+              "path": "facts.video",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "05.14",
+          "set": [
+            {
+              "path": "facts.video",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.14"
+    },
+    {
+      "id": "05.13",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你曾因音画不同步而影响观看体验吗？",
+      "critical": false,
+      "attributes": [
+        "latency"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "05.14",
+          "set": [
+            {
+              "path": "facts.video_sync",
+              "value": true
+            }
+          ],
+          "signals": {
+            "latency": 2
+          }
+        },
+        "no": {
+          "next": "05.14",
+          "set": [
+            {
+              "path": "facts.video_sync",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.14",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "05.14",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常在运动时使用耳机吗？",
+      "critical": false,
+      "attributes": [
+        "stability",
+        "protection"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "05.15",
+          "set": [
+            {
+              "path": "facts.sports",
+              "value": true
+            }
+          ],
+          "signals": {
+            "stability": 2
+          }
+        },
+        "no": {
+          "next": "06.01",
+          "set": [
+            {
+              "path": "facts.sports",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.01"
+    },
+    {
+      "id": "05.15",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你会进行跑步、跳跃等幅度较大的运动吗？",
+      "critical": false,
+      "attributes": [
+        "stability"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "05.16",
+          "set": [
+            {
+              "path": "facts.vigorous_sports",
+              "value": true
+            }
+          ],
+          "signals": {
+            "stability": 2
+          }
+        },
+        "no": {
+          "next": "05.16",
+          "set": [
+            {
+              "path": "facts.vigorous_sports",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.16"
+    },
+    {
+      "id": "05.16",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "运动时耳机会经常接触汗水吗？",
+      "critical": false,
+      "attributes": [
+        "protection"
+      ],
+      "highlight_module": "shell",
+      "on": {
+        "yes": {
+          "next": "05.17",
+          "set": [
+            {
+              "path": "facts.sweat",
+              "value": true
+            }
+          ],
+          "signals": {
+            "protection": 2
+          }
+        },
+        "no": {
+          "next": "05.17",
+          "set": [
+            {
+              "path": "facts.sweat",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "05.17"
+    },
+    {
+      "id": "05.17",
+      "chapter": "05",
+      "kind": "boolean",
+      "question": "你经常在室外有风的环境中使用耳机吗？",
+      "critical": false,
+      "attributes": [
+        "wind_noise",
+        "microphone"
+      ],
+      "highlight_module": "microphone",
+      "on": {
+        "yes": {
+          "next": "06.01",
+          "set": [
+            {
+              "path": "facts.wind",
+              "value": true
+            }
+          ],
+          "signals": {
+            "wind_noise": 2
+          }
+        },
+        "no": {
+          "next": "06.01",
+          "set": [
+            {
+              "path": "facts.wind",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.01"
+    },
+    {
+      "id": "06.01",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "你经常连续使用耳机超过两小时吗？",
+      "critical": false,
+      "attributes": [
+        "battery",
+        "comfort"
+      ],
+      "highlight_module": "battery",
+      "on": {
+        "yes": {
+          "next": "06.02",
+          "set": [
+            {
+              "path": "facts.long_use",
+              "value": true
+            }
+          ],
+          "signals": {
+            "battery": 2,
+            "comfort": 2
+          }
+        },
+        "no": {
+          "next": "06.04",
+          "set": [
+            {
+              "path": "facts.long_use",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.04"
+    },
+    {
+      "id": "06.02",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "你是否存在连续使用四小时以上的情况？",
+      "critical": false,
+      "attributes": [
+        "battery",
+        "comfort"
+      ],
+      "highlight_module": "battery",
+      "on": {
+        "yes": {
+          "next": "06.03",
+          "set": [
+            {
+              "path": "facts.very_long_use",
+              "value": true
+            }
+          ],
+          "signals": {
+            "battery": 2,
+            "comfort": 1
+          }
+        },
+        "no": {
+          "next": "06.04",
+          "set": [
+            {
+              "path": "facts.very_long_use",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.04"
+    },
+    {
+      "id": "06.03",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "使用期间是否很难找到机会给耳机充电？",
+      "critical": false,
+      "attributes": [
+        "battery"
+      ],
+      "highlight_module": "battery",
+      "on": {
+        "yes": {
+          "next": "06.04",
+          "set": [
+            {
+              "path": "facts.no_charge_access",
+              "value": true
+            }
+          ],
+          "signals": {
+            "battery": 2
+          }
+        },
+        "no": {
+          "next": "06.04",
+          "set": [
+            {
+              "path": "facts.no_charge_access",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.04"
+    },
+    {
+      "id": "06.04",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "你曾经因为长时间佩戴而不得不摘下耳机休息吗？",
+      "critical": false,
+      "attributes": [
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "06.05",
+          "set": [
+            {
+              "path": "facts.fatigue",
+              "value": true
+            }
+          ],
+          "signals": {
+            "comfort": 2
+          }
+        },
+        "no": {
+          "next": "06.07",
+          "set": [
+            {
+              "path": "facts.fatigue",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.07",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "06.05",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "不适是否主要来自耳道或耳廓压力？",
+      "critical": false,
+      "attributes": [
+        "comfort",
+        "form"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "06.06",
+          "set": [
+            {
+              "path": "facts.pressure_pain",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "06.06",
+          "set": [
+            {
+              "path": "facts.pressure_pain",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.06"
+    },
+    {
+      "id": "06.06",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "不适是否主要来自闷热或出汗？",
+      "critical": false,
+      "attributes": [
+        "comfort"
+      ],
+      "highlight_module": "fit",
+      "on": {
+        "yes": {
+          "next": "06.07",
+          "set": [
+            {
+              "path": "facts.fatigue_heat",
+              "value": true
+            }
+          ],
+          "signals": {}
+        },
+        "no": {
+          "next": "06.07",
+          "set": [
+            {
+              "path": "facts.fatigue_heat",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.07",
+      "guard": [
+        {
+          "path": "facts.heat_sensitive",
+          "equals": null
+        }
+      ]
+    },
+    {
+      "id": "06.07",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "你曾遇到过声音断断续续的情况吗？",
+      "critical": false,
+      "attributes": [
+        "connection"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "06.08",
+          "set": [
+            {
+              "path": "facts.dropouts",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 2
+          }
+        },
+        "no": {
+          "next": "06.09",
+          "set": [
+            {
+              "path": "facts.dropouts",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.09",
+      "guard": [
+        {
+          "path": "facts.connection_pain",
+          "equals": null
+        }
+      ],
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。",
+      "skip_routes": [
+        {
+          "when": [
+            {
+              "path": "facts.connection_pain",
+              "equals": true
+            }
+          ],
+          "next": "06.08"
+        }
+      ]
+    },
+    {
+      "id": "06.08",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "使用耳机时你经常远离连接设备吗？",
+      "critical": false,
+      "attributes": [
+        "connection"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "06.09",
+          "set": [
+            {
+              "path": "facts.distance",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 1
+          }
+        },
+        "no": {
+          "next": "06.09",
+          "set": [
+            {
+              "path": "facts.distance",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "06.09"
+    },
+    {
+      "id": "06.09",
+      "chapter": "06",
+      "kind": "boolean",
+      "question": "你经常在拥挤、人多的环境中使用耳机吗？",
+      "critical": false,
+      "attributes": [
+        "connection"
+      ],
+      "highlight_module": "connection",
+      "on": {
+        "yes": {
+          "next": "07.01",
+          "set": [
+            {
+              "path": "facts.crowd",
+              "value": true
+            }
+          ],
+          "signals": {
+            "connection": 1
+          }
+        },
+        "no": {
+          "next": "07.01",
+          "set": [
+            {
+              "path": "facts.crowd",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.01"
+    },
+    {
+      "id": "07.01",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你经常需要随身携带耳机外出吗？",
+      "critical": false,
+      "attributes": [
+        "portability"
+      ],
+      "highlight_module": "case",
+      "on": {
+        "yes": {
+          "next": "07.02",
+          "set": [
+            {
+              "path": "facts.portable",
+              "value": true
+            }
+          ],
+          "signals": {
+            "portability": 2
+          }
+        },
+        "no": {
+          "next": "07.03",
+          "set": [
+            {
+              "path": "facts.portable",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.03"
+    },
+    {
+      "id": "07.02",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你通常不携带背包，而是将耳机放在口袋里吗？",
+      "critical": false,
+      "attributes": [
+        "portability"
+      ],
+      "highlight_module": "case",
+      "on": {
+        "yes": {
+          "next": "07.03",
+          "set": [
+            {
+              "path": "facts.pocket",
+              "value": true
+            }
+          ],
+          "signals": {
+            "portability": 2
+          }
+        },
+        "no": {
+          "next": "07.03",
+          "set": [
+            {
+              "path": "facts.pocket",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.03"
+    },
+    {
+      "id": "07.03",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你经常忘记给电子设备充电吗？",
+      "critical": false,
+      "attributes": [
+        "total_battery"
+      ],
+      "highlight_module": "battery",
+      "on": {
+        "yes": {
+          "next": "07.04",
+          "set": [
+            {
+              "path": "facts.forget_charge",
+              "value": true
+            }
+          ],
+          "signals": {
+            "total_battery": 2
+          }
+        },
+        "no": {
+          "next": "07.05",
+          "set": [
+            {
+              "path": "facts.forget_charge",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.05"
+    },
+    {
+      "id": "07.04",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你是否经常在临出门时才发现耳机没电？",
+      "critical": false,
+      "attributes": [
+        "fast_charge"
+      ],
+      "highlight_module": "case",
+      "on": {
+        "yes": {
+          "next": "07.05",
+          "set": [
+            {
+              "path": "facts.last_minute_charge",
+              "value": true
+            }
+          ],
+          "signals": {
+            "fast_charge": 2
+          }
+        },
+        "no": {
+          "next": "07.05",
+          "set": [
+            {
+              "path": "facts.last_minute_charge",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.05"
+    },
+    {
+      "id": "07.05",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你已经习惯使用无线充电设备了吗？",
+      "critical": false,
+      "attributes": [
+        "charging"
+      ],
+      "highlight_module": "case",
+      "on": {
+        "yes": {
+          "next": "07.06",
+          "set": [
+            {
+              "path": "facts.wireless_charging",
+              "value": true
+            }
+          ],
+          "signals": {
+            "charging": 1
+          }
+        },
+        "no": {
+          "next": "07.06",
+          "set": [
+            {
+              "path": "facts.wireless_charging",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "07.06"
+    },
+    {
+      "id": "07.06",
+      "chapter": "07",
+      "kind": "boolean",
+      "question": "你曾经因为丢失耳机而感到困扰吗？",
+      "critical": false,
+      "attributes": [
+        "findability"
+      ],
+      "highlight_module": "case",
+      "on": {
+        "yes": {
+          "next": "08.01",
+          "set": [
+            {
+              "path": "facts.lost_earbuds",
+              "value": true
+            }
+          ],
+          "signals": {
+            "findability": 2
+          }
+        },
+        "no": {
+          "next": "08.01",
+          "set": [
+            {
+              "path": "facts.lost_earbuds",
+              "value": false
+            }
+          ],
+          "signals": {}
+        }
+      },
+      "skip_next": "08.01",
+      "notes": " 若用户无相关使用经验，允许未知/跳过，不记录为 NO。"
+    },
+    {
+      "id": "08.01",
+      "chapter": "08",
+      "kind": "event",
+      "next": "09.01",
+      "skip_next": "09.01",
+      "notes": "检查实质冲突、硬约束未知、证据不足；必要时生成确认或回溯节点，不能循环。"
+    },
+    {
+      "id": "09.01",
+      "chapter": "09",
+      "kind": "event",
+      "next": "10.01",
+      "skip_next": "10.01",
+      "notes": "按相关属性生成中性两两比较；如不影响决策则跳过；显著差异时才使用具体数据对比。"
+    },
+    {
+      "id": "10.01",
+      "chapter": "10",
+      "kind": "event",
+      "next": null,
+      "skip_next": null,
+      "notes": "唯一主推荐及备选/未选择理由；或暂缓/不购买/数据不足。"
+    }
+  ]
+}
