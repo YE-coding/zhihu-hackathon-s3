@@ -7,6 +7,8 @@ import json
 import os
 import re
 from pathlib import Path
+
+from verification import price_review
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -119,6 +121,12 @@ class CatalogStore:
         self.evidence_raw = self._load_json("evidence.json")
         self.knowledge_raw = self._load_json("knowledge.json")
         self.images_raw = self._load_json("product_images.json")
+        self.decision_review = self._load_json("decision_review.json")
+        self.review_products = self.decision_review.get("products", {})
+        review_evidence = self.decision_review.get("evidence", [])
+        self.review_evidence_ids = {}
+        for row in review_evidence:
+            self.review_evidence_ids.setdefault(row["product_id"], []).append(row["id"])
 
         self.config_version: str = self.questions_raw.get("version", "1.0-draft")
         self.catalog_version: str = self.products_raw.get("data_version", "2026-12-06")
@@ -133,7 +141,9 @@ class CatalogStore:
                 if eid:
                     self.evidence_map[eid] = ev
         elif isinstance(self.evidence_raw, dict):
-            self.evidence_map = self.evidence_raw
+            self.evidence_map = dict(self.evidence_raw)
+        for row in review_evidence:
+            self.evidence_map[row["id"]] = row
 
         self.knowledge_items: List[Dict[str, Any]] = (
             self.knowledge_raw.get("items", [])
@@ -163,7 +173,8 @@ class CatalogStore:
         name = raw.get("identity", {}).get("name") or f"{brand} {model} {variant}".strip()
 
         # Price extraction: only unconditional / general reference prices
-        offers = raw.get("price_offers", []) or []
+        review = self.review_products.get(pid, {})
+        offers = (raw.get("price_offers") or []) + review.get("price_offers", [])
         valid_prices = []
         for o in offers:
             val = _safe_float(o.get("value"))
@@ -178,8 +189,12 @@ class CatalogStore:
                     "promotion": o.get("promotion", ""),
                     "condition": o.get("condition", "参考价"),
                     "verification": o.get("verification", "reference_only"),
+                    "market": o.get("market"),
+                    "availability": o.get("availability", "unverified"),
+                    "unconditional": o.get("unconditional"),
+                    "variant": o.get("variant"),
                 })
-        ref_price = min((o["value"] for o in valid_prices if o["verification"] != "historical"), default=None)
+        ref_price = min((o["value"] for o in valid_prices if o["currency"] == "CNY" and o["verification"] == "reference_only"), default=None)
 
         # Image path resolution
         img_raw = raw.get("image")
@@ -231,7 +246,13 @@ class CatalogStore:
             "ref_price": ref_price,
             "features": features,
             "specs": specs,
-            "evidence_ids": raw.get("evidence_ids", []),
+            "evidence_ids": raw.get("evidence_ids", []) + self.review_evidence_ids.get(pid, []),
+            "feature_sources": feature_sources,
+            "price_audit": review.get("price_audit"),
+            "playback_measurements": review.get("playback_measurements", []),
+            "multipoint_review": review.get("multipoint_review"),
+            "anc_review": review.get("anc_review"),
+            "parts_review": review.get("parts_review", {}),
             "image": img_url,
             "pool": raw.get("pool", "pending"),
             "missing": raw.get("missing", []),
@@ -444,8 +465,6 @@ class CatalogStore:
             elif all(t in hay for t in tokens):
                 score = 80 if p["name"].lower().startswith(q) else 60
                 scored.append((score, p))
-            elif any(t in hay for t in tokens):
-                scored.append((30, p))
         scored.sort(key=lambda x: (-x[0], x[1]["id"]))
         return [self.summarize_product(p) for _, p in scored[:limit]]
 
@@ -460,6 +479,9 @@ class CatalogStore:
             "form": p["form"],
             "ref_price": p["ref_price"],
             "price_offers": p["price_offers"],
+            "budget_quote": price_review(p)[0],
+            "price_audit": p["price_audit"],
+            "parts_review": p["parts_review"],
             "image": p["image"],
             "pool": p["pool"],
             "missing": p["missing"],

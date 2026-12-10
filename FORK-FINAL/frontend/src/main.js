@@ -1,9 +1,21 @@
 import { api } from "./services/api.js";
-import { FORM_CHOICES, productStructure } from "./headphone-structure.js";
+import { FORMS, FORM_CHOICES, productStructure } from "./headphone-structure.js";
 import { createStructureStage } from "./structure-stage.js";
 
 const SESSION_KEY = "fork-final.active-session";
 const MAX_SELECTION = 3;
+const EXAMPLE_PRODUCTS = ["sony-wf1000xm5", "b-69c5ae49"];
+
+const SHORT_FLOW = new URLSearchParams(window.location.search).get("flow") !== "classic";
+const SHORT_LABELS = {
+  commute: "地铁 / 公交通勤", office: "办公 / 学习", exercise: "运动 / 户外", daily: "日常听音",
+  any_fit: "都可以，按表现比较", no_in_ear: "拒绝入耳式", no_headphone: "不戴头戴式",
+  anc: "主动降噪", comfort: "佩戴舒适", battery: "单次续航", connection: "设备连接",
+  awareness: "听见周围环境", sound: "音质", strong_anc: "必须有强降噪", prefer_anc: "降噪是加分项",
+  ios: "只连接 iPhone", android: "只连接安卓手机", phone_and_computer: "手机和电脑同时连",
+  device_unsure: "暂不确定设备", no_budget: "暂不设上限", no_minimum: "只作参考",
+  finish_short: "查看结论",
+};
 
 const OPTION_LABELS = {
   ios: "iPhone / iOS",
@@ -35,6 +47,7 @@ const app = {
   isBusy: false,
   lastActionFn: null,
   inspectedProduct: null,
+  resumeOnLoad: true,
 };
 
 const el = {
@@ -59,10 +72,12 @@ const el = {
   entryCatalogNote: document.getElementById("entryCatalogNote"),
   entryDomainNotice: document.getElementById("entryDomainNotice"),
   btnCategoryHeadphone: document.getElementById("btnCategoryHeadphone"),
-  headphoneCatDesc: document.getElementById("headphoneCatDesc"),
+  btnStartExample: document.getElementById("btnStartExample"),
+  btnRetryCatalog: document.getElementById("btnRetryCatalog"),
 
   // Branch
   btnBackToEntry: document.getElementById("btnBackToEntry"),
+  branchNeed: document.getElementById("branchNeed"),
   quickSearchInput: document.getElementById("quickSearchInput"),
   quickSearchDropdown: document.getElementById("quickSearchDropdown"),
   selectedCandidatesList: document.getElementById("selectedCandidatesList"),
@@ -129,6 +144,7 @@ const VIEW_TITLES = {
 let transitionTimer = null;
 
 function setViewImmediate(viewName) {
+  const changed = app.view !== viewName;
   if (app.view === "workbench" && viewName !== "workbench") structure.clear();
   app.view = viewName;
   document.documentElement.dataset.state = viewName;
@@ -143,6 +159,7 @@ function setViewImmediate(viewName) {
     if (active) item.setAttribute("aria-current", "step");
     else item.removeAttribute("aria-current");
   });
+  if (changed) window.scrollTo(0, 0);
 }
 
 function transitionTo(viewName, afterFn) {
@@ -179,22 +196,25 @@ function transitionTo(viewName, afterFn) {
 // --- Initialization & Health Check ---
 async function init() {
   bindStaticEvents();
+  if (await refreshCatalog()) await restoreSession();
+}
+
+async function refreshCatalog() {
+  el.btnRetryCatalog.hidden = true;
+  el.entryCatalogNote.textContent = "正在连接耳机库…";
   try {
     const health = await api.health();
-    if (health.decision_engine_ready) {
-      el.backendStatusBadge.textContent = `引擎就绪 · ${health.catalog.total} 款`;
-      el.backendStatusBadge.className = "status-pill is-ok";
-      el.entryCatalogNote.textContent = `真实商品库已连接：共 ${health.catalog.total} 款耳机（正式候选 ${health.catalog.formal_candidate_count} 款，待核实 ${health.catalog.pending_count} 款）｜91 节点决策引擎`;
-      el.headphoneCatDesc.textContent = `已接入 ${health.catalog.total} 款真实耳机数据与 91 节点决策树（快照 ${health.catalog.data_version}）`;
-    } else {
-      el.backendStatusBadge.textContent = "引擎未就绪";
-      el.backendStatusBadge.className = "status-pill is-err";
-    }
-    await restoreSession();
-  } catch (err) {
-    el.backendStatusBadge.textContent = "后端离线";
+    if (!health.decision_engine_ready || !Number.isInteger(health.catalog?.total)) throw new Error();
+    el.backendStatusBadge.textContent = `耳机库 · ${health.catalog.total} 款`;
+    el.backendStatusBadge.className = "status-pill is-ok";
+    el.entryCatalogNote.textContent = `耳机库已连接，收录 ${health.catalog.total} 款`;
+    return true;
+  } catch {
+    el.backendStatusBadge.textContent = "耳机库未连接";
     el.backendStatusBadge.className = "status-pill is-err";
-    el.entryCatalogNote.textContent = `后端连接失败（${err.message}），请确认后端服务已启动。`;
+    el.entryCatalogNote.textContent = "耳机库暂时连不上";
+    el.btnRetryCatalog.hidden = false;
+    return false;
   }
 }
 
@@ -203,50 +223,45 @@ function bindStaticEvents() {
   window.addEventListener("pagehide", (event) => { if (!event.persisted) structure.clear(); });
   el.btnBackToEntry.addEventListener("click", () => transitionTo("entry"));
   el.btnCategoryHeadphone.addEventListener("click", () => openPicker());
+  document.getElementById("btnFirstPurchase").addEventListener("click", () => startDecisionSession("explore", [], el.entryDomainNotice));
+  el.btnStartExample.addEventListener("click", () => startDecisionSession("quick", EXAMPLE_PRODUCTS, el.entryDomainNotice));
+  el.btnRetryCatalog.addEventListener("click", async () => {
+    if (await refreshCatalog()) await restoreSession();
+  });
+  bindDiagramGallery();
+  positionQuestionOnMobile();
 
-  el.entryForm.addEventListener("submit", async (e) => {
+  el.entryForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (app.isBusy) return;
     const text = el.entryInput.value.trim();
     el.entryDomainNotice.hidden = true;
-    if (!text) {
-      transitionTo("branch");
-      return;
-    }
     const lower = text.toLowerCase();
     const isNonHeadphone = /(电脑|笔记本|显示器|键盘|鼠标|手机|平板|相机|职业|跳槽)/.test(lower) && !/(耳机|earbud|airpods|buds|sony|bose|自由|降噪|佩戴)/.test(lower);
     if (isNonHeadphone) {
       el.entryDomainNotice.hidden = false;
-      el.entryDomainNotice.textContent = "当前系统仅「耳机」品类已完成真实商品库与 91 节点决策引擎接入，电脑/显示器等其他品类暂未支持。你可以点击下方「已有品类：耳机」体验完整决策。";
+      el.entryDomainNotice.textContent = "目前支持耳机选购。可以搜索型号，或先体验一组对比。";
       return;
     }
-    // Try searching for product mention in input
-    try {
-      const searchRes = await api.search(text, 5);
-      if (searchRes.results && searchRes.results.length > 0 && text.length >= 3) {
-        app.selectedQuickCandidates = [searchRes.results[0]];
-        renderSelectedChips();
-        transitionTo("branch");
-        return;
-      }
-    } catch (_) {}
-    transitionTo("branch");
+    const need = /想买|想要|通勤|预算|运动|跑步|办公|上课|睡觉|怎么选|推荐/.test(text) || text.length > 45;
+    openPicker(null, { need: text, query: need ? "" : text });
   });
 
-  // Quick search autocomplete (huang product-suggest style)
   let searchTimer = null;
+  let searchVersion = 0;
   el.quickSearchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
+    const version = ++searchVersion;
     const q = el.quickSearchInput.value.trim();
-    if (!q) {
-      el.quickSearchDropdown.hidden = true;
-      return;
-    }
+    el.quickSearchDropdown.hidden = true;
+    if (!q) return;
     searchTimer = setTimeout(async () => {
+      const current = () => version === searchVersion && el.quickSearchInput.value.trim() === q;
       try {
         const res = await api.search(q, 8);
-        if (el.quickSearchInput.value.trim() === q) renderSearchDropdown(res.results || []);
+        if (current()) renderSearchDropdown(res.results || []);
       } catch (_) {
-        el.quickSearchDropdown.hidden = true;
+        if (current()) renderSearchDropdown([], "型号查询暂时不可用。可以改用需求探索，或返回首页后重试连接。");
       }
     }, 180);
   });
@@ -314,13 +329,60 @@ function bindStaticEvents() {
   el.recordDrawer.addEventListener("close", () => el.btnRecordDrawer.focus());
 }
 
-function renderSearchDropdown(items) {
+function bindDiagramGallery() {
+  const gallery = document.getElementById("diagramGallery");
+  const picker = document.getElementById("diagramForm");
+  const image = document.getElementById("diagramImage");
+  const original = document.getElementById("diagramOriginal");
+  const error = document.getElementById("diagramError");
+  for (const form of Object.values(FORMS)) picker.add(new Option(form.label, form.id));
+  picker.value = "in-ear";
+  function display() {
+    const form = FORMS[picker.value];
+    error.hidden = true;
+    image.hidden = true;
+    original.hidden = true;
+    image.alt = `${form.label}结构拆解图`;
+    original.href = form.diagram;
+    image.src = form.diagram;
+  }
+  image.addEventListener("load", () => { image.hidden = false; original.hidden = false; });
+  image.addEventListener("error", () => { error.hidden = false; });
+  picker.addEventListener("change", display);
+  document.getElementById("btnBrowseDiagrams").addEventListener("click", () => {
+    app.resumeOnLoad = false;
+    if (!image.hasAttribute("src") || !error.hidden) display();
+    if (!gallery.open) gallery.showModal();
+  });
+}
+
+function positionQuestionOnMobile() {
+  const narrow = matchMedia("(max-width: 700px)");
+  const dock = document.getElementById("questionDock");
+  const stage = document.getElementById("structureStage");
+  const desktopSlot = document.createComment("question dock desktop position");
+  dock.before(desktopSlot);
+  function position() {
+    const focused = dock.contains(document.activeElement) ? document.activeElement : null;
+    if (narrow.matches) stage.before(dock);
+    else desktopSlot.after(dock);
+    focused?.focus({ preventScroll: true });
+  }
+  narrow.addEventListener("change", position);
+  position();
+}
+
+function renderSearchDropdown(items, emptyText = "未找到这个型号。确认拼写，或从需求开始探索。") {
+  el.quickSearchDropdown.innerHTML = "";
   if (!items.length) {
-    el.quickSearchDropdown.innerHTML = `<div class="search-opt">未找到匹配型号，可直接点入口 B 探索</div>`;
+    const notice = document.createElement("div");
+    notice.className = "search-opt";
+    notice.setAttribute("role", "status");
+    notice.textContent = emptyText;
+    el.quickSearchDropdown.append(notice);
     el.quickSearchDropdown.hidden = false;
     return;
   }
-  el.quickSearchDropdown.innerHTML = "";
   items.forEach((item) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -371,11 +433,12 @@ function storeSession(sessionId) {
 async function restoreSession() {
   let sessionId;
   try { sessionId = sessionStorage.getItem(SESSION_KEY); } catch { return; }
-  if (!sessionId || app.view !== "entry" || app.session || app.isBusy) return;
+  if (!app.resumeOnLoad || !sessionId || app.view !== "entry" || app.session || app.isBusy) return;
   try {
     const data = await api.getSession(sessionId);
-    if (app.view === "entry" && !app.session && !app.isBusy) acceptSession(data);
+    if (app.resumeOnLoad && app.view === "entry" && !app.session && !app.isBusy) acceptSession(data);
   } catch (error) {
+    if (!app.resumeOnLoad) return;
     if (error.status === 404) storeSession(null);
     el.entryDomainNotice.textContent = error.status === 404 ? "上次判断已结束，请重新开始。" : "暂时无法恢复上次判断，可以刷新重试。";
     el.entryDomainNotice.hidden = false;
@@ -397,27 +460,38 @@ function acceptSession(data) {
     if (view === "result") renderResult(data);
     else renderSession(data);
   };
-  if (app.view !== view) transitionTo(view, render);
+  if (app.view !== view) transitionTo(view, () => {
+    render();
+    if (view === "workbench") el.qPromptText.focus({ preventScroll: true });
+  });
   else render();
 }
 
-async function startDecisionSession(mode, userProductIds) {
+async function startDecisionSession(mode, userProductIds, errorTarget = el.startError) {
   if (app.isBusy) return;
+  app.resumeOnLoad = false;
   app.isBusy = true;
-  el.startError.hidden = true;
+  errorTarget.hidden = true;
   renderSelectedChips();
   el.btnStartExplore.disabled = true;
+  el.btnStartExample.disabled = true;
   try {
-    const data = await api.startSession({ mode, userProductIds, conservativeSkip: Boolean(el.toggleConservativeSkip.checked) });
+    const data = await api.startSession({
+      mode, userProductIds, conservativeSkip: Boolean(el.toggleConservativeSkip.checked),
+      flow: SHORT_FLOW ? "short-1" : "classic",
+    });
     app.showAllCandidates = false;
     el.workbenchErrorBanner.hidden = true;
     acceptSession(data);
   } catch (error) {
-    el.startError.textContent = error.message;
-    el.startError.hidden = false;
+    errorTarget.textContent = errorTarget === el.entryDomainNotice
+      ? "暂时无法开始对比。请重试，或先看耳机结构图。"
+      : error.message;
+    errorTarget.hidden = false;
   } finally {
     app.isBusy = false;
     el.btnStartExplore.disabled = false;
+    el.btnStartExample.disabled = false;
     renderSelectedChips();
   }
 }
@@ -481,12 +555,15 @@ function showError(msg) {
 // --- Render Workbench ---
 function renderSession(data) {
   if (!data) return;
-  el.curChapterBadge.textContent = data.chapter || "00";
+  const short = data.flow === "short-1";
+  el.curChapterBadge.textContent = short ? "快速判断" : data.chapter || "00";
+  document.querySelector(".stage-overview-bar").hidden = short;
+  el.toggleConservativeSkip.closest("label").hidden = short;
   el.answeredCountBadge.textContent = String(data.progress?.answered || 0);
 
   const counts = data.candidate_counts || {};
   el.poolCountBadge.textContent = `合格 ${counts.eligible ?? 0} / 待核实 ${counts.pending ?? 0} / 已排除 ${counts.excluded ?? 0}`;
-  el.budgetBadge.textContent = data.budget?.max ? `预算 ≤ ¥${data.budget.max}` : "预算：待确认";
+  el.budgetBadge.textContent = data.budget?.max ? `预算 ≤ ¥${data.budget.max}` : data.history?.some((event) => event.answer === "no_budget") ? "预算不限" : "预算待确认";
   el.btnStepBack.disabled = !(data.history || []).some((entry) => entry.type !== "note");
 
   // Stage overview cards
@@ -510,8 +587,13 @@ function renderSession(data) {
     el.stageSummaryBanner.hidden = true;
   }
 
-  el.turnRankReason.textContent = data.budget?.max ? (data.turn_rank_reason || "按本回合已确认的条件比较") : "确认预算后开始排名";
-  el.rankModeTag.textContent = data.budget?.max ? "回合局部榜" : "本次选款";
+  if (short) {
+    el.turnRankReason.textContent = counts.pending ? "待核实的型号不会作为确定推荐。" : "按已确认的要求比较。";
+    el.rankModeTag.textContent = "本轮候选";
+  } else {
+    el.rankModeTag.textContent = data.budget?.max ? "回合局部榜" : "本次选款";
+    el.turnRankReason.textContent = data.budget?.max ? (data.turn_rank_reason || "按本回合已确认的条件比较") : "确认预算后开始排名";
+  }
 
   renderProducts(data);
   renderKnowledge(data);
@@ -520,11 +602,17 @@ function renderSession(data) {
 }
 
 const REASONS = {
-  price_unknown: "价格待核实",
+  price_unknown: "可购价待核实",
+  price_conditional: "优惠价待核实",
+  price_expired: "报价已过期",
+  strong_anc_unverified: "强降噪待实测",
+  no_listening_anc: "无主动听音降噪",
+  multipoint_unverified: "手机和电脑双连待核实",
+  no_multipoint: "无通用多点连接",
   p0_incomplete: "关键资料待核实",
   form_unknown: "形态待核实",
   interface_unknown: "连接接口待核实",
-  battery_single_unknown: "单次续航待核实",
+  battery_single_unknown: "同条件续航待核实",
   manual_excluded: "已移除",
   over_budget: "超出预算",
   excluded_form: "形态不符合要求",
@@ -536,7 +624,8 @@ const REASONS = {
 
 const currency = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
 function priceText(item) {
-  if (item.ref_price) return `¥${currency.format(item.ref_price)}`;
+  if (item.budget_quote) return `¥${currency.format(item.budget_quote.value)} 核实可购`;
+  if (item.ref_price) return `¥${currency.format(item.ref_price)} 参考`;
   const historical = item.price_offers?.find((offer) => offer.verification === "historical");
   return historical ? `¥${currency.format(historical.value)} 历史参考` : "价格待核实";
 }
@@ -573,13 +662,21 @@ function receiptPhoto(item) {
   return src ? `<img class="receipt-photo" src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}">` : "";
 }
 
-function openPicker(product) {
+function openPicker(product, { need = "", query = "" } = {}) {
+  if (app.isBusy) return;
+  app.resumeOnLoad = false;
   app.selectedQuickCandidates = product ? [{ ...product, id: product.product_id }] : [];
-  el.quickSearchInput.value = "";
+  el.branchNeed.textContent = need;
+  el.branchNeed.hidden = !need || need === query;
+  el.quickSearchInput.value = query;
   el.quickSearchDropdown.hidden = true;
   el.startError.hidden = true;
   renderSelectedChips();
-  transitionTo("branch", () => el.quickSearchInput.focus());
+  transitionTo("branch", () => {
+    if (!need || query) el.quickSearchInput.focus();
+    else document.getElementById("branchTitle").focus();
+    el.quickSearchInput.dispatchEvent(new Event("input"));
+  });
 }
 
 function renderSingleProduct(product) {
@@ -778,6 +875,7 @@ function renderZhihuSource(source) {
 
 function renderQuestionOrEvent(data) {
   el.qWhyBox.hidden = true;
+  el.btnWhyAsk.hidden = false;
   el.qControlArea.innerHTML = "";
   el.qControlArea.dataset.kind = data.next_question?.kind || "";
 
@@ -852,6 +950,10 @@ function renderQuestionOrEvent(data) {
   const q = data.next_question;
   if (!q) return;
 
+  if (data.flow === "short-1") {
+    renderShortQuestion(q, data);
+    return;
+  }
   el.qNodeId.textContent = `${q.id} · 第${q.chapter}章`;
   el.qPromptText.textContent = q.question;
   el.qWhyBox.textContent = q.notes || `当前问题关联维度：${(q.attributes || []).join("、") || "基础情境确认"}`;
@@ -980,6 +1082,76 @@ function renderQuestionOrEvent(data) {
 }
 
 // --- Render Final Result ---
+function renderShortQuestion(q, data) {
+  const area = el.qControlArea;
+  const step = data.progress.answered + 1;
+  el.qNodeId.textContent = q.id === "s.review" ? "最后一步" : `第 ${step} 步`;
+  el.qPromptText.textContent = q.question;
+  el.qWhyBox.textContent = q.notes || "";
+  el.qWhyBox.hidden = !q.notes;
+  el.btnWhyAsk.hidden = !q.notes;
+
+  function choice(label, value, primary = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = primary ? "btn-primary" : "btn-choice";
+    button.textContent = label;
+    button.addEventListener("click", () => submitQuestionAnswer(q.id, value));
+    return button;
+  }
+  if (q.id === "s.review") {
+    const summary = document.createElement("ul");
+    summary.className = "short-review";
+    for (const answer of data.history.filter((event) => event.type === "answer")) {
+      const item = document.createElement("li");
+      item.textContent = answer.node_id === "s.budget" && typeof answer.answer === "number" ?
+        `预算 ≤ ¥${currency.format(answer.answer)}` : recordValue(answer.answer);
+      summary.append(item);
+    }
+    area.append(summary);
+  }
+  if (q.kind === "money") {
+    area.append(...[200, 300, 500, 1000, 1500, 2000].map((amount) => choice(`¥${amount}`, amount)));
+    const form = document.createElement("form");
+    form.className = "money-row";
+    form.innerHTML = '<input class="search-input" name="amount" required type="number" min="1" max="1000000" step="0.01" aria-label="自定义预算" placeholder="自定义预算（元）"><button type="submit" class="btn-primary">确认金额</button>';
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitQuestionAnswer(q.id, Number(form.elements.amount.value));
+    });
+    area.append(form, choice(SHORT_LABELS.no_budget, "no_budget"));
+    return;
+  }
+  if (q.kind === "short_battery") {
+    const form = document.createElement("form");
+    form.className = "money-row";
+    form.innerHTML = '<input class="search-input" type="number" name="hours" required min="0.5" max="120" step="0.5" aria-label="至少持续听音小时" placeholder="至少几小时"><select class="search-input" name="anc_mode" aria-label="听音降噪状态"><option value="on">开启主动降噪</option><option value="off">关闭主动降噪</option></select><button type="submit" class="btn-primary">确认时长</button>';
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      submitQuestionAnswer(q.id, { hours: Number(form.elements.hours.value), anc_mode: form.elements.anc_mode.value });
+    });
+    area.append(form, choice(SHORT_LABELS.no_minimum, "no_minimum"));
+    return;
+  }
+  area.append(...q.options.map((value) => choice(SHORT_LABELS[value], value, q.id === "s.review")));
+}
+
+function renderDecisionDetails(details) {
+  if (!details?.cards.length) return "";
+  const states = { eligible: "符合已核要求", pending: "待核实", excluded: "已排除" };
+  function list(items) {
+    return items.map((item) => {
+      const url = safeUrl(item.url);
+      return `<li>${escapeHtml(item.text)}${url ? ` <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(item.label || "原始出处")} ↗</a>` : ""}</li>`;
+    }).join("");
+  }
+  return `<section class="short-result" aria-label="选购依据">${details.cards.map((card) => `<article class="receipt-block short-result-card">
+    <header><h2>${escapeHtml(card.name)}</h2><span data-state="${card.state}">${states[card.state]}</span></header>
+    ${[["适合在哪", card.matches], ["要接受的取舍", card.tradeoffs], ["需要确认", card.checks]].filter(([, items]) => items.length).map(([label, items]) =>
+      `<div><h3>${label}</h3><ul>${list(items)}</ul></div>`).join("")}
+  </article>`).join("")}</section>`;
+}
+
 function renderResult(data) {
   const res = data.result;
   if (!res) return;
@@ -1003,7 +1175,7 @@ function renderResult(data) {
   const adverse = ["no_match", "no_purchase"].includes(res.outcome);
   const summary = !primary || res.outcome === "buy" ? "" : res.summary;
   const recommendationFacts = primary ? [
-    ["参考价格", priceText(primaryProduct)],
+    ["报价", priceText(primaryProduct)],
     ["佩戴形态", productStructure(primaryProduct).label],
     ["匹配区间", primary.score_range?.join("–")],
     ["证据覆盖", Number.isFinite(primary.coverage) ? `${Math.round(primary.coverage * 100)}%` : ""],
@@ -1015,7 +1187,7 @@ function renderResult(data) {
       <section class="receipt-cover" aria-labelledby="receiptTitle">
         <div class="receipt-summary">
           <p class="receipt-status${adverse ? " is-adverse" : ""}">${escapeHtml(outcomeLabels[res.outcome] || "判断已完成")}</p>
-          <h1 id="receiptTitle">${escapeHtml(primary?.name || res.summary)}</h1>
+          <h1 id="receiptTitle">${escapeHtml(primary?.name || res.decision_details?.title || res.summary)}</h1>
           ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
           ${!primary && res.next_step ? `<p>${escapeHtml(res.next_step)}</p>` : ""}
           <div class="receipt-actions">
@@ -1026,10 +1198,11 @@ function renderResult(data) {
         ${primary ? `<div class="receipt-recommendation">
           ${primaryPhoto}
           <dl>${recommendationFacts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
-          ${scope.price_disclaimer ? `<p>价格为参考快照，当前售价及库存以销售渠道为准。</p>` : ""}
+          ${scope.price_disclaimer ? `<p>${escapeHtml(scope.price_disclaimer)}</p>` : ""}
         </div>` : ""}
       </section>
 
+      ${renderDecisionDetails(res.decision_details)}
       <div class="receipt-details${alternatives.length ? "" : " has-no-alternatives"}">
         ${alternatives.length ? `<section class="receipt-block" aria-labelledby="receiptAlternatives">
           <h2 id="receiptAlternatives">合格备选 <span>${alternatives.length} 款</span></h2>
@@ -1082,6 +1255,10 @@ const RECORD_LABELS = {
 
 function recordValue(value) {
   if (Array.isArray(value)) return value.map(recordValue).join("、") || "未选型号";
+  if (value && typeof value === "object" && Number.isFinite(value.hours)) {
+    return `${value.hours} 小时 · ${value.anc_mode === "on" ? "开启" : "关闭"}主动降噪`;
+  }
+  if (Object.hasOwn(SHORT_LABELS, value)) return SHORT_LABELS[value];
   if (Object.hasOwn(RECORD_LABELS, value)) return RECORD_LABELS[value];
   return Object.hasOwn(OPTION_LABELS, value) ? OPTION_LABELS[value] : String(value ?? "");
 }
@@ -1096,7 +1273,7 @@ function updateRecordDrawer() {
   const items = history.map((event) => {
     const title = { answer: event.question, compare: `${recordValue(event.a)} / ${recordValue(event.b)}`, conflict: "约束冲突复核", note: "补充说明" }[event.type];
     let answer = event.answer ?? event.choice ?? event.action ?? event.text;
-    if (event.type === "answer" && ["01.04", "01.05"].includes(event.node_id) && typeof answer === "number") answer = `¥${currency.format(answer)}`;
+    if (event.type === "answer" && ["01.04", "01.05", "s.budget"].includes(event.node_id) && typeof answer === "number") answer = `¥${currency.format(answer)}`;
     if (event.type === "conflict" && event.new_value != null) answer = `${recordValue(answer)} · ¥${currency.format(event.new_value)}`;
     return `<li><span>${escapeHtml(title)}</span><b>${escapeHtml(recordValue(answer))}</b></li>`;
   }).join("");

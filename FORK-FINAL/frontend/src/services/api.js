@@ -50,11 +50,12 @@ export const api = {
   moduleTemplates: () => requestJson("/api/module_templates"),
   search: (query, limit = 10) =>
     requestJson(`/api/search?q=${encodeURIComponent(query)}&limit=${limit}`),
-  startSession: ({ mode = "explore", userProductIds = [], conservativeSkip = false } = {}) =>
+  startSession: ({ mode = "explore", userProductIds = [], conservativeSkip = false, flow = "classic" } = {}) =>
     requestJson("/api/session/start", {
       method: "POST",
       body: JSON.stringify({
         mode,
+        flow,
         user_product_ids: userProductIds,
         conservative_skip: conservativeSkip,
       }),

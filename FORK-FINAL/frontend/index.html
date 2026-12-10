@@ -44,16 +44,16 @@
       <!-- 1. 首页 (Entry View - 参考第3张排布) -->
       <section id="view-entry" class="view-section is-active">
         <div class="entry-hero">
-          <p class="eyebrow">FORK / 消费决策支持系统</p>
-          <h1 class="entry-title">把犹豫的事，写下来。</h1>
-          <p class="entry-subtitle">从产生消费念头到形成可解释的购买决策。不堆参数、不强迫成交。</p>
+          <h1 class="entry-title">选耳机，先想清楚怎么用。</h1>
+          <p class="entry-subtitle">搜一款耳机、比较几款型号，或者从你的使用场景开始判断。</p>
 
           <form id="entryForm" class="entry-input-wrap">
             <input
               id="entryInput"
               class="entry-input"
               type="text"
-              placeholder="例如：想买一款 500 元左右通勤降噪耳机，或者输入型号 Sony WF-1000XM5..."
+              aria-label="输入型号或选购需求"
+              placeholder="例如：通勤降噪，预算 500 元"
               autocomplete="off"
             />
             <button class="entry-submit" type="submit" aria-label="开始判断">
@@ -61,33 +61,22 @@
             </button>
           </form>
 
-          <div id="entryCatalogNote" class="entry-catalog-note">正在读取真实商品库与问题图...</div>
-          <div id="entryDomainNotice" class="domain-notice" hidden></div>
-
-          <!-- 已有品类：耳机 卡片（首屏可见，不需大幅滚动） -->
-          <div class="category-grid">
+          <div id="entryDomainNotice" class="domain-notice" role="status" hidden></div>
+          <div class="category-grid" aria-label="耳机体验入口">
             <button id="btnCategoryHeadphone" class="category-card is-available" type="button">
-              <div class="cat-icon">🎧</div>
-              <div class="cat-body">
-                <div class="cat-title-row">
-                  <strong>已有品类：耳机</strong>
-                  <span class="cat-tag">已就绪</span>
-                </div>
-                <p id="headphoneCatDesc" class="cat-desc">覆盖真无线入耳、半入耳、开放耳挂、耳夹等真实在售数据</p>
-              </div>
-              <span class="cat-arrow">进入 →</span>
+              <span class="cat-body"><strong>搜索耳机型号</strong><span class="cat-desc">查参数、报价和资料出处</span></span>
+              <span class="cat-arrow" aria-hidden="true">→</span>
             </button>
-
-            <div class="category-card is-disabled" aria-disabled="true">
-              <div class="cat-icon">💻</div>
-              <div class="cat-body">
-                <div class="cat-title-row">
-                  <strong>电脑 / 显示器</strong>
-                  <span class="cat-tag muted">暂未支持</span>
-                </div>
-                <p class="cat-desc">通用决策架构预留品类，当前仅耳机品类可执行真实决策</p>
-              </div>
-            </div>
+            <button id="btnStartExample" class="category-card is-available" type="button">
+              <span class="cat-body"><strong>体验一组对比</strong><span class="cat-desc">索尼 WF-1000XM5 与声阔 AeroClip</span></span>
+              <span class="cat-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="entry-shortcuts">
+            <button id="btnFirstPurchase" class="btn-link" type="button">首次选购</button>
+            <button id="btnBrowseDiagrams" class="btn-link" type="button" aria-haspopup="dialog" aria-controls="diagramGallery">看七类耳机结构图</button>
+            <span id="entryCatalogNote" class="entry-catalog-note" role="status">正在连接耳机库…</span>
+            <button id="btnRetryCatalog" class="btn-link" type="button" hidden>重试连接</button>
           </div>
         </div>
       </section>
@@ -97,8 +86,9 @@
         <div class="branch-container">
           <header class="branch-header">
             <button id="btnBackToEntry" class="btn-link" type="button">← 返回首页</button>
-            <h1 class="branch-title">先确认，你现在在哪一步。</h1>
-            <p class="branch-sub">不同起点共用同一套 91 节点决策引擎与全库候选池；预算均会在实质探索前确认。</p>
+            <h1 id="branchTitle" class="branch-title" tabindex="-1">先确认，你现在在哪一步。</h1>
+            <p class="branch-sub">可以先确认型号，也可以从你的佩戴和使用需求开始。</p>
+            <p id="branchNeed" class="branch-need" hidden></p>
           </header>
 
           <div class="branch-options">
@@ -109,7 +99,7 @@
               <p>搜索并添加一款或多款型号，立即展示真实商品卡与参考价，跳过冗余动机问答。</p>
 
               <div class="search-box-wrap">
-                <input id="quickSearchInput" class="search-input" type="text" placeholder="搜索品牌或型号（如 FreeBuds 6i、XM5、AirPods 4）" autocomplete="off" />
+                <input id="quickSearchInput" class="search-input" type="text" aria-label="搜索品牌或型号" placeholder="例如：FreeBuds 6i、XM5、AirPods 4" autocomplete="off" />
                 <div id="quickSearchDropdown" class="search-dropdown" hidden></div>
               </div>
 
@@ -124,14 +114,11 @@
 
             <!-- 入口 B：还没想好买什么 -->
             <div class="branch-card">
-              <div class="branch-badge">入口 B · 需求探索</div>
+              <div class="branch-badge">首次选购</div>
               <h2>我还没想好买什么</h2>
-              <p>从「你目前已经拥有耳机了吗？」开始，随有效回答自动发现并排序真实商品。</p>
-              <div class="branch-preview-note">
-                <span>先呈现通用耳机结构拆解，不提前塞入固定旗舰。</span>
-              </div>
+              <p>按你的使用场景、预算和佩戴要求找耳机，约 5–6 步看到取舍。</p>
               <button id="btnStartExplore" class="btn-primary" type="button">
-                从现状开始探索 →
+                开始首次选购 →
               </button>
             </div>
           </div>
@@ -269,7 +256,7 @@
                 </div>
               </div>
               <div class="question-prompt-column">
-                <h2 id="qPromptText" class="q-prompt">正在加载问题…</h2>
+                <h2 id="qPromptText" class="q-prompt" tabindex="-1">正在加载问题…</h2>
                 <div id="qWhyBox" class="q-why-box" hidden></div>
               </div>
 
@@ -313,6 +300,18 @@
         </header>
         <div id="drawerBody" class="record-body"></div>
       </div>
+    </dialog>
+
+    <dialog id="diagramGallery" class="diagram-gallery" aria-labelledby="diagramTitle">
+      <header>
+        <h2 id="diagramTitle">七类耳机结构图</h2>
+        <form method="dialog"><button class="btn-ghost btn-sm" type="submit">关闭</button></form>
+      </header>
+      <label>选择形态 <select id="diagramForm" autofocus></select></label>
+      <a id="diagramOriginal" class="btn-link" target="_blank" rel="noopener" hidden>打开原图</a>
+      <img id="diagramImage" hidden />
+      <p id="diagramError" role="status" hidden>暂时无法加载这张图，可以试试其他形态。</p>
+      <p class="diagram-caption">这些图展示各类耳机的共通部件。具体型号的配置可以在商品资料里查看。</p>
     </dialog>
   </div>
 

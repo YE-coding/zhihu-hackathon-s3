@@ -1,0 +1,821 @@
+{
+  "reviewed_at": "2026-12-10",
+  "v1_direct_match_count": 31,
+  "products": {
+    "sony-wf1000xm5": {
+      "price_audit": {
+        "variant": "WF-1000XM5 铂金银",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": null,
+        "availability": "unverified",
+        "condition": "索尼中国商城公开页面未核实成交金额及地区库存",
+        "url": "https://www.sonystyle.com.cn/products/headphone/wf_1000xm5/wf_1000xm5_n.html",
+        "platform": "索尼中国商城",
+        "summary": "WF-1000XM5 铂金银 · 索尼中国商城公开页面未核实成交金额及地区库存（2026-12-10 核查）"
+      },
+      "playback_measurements": [
+        {
+          "hours": 9.5333,
+          "anc_mode": "on",
+          "benchmark": "soundguys-75db-music",
+          "source_type": "independent_measurement",
+          "url": "https://www.soundguys.com/sony-wf-1000xm5-vs-sony-wf-1000xm4-96068/",
+          "evidence_id": "short-sony-wf1000xm5-playback-lab"
+        }
+      ],
+      "anc_review": {
+        "verified_strong": true,
+        "evidence_id": "short-sony-wf1000xm5-anc-lab",
+        "url": "https://www.soundguys.com/sony-wf-1000xm5-review-95465/"
+      },
+      "multipoint_review": {
+        "supports_simultaneous": true,
+        "verified_pair": null,
+        "evidence_id": "short-sony-wf1000xm5-multipoint",
+        "url": "https://helpguide.sony.net/mdr/2963/v1/zh-cn/contents/TP1001273394.html"
+      },
+      "parts_review": {
+        "tip": {
+          "status": "present",
+          "label": "泡沫隔音耳塞",
+          "url": "https://www.52audio.com/archives/179869.html",
+          "detail": "尺寸合适时，泡沫耳塞能在耳道口形成密封，改善被动隔音。用常走的路段试听，同时留意久戴压力。"
+        },
+        "stem": {
+          "status": "absent",
+          "label": "独立耳柄",
+          "url": "https://www.52audio.com/archives/179869.html",
+          "source_type": "teardown",
+          "detail": "同型号拆解呈豆形机身，无独立耳柄。该机的充电触点仍在外壳上。"
+        }
+      }
+    },
+    "b-69c5ae49": {
+      "price_audit": {
+        "variant": "AeroClip 初代 A3388",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": 764.2,
+        "availability": "listing_shows_stock",
+        "condition": "官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价",
+        "url": "https://detail.youzan.com/show/goods?alias=3ez70de0v3xmt3r&from_source=gbox_seo",
+        "platform": "Anker 安克官方商城",
+        "summary": "AeroClip 初代 A3388 · ¥764.20 · 官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价（2026-12-10 核查）"
+      },
+      "price_offers": [
+        {
+          "offer_id": "short-b-69c5ae49-price",
+          "market": "CN",
+          "value": 764.2,
+          "currency": "CNY",
+          "variant": "AeroClip 初代 A3388",
+          "platform": "Anker 安克官方商城",
+          "date": "2026-12-10",
+          "url": "https://detail.youzan.com/show/goods?alias=3ez70de0v3xmt3r&from_source=gbox_seo",
+          "availability": "listing_shows_stock",
+          "condition": "官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价",
+          "verification": "reference_only",
+          "promotion": "限时折扣",
+          "unconditional": false
+        }
+      ],
+      "multipoint_review": {
+        "supports_simultaneous": true,
+        "verified_pair": null,
+        "evidence_id": "short-b-69c5ae49-multipoint",
+        "url": "https://service.soundcore.com/article-description/soundcore-AeroClip-FAQ"
+      },
+      "parts_review": {
+        "clip": {
+          "status": "present",
+          "url": "https://service.soundcore.com/article-description/soundcore-AeroClip-FAQ",
+          "detail": "夹桥靠弹性把两端固定在耳廓边缘。小耳廓、戴眼镜或跑步时，试着转头并用随附夹套核对是否滑动或压痛。"
+        }
+      }
+    },
+    "huawei-freebuds-6i": {
+      "price_audit": {
+        "variant": "FreeBuds 6i",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": 289,
+        "availability": "unverified",
+        "condition": "华为商城预估到手价，页面同时列 ¥599；未确认优惠条件与地区库存",
+        "url": "https://www.vmall.com/index.html?cid=78147",
+        "platform": "华为商城",
+        "summary": "FreeBuds 6i · ¥289 · 华为商城预估到手价，页面同时列 ¥599；未确认优惠条件与地区库存（2026-12-10 核查）"
+      },
+      "price_offers": [
+        {
+          "offer_id": "short-huawei-freebuds-6i-price",
+          "market": "CN",
+          "value": 289,
+          "currency": "CNY",
+          "variant": "FreeBuds 6i",
+          "platform": "华为商城",
+          "date": "2026-12-10",
+          "url": "https://www.vmall.com/index.html?cid=78147",
+          "availability": "unverified",
+          "condition": "华为商城预估到手价，页面同时列 ¥599；未确认优惠条件与地区库存",
+          "verification": "reference_only",
+          "promotion": "预估到手",
+          "unconditional": false
+        }
+      ],
+      "multipoint_review": {
+        "supports_simultaneous": true,
+        "verified_pair": null,
+        "evidence_id": "short-huawei-freebuds-6i-multipoint",
+        "url": "https://consumer.huawei.com/kh/support/content/en-us15907440/"
+      }
+    },
+    "vivo-tws-4": {
+      "price_audit": {
+        "variant": "vivo TWS 4 标准版",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": 399,
+        "availability": "out_of_stock",
+        "condition": "厂商列 2024 年 3 月上市价 ¥399；标准版页面显示缺货，Hi-Fi 版单独销售",
+        "url": "https://www.vivo.com.cn/vivo/param/vivotws4",
+        "platform": "vivo 中国官网",
+        "summary": "vivo TWS 4 标准版 · ¥399 · 厂商列 2024 年 3 月上市价 ¥399；标准版页面显示缺货，Hi-Fi 版单独销售（2026-12-10 核查）"
+      },
+      "price_offers": [
+        {
+          "offer_id": "short-vivo-tws-4-price",
+          "market": "CN",
+          "value": 399,
+          "currency": "CNY",
+          "variant": "vivo TWS 4 标准版",
+          "platform": "vivo 中国官网",
+          "date": "2026-12-10",
+          "url": "https://www.vivo.com.cn/vivo/param/vivotws4",
+          "availability": "out_of_stock",
+          "condition": "厂商列 2024 年 3 月上市价 ¥399；标准版页面显示缺货，Hi-Fi 版单独销售",
+          "verification": "historical",
+          "promotion": "",
+          "unconditional": null
+        }
+      ],
+      "multipoint_review": {
+        "supports_simultaneous": true,
+        "verified_pair": "phone_and_computer",
+        "evidence_id": "short-vivo-tws-4-multipoint",
+        "url": "https://www.vivo.com.cn/vivo/vivotws4"
+      }
+    },
+    "airpods-4": {
+      "price_audit": {
+        "variant": "AirPods 4 普通版（无主动降噪）",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": 999,
+        "availability": "unverified",
+        "condition": "Apple 中国发布价；京东参考页另有礼包价，未核实裸机库存与成交价",
+        "url": "https://www.apple.com.cn/newsroom/2024/09/apple-introduces-all-new-airpods-4-with-industry-defining-audio-and-design/",
+        "platform": "Apple 中国",
+        "summary": "AirPods 4 普通版（无主动降噪） · ¥999 · Apple 中国发布价；京东参考页另有礼包价，未核实裸机库存与成交价（2026-12-10 核查）"
+      },
+      "price_offers": [],
+      "multipoint_review": {
+        "supports_simultaneous": null,
+        "verified_pair": null,
+        "evidence_id": "short-airpods-4-multipoint",
+        "url": "https://support.apple.com/zh-cn/104988"
+      }
+    },
+    "sony-wh-1000xm5": {
+      "price_audit": {
+        "variant": "WH-1000XM5 玫瑰灰",
+        "collected_at": "2026-12-10",
+        "market": "CN",
+        "currency": "CNY",
+        "value": null,
+        "availability": "unverified",
+        "condition": "索尼中国商城公开页面未核实成交金额及地区库存",
+        "url": "https://www.sonystyle.com.cn/products/headphone/wh_1000xm5/wh_1000xm5_r.html",
+        "platform": "索尼中国商城",
+        "summary": "WH-1000XM5 玫瑰灰 · 索尼中国商城公开页面未核实成交金额及地区库存（2026-12-10 核查）"
+      },
+      "playback_measurements": [
+        {
+          "hours": 31.8833,
+          "anc_mode": "on",
+          "benchmark": "soundguys-75db-music",
+          "source_type": "independent_measurement",
+          "url": "https://www.soundguys.com/sony-wh-1000xm5-vs-bose-noise-cancelling-headphones-700-71868/",
+          "evidence_id": "short-sony-wh-1000xm5-playback-lab"
+        }
+      ],
+      "anc_review": {
+        "verified_strong": true,
+        "evidence_id": "short-sony-wh-1000xm5-anc-lab",
+        "url": "https://www.soundguys.com/sony-wh-1000xm5-review-71783/"
+      },
+      "multipoint_review": {
+        "supports_simultaneous": true,
+        "verified_pair": null,
+        "evidence_id": "short-sony-wh-1000xm5-multipoint",
+        "url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/zh-cn/print.pdf#page=61"
+      }
+    },
+    "b-0acbeeca": {
+      "playback_measurements": [
+        {
+          "hours": 4.8,
+          "anc_mode": "on",
+          "benchmark": "soundguys-75db-music",
+          "source_type": "independent_measurement",
+          "url": "https://www.soundguys.com/samsung-galaxy-buds-pro-review-46564/",
+          "evidence_id": "lab-galaxy-buds-pro-sg-battery"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "short-sony-wf1000xm5-playback-lab",
+      "product_id": "sony-wf1000xm5",
+      "attribute": "battery",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/sony-wf-1000xm5-vs-sony-wf-1000xm4-96068/",
+      "narrative_summary": "开主动降噪连续听音实测 9 小时 32 分钟。",
+      "conditions_note": "SoundGuys 75 dB 峰值连续音乐播放；同型号开降噪状态亦见其 XM3 对比。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wh-1000xm5-playback-lab",
+      "product_id": "sony-wh-1000xm5",
+      "attribute": "battery",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/sony-wh-1000xm5-vs-bose-noise-cancelling-headphones-700-71868/",
+      "narrative_summary": "开主动降噪连续听音实测 31 小时 53 分钟。",
+      "conditions_note": "SoundGuys 75 dB 峰值连续音乐播放；单次充电。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wf1000xm5-anc-lab",
+      "product_id": "sony-wf1000xm5",
+      "attribute": "anc",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/sony-wf-1000xm5-review-95465/",
+      "narrative_summary": "SoundGuys 的同型号听音测试确认它能压低持续噪声，耳塞密封也会挡住部分高频。",
+      "conditions_note": "独立评测的衰减曲线按频段解读，低频与高频不能用一个峰值概括。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wh-1000xm5-anc-lab",
+      "product_id": "sony-wh-1000xm5",
+      "attribute": "anc",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/sony-wh-1000xm5-review-71783/",
+      "narrative_summary": "SoundGuys 的同型号听音测试显示，耳罩贴合后主动降噪可显著压低低频噪声。",
+      "conditions_note": "实验室头模条件；镜腿或佩戴间隙会影响贴合。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wf1000xm5-playback-official",
+      "product_id": "sony-wf1000xm5",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://helpguide.sony.net/mdr/2963/v1/zh-cn/contents/TP1000781898.html",
+      "narrative_summary": "WF-1000XM5 厂商列 AAC 开降噪最长 8 小时、关降噪最长 12 小时；LDAC 为 5／8 小时。",
+      "conditions_note": "单次音乐，按编码分别记录。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-playback-official",
+      "product_id": "b-69c5ae49",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://service.soundcore.com/article-description/soundcore-AeroClip-FAQ",
+      "narrative_summary": "A3388 厂商列单次连续听音约 8 小时。",
+      "conditions_note": "50% 音量、默认 Soundcore Signature 音效；开放式型号没有主动听音降噪。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-huawei-freebuds-6i-playback-official",
+      "product_id": "huawei-freebuds-6i",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freebuds6i/specs/",
+      "narrative_summary": "FreeBuds 6i 厂商列单次开降噪 5 小时、关降噪 8 小时。",
+      "conditions_note": "华为实验室音乐测试；充电盒补电另外计算。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-vivo-tws-4-playback-official",
+      "product_id": "vivo-tws-4",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.vivo.com.cn/vivo/vivotws4",
+      "narrative_summary": "vivo TWS 4 标准版厂商列单次开降噪 6 小时、关降噪 11 小时。",
+      "conditions_note": "vivo 实验室标称单次音乐，不含充电盒。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-airpods-4-playback-official",
+      "product_id": "airpods-4",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://support.apple.com/zh-cn/121203",
+      "narrative_summary": "AirPods 4 普通版厂商标称单次聆听最长 5 小时。",
+      "conditions_note": "AAC、50% 音量；普通版没有主动降噪，避免与降噪款混算。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wf1000xm5-multipoint",
+      "product_id": "sony-wf1000xm5",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://helpguide.sony.net/mdr/2963/v1/zh-cn/contents/TP1001273394.html",
+      "narrative_summary": "WF-1000XM5 支持同时连接两台；连第三台会替换其中一台。",
+      "conditions_note": "先在 Sony 应用打开双设备连接，LE Audio 优先模式有禁用多点的情况。实际设备组合需试连。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-multipoint",
+      "product_id": "b-69c5ae49",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://service.soundcore.com/article-description/soundcore-AeroClip-FAQ",
+      "narrative_summary": "AeroClip A3388 双连接默认打开，可在 Soundcore App 中断开或管理设备。",
+      "conditions_note": "配对第二台需要重新进入配对状态，具体电脑系统和固件需试连。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-huawei-freebuds-6i-multipoint",
+      "product_id": "huawei-freebuds-6i",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/kh/support/content/en-us15907440/",
+      "narrative_summary": "FreeBuds 6i 支持双设备连接，同账号华为设备另支持自动音频切换。",
+      "conditions_note": "自动切换限相同华为账号和 HarmonyOS 3.0 或更新版本；其他设备双连单独核对。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-vivo-tws-4-multipoint",
+      "product_id": "vivo-tws-4",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://www.vivo.com.cn/vivo/vivotws4",
+      "narrative_summary": "vivo TWS 4 标准版厂商明确列出手机、平板、手表与 PC 任意两台的双连接。",
+      "conditions_note": "要在耳机设置打开双连接；具体系统版本和通话切换仍建议试用。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-airpods-4-multipoint",
+      "product_id": "airpods-4",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://support.apple.com/zh-cn/104988",
+      "narrative_summary": "AirPods 4 支持 Apple 设备间自动切换。",
+      "conditions_note": "需同一 Apple 账号、双重认证和兼容系统；跨平台同时双连仍待核实。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wh-1000xm5-multipoint",
+      "product_id": "sony-wh-1000xm5",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/zh-cn/print.pdf#page=61",
+      "narrative_summary": "WH-1000XM5 可通过 Sony 应用开启同时连接两台蓝牙设备。",
+      "conditions_note": "该说明涵盖 WH-1000XM5，实际电脑与手机组合仍需核实。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-open-fit",
+      "product_id": "b-69c5ae49",
+      "attribute": "awareness",
+      "source_type": "official",
+      "source_url": "https://www.soundcore.com/uk/products/a3388-aeroclip-open-earbuds",
+      "narrative_summary": "A3388 采用开放环，耳道保持开放，可以听到周边环境。",
+      "conditions_note": "环境声音会与播放内容同时进入耳朵，实际感受受音量与噪声影响。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-try-small",
+      "product_id": "b-69c5ae49",
+      "attribute": "comfort",
+      "source_type": "personal_experience",
+      "source_url": "https://www.hifireport.com/soundcore-aeroclip-review/",
+      "narrative_summary": "评测汇总称较小耳垂可能下滑。",
+      "conditions_note": "属于主观佩戴记录；小耳廓可先试戴并轻转头，核对夹持点。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-try-glasses",
+      "product_id": "b-69c5ae49",
+      "attribute": "comfort",
+      "source_type": "personal_experience",
+      "source_url": "https://www.macworld.com/article/2776093/soundcore-aeroclip-review.html",
+      "narrative_summary": "Macworld 的佩戴观察认为开放环给眼镜腿留出了位置。",
+      "conditions_note": "属个人体验，戴自己的眼镜试夹并核对位置是否相碰。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-b-69c5ae49-try-run",
+      "product_id": "b-69c5ae49",
+      "attribute": "stability",
+      "source_type": "personal_experience",
+      "source_url": "https://www.runnersworld.com/uk/gear/tech/a64295328/soundcore-aeroclip-review/",
+      "narrative_summary": "Runner’s World 的作者首次跑步试戴没有滑落。",
+      "conditions_note": "单人体验。资料记录若偏松可试用附带的夹套。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "short-sony-wf1000xm5-tear",
+      "product_id": "sony-wf1000xm5",
+      "attribute": "comfort",
+      "source_type": "teardown",
+      "source_url": "https://www.52audio.com/archives/179869.html",
+      "narrative_summary": "WF-1000XM5 的聚氨酯泡沫耳塞与它的紧凑豆形外壳可见于同型号拆解。",
+      "conditions_note": "选耳塞尺寸要同时确认密封和耳道压力。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "lab-freebuds-se3-playback",
+      "product_id": "huawei-freebuds-se-3",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/",
+      "narrative_summary": "按华为实验室的标称，单次听音 9 小时，配充电盒最多 42 小时。",
+      "conditions_note": "默认设置、50% 音量、AAC 编码，听音和通话时间分开记录。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-freebuds-se3-call",
+      "product_id": "huawei-freebuds-se-3",
+      "attribute": "microphone",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/",
+      "narrative_summary": "厂商列出的通话续航为耳机单次 5 小时，配充电盒 24 小时。",
+      "conditions_note": "华为实验室标称，通话环境和设备会影响实际时间。该数值不衡量通话收音质量。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-freebuds-se3-ip54",
+      "product_id": "huawei-freebuds-se-3",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-3/specs/",
+      "narrative_summary": "华为列出的 IP54 防尘抗水等级适用于耳机。",
+      "conditions_note": "受控实验室条件，充电盒不抗水，防护性能会随磨损变化。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-buds-pro-rtings-battery",
+      "product_id": "b-0acbeeca",
+      "attribute": "battery",
+      "source_type": "independent_report",
+      "source_url": "https://www.rtings.com/headphones/reviews/samsung/galaxy-buds-pro-truly-wireless",
+      "narrative_summary": "RTINGS 的初代 Galaxy Buds Pro 评测报告约 4.3 小时连续续航。",
+      "conditions_note": "评测样机结果，摘要未提供完整可比测试条件。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-buds-pro-rtings-anc",
+      "product_id": "b-0acbeeca",
+      "attribute": "anc",
+      "source_type": "independent_report",
+      "source_url": "https://www.rtings.com/headphones/reviews/samsung/galaxy-buds-pro-truly-wireless",
+      "narrative_summary": "RTINGS 测试了初代 Galaxy Buds Pro 的主动降噪，评测给出正面评价。",
+      "conditions_note": "评测按声音频段核对隔音，描述不能直接横比其他口径的最大降噪深度。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-air4pro-playback",
+      "product_id": "oppo-enco-air4-pro",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.oppo.com/ph/accessories/enco-air4-pro/specs/",
+      "narrative_summary": "OPPO 标称 Enco Air4 Pro 关闭降噪单次 12 小时，最大降噪下单次 5.5 小时。",
+      "conditions_note": "OPPO 菲律宾规格页 ETEA1。AAC、50% 音量及默认设置的厂商测试。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-air4pro-protection",
+      "product_id": "oppo-enco-air4-pro",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://www.oppo.com/ph/accessories/enco-air4-pro/specs/",
+      "narrative_summary": "OPPO 的 ETEA1 规格注明耳机 IP55。",
+      "conditions_note": "来源对应耳机本体，未注明充电盒同等防护。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-air4pro-dual",
+      "product_id": "oppo-enco-air4-pro",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://www.oppo.com/en/accessories/enco-air4-pro/",
+      "narrative_summary": "OPPO 全球产品页列出蓝牙双设备连接。",
+      "conditions_note": "页面举例在手机和平板之间切换，具体机型组合仍需核验。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-galaxy-buds-pro-sg-battery",
+      "product_id": "b-0acbeeca",
+      "attribute": "battery",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/samsung-galaxy-buds-pro-review-46564/",
+      "narrative_summary": "SoundGuys 测得初代 Galaxy Buds Pro 开启降噪连续听音 4 小时 48 分钟。",
+      "conditions_note": "SoundGuys 连续播放音乐，峰值 75 dB SPL，降噪开启。",
+      "condition": {
+        "benchmark": "soundguys-75db-music",
+        "anc_mode": "on"
+      },
+      "hours": 4.8,
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-freearc-playback",
+      "product_id": "b-ff80b51c",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freearc/specs/",
+      "narrative_summary": "华为标称 FreeArc 单次听音 7 小时、配充电盒 28 小时。",
+      "conditions_note": "搭配 HarmonyOS 5 的 Mate 70 系列，AAC、50% 音量及默认配置。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-freearc-protection",
+      "product_id": "b-ff80b51c",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freearc/specs/",
+      "narrative_summary": "FreeArc 耳机具备 IP57 防护，充电盒不抗水。",
+      "conditions_note": "来源注明受控实验室静水测试，防护能力随使用变化。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-freearc-latency",
+      "product_id": "b-ff80b51c",
+      "attribute": "latency",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freearc/specs/",
+      "narrative_summary": "华为规格列出游戏低时延功能。",
+      "conditions_note": "支持条件为部分 EMUI 11 或 HarmonyOS 2.0 以上的华为设备，页面未提供可横比的延迟测量。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-honor-x7-playback",
+      "product_id": "honor-earbuds-x7",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.honor.com/cn/audio/honor-earbuds-x7/",
+      "narrative_summary": "荣耀标称 Earbuds X7 配合充电盒可累计听音 40 小时。",
+      "conditions_note": "荣耀设备、50% 音量、默认设置下的连续音乐播放和多次补电。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-honor-x7-protection",
+      "product_id": "honor-earbuds-x7",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://www.honor.com/cn/audio/honor-earbuds-x7/",
+      "narrative_summary": "Earbuds X7 耳机支持 IP54 防尘抗水溅。",
+      "conditions_note": "荣耀公布的防护等级针对耳机本体。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-honor-x7-find",
+      "product_id": "honor-earbuds-x7",
+      "attribute": "findability",
+      "source_type": "official",
+      "source_url": "https://www.honor.com/cn/audio/honor-earbuds-x7/",
+      "narrative_summary": "Earbuds X7 可用响铃辅助寻找，只适用于还能连接的近距离场景。",
+      "conditions_note": "厂商的近距离数据来自无障碍且较安静的环境；页面注明无地图查找。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-redmi6pro-bluetooth",
+      "product_id": "redmi-buds-6-pro",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/global/product/redmi-buds-6-pro/specs/",
+      "narrative_summary": "小米全球规格页将 Redmi Buds 6 Pro 的蓝牙版本列为 5.3。",
+      "conditions_note": "对应全球版公开规格，版本号不能证明指定设备的功能兼容。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-redmi6pro-protection",
+      "product_id": "redmi-buds-6-pro",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/uk/support/faq/details/KA-516443/",
+      "narrative_summary": "小米支持页列出 Redmi Buds 6 Pro 的 IP54 防护。",
+      "conditions_note": "厂商公开资料，限产品支持页所述的防溅条件。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-redmi6pro-anc",
+      "product_id": "redmi-buds-6-pro",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/global/support/faq/details/KA-516443/",
+      "narrative_summary": "小米支持页列出自适应主动降噪以及可调整的降噪等级。",
+      "conditions_note": "可通过小米耳机应用或设备的设置选项操作，峰值宣传口径不用于排序。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-1more-q21-spec-connection",
+      "product_id": "1more-q21",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://usa.1more.com/products/1more-true-wireless-headphones-q21",
+      "narrative_summary": "万魔美国的 ANC TWS Q21 页面列出蓝牙 5.4 与双设备连接。",
+      "conditions_note": "厂商功能规格，未据此推定具体设备组合。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-1more-q21-spec-microphone",
+      "product_id": "1more-q21",
+      "attribute": "microphone",
+      "source_type": "official",
+      "source_url": "https://usa.1more.com/products/1more-true-wireless-headphones-q21",
+      "narrative_summary": "万魔 Q21 产品页列四麦克风通话降噪。",
+      "conditions_note": "这一项针对语音拾取；清晰度还需要按环境单独测量。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-1more-q21-spec-protection",
+      "product_id": "1more-q21",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://usa.1more.com/products/1more-true-wireless-headphones-q21",
+      "narrative_summary": "万魔美国页面注明 Q21 为 IPX5。",
+      "conditions_note": "官方耐水规格；字母 X 不表示有已公布的防尘等级。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-melobudspro-battery-ht08",
+      "product_id": "qcy-melobuds-pro",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.qcy.com/products/qcy-melobuds-pro",
+      "narrative_summary": "QCY 标称 HT08 耳机单次播放为关降噪 8.5 小时、开降噪 7.5 小时，配盒最高 34 小时。",
+      "conditions_note": "品牌规格；配盒时长和耳机单次的口径分别核对。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-melobudspro-awareness",
+      "product_id": "qcy-melobuds-pro",
+      "attribute": "awareness",
+      "source_type": "official",
+      "source_url": "https://www.qcy.com/products/qcy-melobuds-pro",
+      "narrative_summary": "QCY 给 HT08 列出可调通透及人声增强。",
+      "conditions_note": "是环境声模式的功能说明，听见环境声音的程度需按佩戴和声源核对。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-aeroclip-bluetooth-spec",
+      "product_id": "b-69c5ae49",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://www.soundcore.com/uk/products/a3388-aeroclip-open-earbuds",
+      "narrative_summary": "英国品牌站资料将 AeroClip A3388 列为蓝牙 5.4。",
+      "conditions_note": "蓝牙版本不能直接确认具体设备的高级功能。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-buds6-japan-protection",
+      "product_id": "b-3f7a0b7e",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/jp/support/faq/details/KA-704026/",
+      "narrative_summary": "日本支持资料对 Xiaomi Buds 6 分别列出耳机 IP54、充电盒 IPX2。",
+      "conditions_note": "对应 Xiaomi Buds 6 日本场景的产品问答，耳机与充电盒不能混用同一等级。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-x3air-power-input",
+      "product_id": "edifier-x3-air",
+      "attribute": "charging",
+      "source_type": "official",
+      "source_url": "https://www.edifier.com/cn/product/product-specs-629.html",
+      "narrative_summary": "规格表列 5V 输入，耳机 200 mA，充电盒 1 A。",
+      "conditions_note": "这是输入规格，实际功率和耗时要看充电条件与电量。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-mc1pro-eu-protection",
+      "product_id": "b-ac0450b4",
+      "attribute": "protection",
+      "source_type": "official",
+      "source_url": "https://eu.baseus.com/products/bowie-mc1-pro-open-ear-tws-earbuds?sku=A0102504",
+      "narrative_summary": "欧洲版 Bowie MC1 Pro 标称 IP67。",
+      "conditions_note": "对应欧洲开放式耳机 SKU A0102504；不能推断盒的防护。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-mc1pro-eu-connect",
+      "product_id": "b-ac0450b4",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://eu.baseus.com/products/bowie-mc1-pro-open-ear-tws-earbuds?sku=A0102504",
+      "narrative_summary": "欧洲规格表注明蓝牙 6.0，页面列有 LDAC。",
+      "conditions_note": "LDAC 需要音源兼容；地区 SKU 功能需要按所购版本核对。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-ugreens8-ws218-anc",
+      "product_id": "b-9783d9cb",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.lulian.cn/product/1235.html",
+      "narrative_summary": "绿联称 WS218 耳夹式机身通过双馈方案支持主动听音降噪。",
+      "conditions_note": "厂商功能描述，与通话降噪分别判断，未给同条件横测。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-ugreens8-ws218-battery",
+      "product_id": "b-9783d9cb",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.lulian.cn/product/1235.html",
+      "narrative_summary": "WS218 规格标称单次约 8.5 小时，配盒可至 35 小时。",
+      "conditions_note": "公开叙述没有说明这一续航数字对应的降噪状态。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "lab-ugreens8-ws218-driver",
+      "product_id": "b-9783d9cb",
+      "attribute": "sound",
+      "source_type": "official",
+      "source_url": "https://www.lulian.cn/product/1235.html",
+      "narrative_summary": "厂商列出 11 mm 双磁动圈和 LDAC 解码。",
+      "conditions_note": "物理单元与编解码是规格，不能直接推出播放效果。 保留原地区与条件；用途为资料说明。",
+      "collected_at": "2026-12-06",
+      "reviewed_at": "2026-12-10",
+      "review_basis": "V1.0 direct catalogue identity match"
+    }
+  ]
+}

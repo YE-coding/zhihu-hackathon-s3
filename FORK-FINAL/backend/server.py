@@ -220,7 +220,10 @@ class ForkHandler(BaseHTTPRequestHandler):
                 mode = body.get("mode", "explore")
                 user_ids = body.get("user_product_ids") or []
                 conservative_skip = bool(body.get("conservative_skip", False))
-                resp = self._decision("start_session", mode=mode, user_product_ids=user_ids, conservative_skip=conservative_skip)
+                resp = self._decision(
+                    "start_session", mode=mode, user_product_ids=user_ids,
+                    conservative_skip=conservative_skip, flow=body.get("flow", "classic"),
+                )
                 self._send_json(200, resp)
                 return
 

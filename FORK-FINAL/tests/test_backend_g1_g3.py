@@ -114,16 +114,16 @@ class TestForkBackendG1AndG3(unittest.TestCase):
 
         r_g1, t_g1 = self._run_scripted_session("explore", [], answers, conservative_skip=False)
         self.assertEqual(r_g1["status"], "completed")
-        self.assertIn(r_g1["result"]["outcome"], ("buy", "conditional"))
-        self.assertIsNotNone(r_g1["result"]["primary"])
-        self.assertLessEqual(r_g1["result"]["primary"]["ref_price"], 500)
+        self.assertEqual(r_g1["result"]["outcome"], "insufficient_data")
+        self.assertIsNone(r_g1["result"]["primary"])
+        self.assertGreater(r_g1["candidate_counts"]["pending"], 0)
         # Must traverse multiple chapters (00 through 07 + 09)
         chapters_visited = {x.get("chapter") for x in t_g1 if "chapter" in x}
         self.assertGreaterEqual(len(chapters_visited), 6)
 
         r_g3, t_g3 = self._run_scripted_session("explore", [], answers, conservative_skip=True)
         self.assertEqual(r_g3["status"], "completed")
-        self.assertIsNotNone(r_g3["result"]["primary"])
+        self.assertIsNone(r_g3["result"]["primary"])
         self.assertLessEqual(len(t_g3), len(t_g1))
 
     def test_04_different_answers_produce_different_branches(self):
@@ -163,7 +163,7 @@ class TestForkBackendG1AndG3(unittest.TestCase):
         self.assertEqual(len(r["result"]["user_candidate_states"]), 3)
 
     def test_06_conflict_reject_in_ear_and_need_anc(self):
-        # Explicitly exclude head-worn alternatives with unknown current prices.
+        # The selected open-ear product has an explicit lack of listening ANC.
         def answers(kind, obj, resp):
             if kind == "conflict":
                 # Keep constraints -> settle as no_match or limited
@@ -179,20 +179,21 @@ class TestForkBackendG1AndG3(unittest.TestCase):
                 return False
             return False
 
-        r, trace = self._run_scripted_session("explore", [], answers, conservative_skip=False)
+        r, trace = self._run_scripted_session("quick", ["b-69c5ae49"], answers, conservative_skip=False)
         self.assertTrue(any(x["node_id"] == "08.01:conflict" for x in trace))
         self.assertEqual(r["status"], "completed")
 
     def test_07_budget_100_cny_real_low_price_products(self):
-        # Verify 100 CNY does NOT return empty catalog erroneously (e.g. edifier-x3-air is 88 CNY)
+        # A low reference price alone cannot qualify a product or remove other unknown quotes.
         s = self.engine.start_session(mode="quick", user_product_ids=[])
         r = self.engine.submit_answer(s["session_id"], "01.02", [], revision=s["revision"])
         r = self.engine.submit_answer(s["session_id"], "01.03", True, revision=r["revision"])
         r = self.engine.submit_answer(s["session_id"], "01.04", 100, revision=r["revision"])
-        self.assertGreaterEqual(r["candidate_counts"]["eligible"], 1)
-        for item in r["current_turn_rank"]:
-            if item["ref_price"] is not None:
-                self.assertLessEqual(item["ref_price"], 100)
+        self.assertEqual(r["candidate_counts"]["eligible"], 0)
+        self.assertEqual(r["candidate_counts"]["excluded"], 0)
+        item = next(row for row in r["current_turn_rank"] if row["product_id"] == "edifier-x3-air")
+        self.assertEqual(item["state"], "pending")
+        self.assertIn("price_unknown", item["reason_codes"])
 
     def test_08_step_back_idempotency_and_revision_conflict(self):
         s = self.engine.start_session()

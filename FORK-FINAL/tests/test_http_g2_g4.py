@@ -65,8 +65,9 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
         code_html, html_raw = self._get("/")
         self.assertEqual(code_html, 200)
         html = html_raw.decode("utf-8")
-        self.assertIn("把犹豫的事，写下来。", html)
-        self.assertIn("已有品类：耳机", html)
+        self.assertIn("选耳机，先想清楚怎么用。", html)
+        self.assertIn("搜索耳机型号", html)
+        self.assertIn("体验一组对比", html)
 
     def test_02_material_templates_and_assets_accessible(self):
         code, raw = self._get("/api/module_templates")
@@ -212,7 +213,7 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
             self._post("/api/session/zhihu", {"session_id": sid, "topic_id": "02.04"})
         self.assertEqual(rejected.exception.code, 400)
 
-    def test_quick_shortlist_budget_suggestion_and_record_replay(self):
+    def test_quick_shortlist_price_pending_and_record_replay(self):
         selected = ["edifier-x3-air", "huawei-freebuds-6i"]
         for ids, expected_mode in ((selected[:1], "single"), (selected, "multi"), (selected + ["vivo-tws-4"], "multi")):
             _, initial = self._post("/api/session/start", {"mode": "quick", "user_product_ids": ids})
@@ -226,14 +227,11 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
             products = budget["workbench_products"]
             self.assertEqual(budget["presentation_mode"], expected_mode)
             self.assertEqual({p["product_id"] for p in products if p["is_user_candidate"]}, set(ids))
-            self.assertEqual(sum(p["is_suggested"] for p in products), int(len(ids) == 2))
+            self.assertFalse(any(p["is_suggested"] for p in products))
             for product in products:
-                if product["is_suggested"]:
-                    self.assertEqual(product["state"], "eligible")
-                    self.assertLessEqual(product["ref_price"], 120)
-                if product["product_id"] == "huawei-freebuds-6i":
-                    self.assertEqual(product["state"], "excluded")
-                    self.assertIsNone(product["rank"])
+                self.assertEqual(product["state"], "pending")
+                self.assertIsNone(product["rank"])
+                self.assertIsNone(product["budget_quote"])
             for _ in range(2):
                 self._post("/api/session/custom", {"session_id": sid, "text": "午休也会使用", "request_id": "fixture-note"})
             _, replayed = self._post("/api/session/back", {"session_id": sid, "revision": budget["revision"]})
@@ -270,6 +268,17 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
             self.assertEqual(evidence["product_id"], product["id"])
             self.assertEqual(evidence["source_url"], spec["source_url"])
             self.assertEqual(evidence["condition"], spec["condition"])
+
+    def test_search_requires_all_model_terms_and_keeps_ambiguous_matches(self):
+        for query, ids in (
+            ("IE 200", set()),
+            ("Sony WF-1000XM5", {"sony-wf1000xm5"}),
+            ("XM5", {"sony-wf1000xm5", "sony-wh-1000xm5"}),
+        ):
+            with self.subTest(query=query):
+                code, raw = self._get(f"/api/search?{urllib.parse.urlencode({'q': query})}")
+                self.assertEqual(code, 200)
+                self.assertEqual({item["id"] for item in json.loads(raw)["results"]}, ids)
 
 
 if __name__ == "__main__":

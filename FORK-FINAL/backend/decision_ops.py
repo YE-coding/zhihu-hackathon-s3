@@ -287,7 +287,7 @@ def settle_final_result(
         next_step = "可查看下方排除原因，并考虑放宽预算上限、形态限制或接口要求后重新评估。"
     elif len(eligible_ranked) == 0 and len(pending_ranked) > 0:
         outcome = "insufficient_data"
-        primary = pending_ranked[0]
+        primary = None
         summary = "当前候选均存在关键参数或价格/兼容性待核实项，暂无足够依据给出无条件主推荐。"
         next_step = "以下列出待核实候选及其缺失字段，补充核验后可得出确定结论。"
     elif motivation == "desire" and facts.get("has_current") is True and facts.get("old_working") is True and facts.get("old_pain") is False and facts.get("new_use") is False and len(user_ids) == 0:
@@ -361,7 +361,7 @@ def settle_final_result(
             "pending_count": screened["counts"]["pending"],
             "excluded_count": screened["counts"]["excluded"],
             "budget_max": budget_max,
-            "price_disclaimer": "价格均为历史参考快照（reference_only），不保证全网最低价或当前实时有货。",
+            "price_disclaimer": "预算仅采用 7 天内核实可购且无需额外优惠条件的大陆报价。库存及成交价以下单页为准。",
         },
     }
     return result, all_valid_ranked, final_weights

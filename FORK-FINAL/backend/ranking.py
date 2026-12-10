@@ -7,7 +7,8 @@ Implements:
 4. Final ranking (final_rank) with pairwise preference weights and uncertainty intervals
 """
 from typing import Any, Dict, List, Optional, Tuple
-from catalog import ATTR_TO_GROUP, CORE_GROUPS, GROUP_LABELS, _safe_float
+from catalog import ATTR_TO_GROUP, CORE_GROUPS, GROUP_LABELS
+from verification import continuous_measurement, price_review
 
 
 # Chapter -> Frontend Stage Mapping (V4 Section 3)
@@ -58,12 +59,12 @@ def screen_product(product: Dict[str, Any], state: Dict[str, Any]) -> Tuple[str,
     min_hours = constraints.get("minimum_continuous_hours")
 
     # 1. Budget check
-    ref_price = product.get("ref_price")
     if budget_max is not None:
-        if ref_price is None:
-            pending_reasons.append("price_unknown")
-        elif ref_price > float(budget_max):
-            reasons.append(f"over_budget:{int(ref_price)}>{int(budget_max)}")
+        quote, missing_quote = price_review(product, state.get("as_of"))
+        if quote is None:
+            pending_reasons.append(missing_quote)
+        elif quote["value"] > budget_max:
+            reasons.append(f"over_budget:{quote['value']:g}>{budget_max:g}")
 
     # 2. Form hard exclusions
     ear_contact = product.get("form", {}).get("ear_contact")
@@ -88,14 +89,26 @@ def screen_product(product: Dict[str, Any], state: Dict[str, Any]) -> Tuple[str,
 
     # 4. Minimum continuous hours (if confirmed hard constraint)
     if min_hours is not None:
-        specs = product.get("specs", {})
-        b_single = _safe_float((specs.get("battery_single_anc_on_h") or {}).get("value"))
-        if b_single is None:
-            b_single = _safe_float((specs.get("battery_single_h") or {}).get("value"))
-        if b_single is None:
+        measurement = continuous_measurement(product, constraints.get("playback"))
+        if measurement is None:
             pending_reasons.append("battery_single_unknown")
-        elif b_single < float(min_hours):
-            reasons.append(f"below_min_hours:{b_single}<{min_hours}")
+        elif measurement["hours"] < float(min_hours):
+            reasons.append(f"below_min_hours:{measurement['hours']}<{min_hours}")
+
+    if constraints.get("strong_anc"):
+        features = product.get("features", {})
+        anc_review = product.get("anc_review") or {}
+        if features.get("anc_status") == "known" and features.get("anc") is False:
+            reasons.append("no_listening_anc")
+        elif not anc_review.get("verified_strong"):
+            pending_reasons.append("strong_anc_unverified")
+
+    if constraints.get("require_multipoint"):
+        multipoint = product.get("multipoint_review") or {}
+        if multipoint.get("supports_simultaneous") is False:
+            reasons.append("no_multipoint")
+        elif not multipoint.get("verified_pair"):
+            pending_reasons.append("multipoint_unverified")
 
     # 5. Primary device compatibility check (only exclude on explicit incompatibility)
     primary_dev = state.get("devices", {}).get("primary")
@@ -252,6 +265,7 @@ def score_products_with_weights(
             "brand": p["brand"],
             "image": p["image"],
             "ref_price": p["ref_price"],
+            "budget_quote": price_review(p, state.get("as_of"))[0],
             "form": p["form"],
             "state": st,
             "is_user_candidate": p["id"] in user_ids,

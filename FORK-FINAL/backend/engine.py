@@ -16,6 +16,9 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from catalog import ATTR_TO_GROUP, CORE_GROUPS, CatalogStore
 from zhihu import available_topics
+from verification import mainland_date
+from short_flow import NODES as SHORT_NODES, apply_answer as apply_short_answer
+from short_result import decision_details
 from decision_ops import (
     _clean_conflict,
     compute_pairwise_weights,
@@ -101,13 +104,19 @@ def _new_base_state(
     mode: str = "explore",
     user_product_ids: Optional[List[str]] = None,
     conservative_skip: bool = False,
+    flow: str = "classic",
+    as_of: Optional[str] = None,
 ) -> Dict[str, Any]:
     quick = (mode == "quick") or bool(user_product_ids)
     entry_cursor = catalog.questions_raw.get("quick_entry", "01.02") if quick else catalog.questions_raw.get("entry", "00.01")
     if quick and user_product_ids:
         entry_cursor = "01.03"
 
+    if flow == "short-1":
+        entry_cursor = "s.scene"
     state: Dict[str, Any] = {
+        "flow": flow,
+        "as_of": as_of or mainland_date(),
         "session_id": session_id,
         "revision": 0,
         "config_version": catalog.config_version,
@@ -177,7 +186,7 @@ class DecisionEngine:
         if not selected:
             return screen_all_products(self.catalog.products, state)
 
-        if refill:
+        if refill and state.get("flow") != "short-1":
             suggested = None
             if len(selected) == 2 and state["budget"]["max"] is not None:
                 market = screen_all_products(self.catalog.products, state)
@@ -198,10 +207,13 @@ class DecisionEngine:
         mode: str = "explore",
         user_product_ids: Optional[List[str]] = None,
         conservative_skip: bool = False,
+        flow: str = "classic",
     ) -> Dict[str, Any]:
+        if flow not in ("classic", "short-1"):
+            raise ValueError("不支持的决策流程")
         sid = f"s_{uuid.uuid4().hex}"
         valid_ids = self._selected_ids(user_product_ids or [])
-        state = _new_base_state(sid, self.catalog, mode=mode, user_product_ids=valid_ids, conservative_skip=conservative_skip)
+        state = _new_base_state(sid, self.catalog, mode, valid_ids, conservative_skip, flow)
         screened = self._screen_session(state)
 
         # Initial turn rank
@@ -213,7 +225,8 @@ class DecisionEngine:
 
         # Advance cursor through any initial guards
         skipped_log: List[Dict[str, Any]] = []
-        self._advance_to_interactive(state, screened, skipped_log)
+        if flow == "classic":
+            self._advance_to_interactive(state, screened, skipped_log)
 
         self.sessions[sid] = state
         return self._build_response(state, screened, skipped_log=skipped_log)
@@ -254,6 +267,9 @@ class DecisionEngine:
 
         if state["cursor"] != node_id:
             raise ValueError(f"NODE_MISMATCH: expected {state['cursor']}, got {node_id}")
+
+        if state.get("flow") == "short-1":
+            return self._submit_short(state, node_id, answer, idempotency_key)
 
         node = self.catalog.nodes.get(node_id)
         if not node:
@@ -349,6 +365,27 @@ class DecisionEngine:
         if idempotency_key:
             state["idempotency"][idempotency_key] = resp
         return resp
+
+    def _submit_short(self, state, node_id, answer, idempotency_key):
+        node = SHORT_NODES[node_id]
+        state["cursor"], parsed = apply_short_answer(state, node, answer)
+        state["history"].append({
+            "type": "answer", "node_id": node_id, "chapter": "s", "answer": parsed,
+            "revision": state["revision"], "ts": time.time(),
+        })
+        state["revision"] += 1
+        screened = self._screen_session(state)
+        weights = compute_group_weights(state)
+        state["current_turn_rank"] = score_products_with_weights(screened["eligible"] + screened["pending"], weights, state)
+        state["stage_weights"] = weights
+        if state["cursor"] == "s.done":
+            self._settle(state, screened)
+            state["result"]["decision_details"] = decision_details(self.catalog, state, screened)
+        highlighted = [node["highlight_module"]] if node["highlight_module"] else []
+        response = self._build_response(state, screened, answered_hl=highlighted)
+        if idempotency_key:
+            state["idempotency"][idempotency_key] = response
+        return response
 
     def submit_compare(
         self,
@@ -482,14 +519,18 @@ class DecisionEngine:
         user_ids = state["candidate"]["initial_user_ids"]
         conservative_skip = state.get("conservative_skip", False)
 
-        new_state = _new_base_state(session_id, self.catalog, mode=mode, user_product_ids=user_ids, conservative_skip=conservative_skip)
+        new_state = _new_base_state(
+            session_id, self.catalog, mode, user_ids, conservative_skip,
+            state.get("flow", "classic"), state.get("as_of"),
+        )
         self.sessions[session_id] = new_state
         screened = self._screen_session(new_state)
         init_w = compute_group_weights(new_state)
         new_state["current_turn_rank"] = score_products_with_weights(screened["eligible"] + screened["pending"], init_w, new_state)
         new_state["stage_rank"] = list(new_state["current_turn_rank"])
         new_state["stage_weights"] = init_w
-        self._advance_to_interactive(new_state, screened, [])
+        if new_state["flow"] == "classic":
+            self._advance_to_interactive(new_state, screened, [])
 
         for ev in old_history:
             if ev["type"] == "answer":
@@ -706,7 +747,10 @@ class DecisionEngine:
 
     def _workbench_products(self, state: Dict[str, Any], screened: Dict[str, Any]) -> List[Dict[str, Any]]:
         selected = state["candidate"]["user_ids"]
-        before_budget = state["budget"]["max"] is None
+        if state.get("flow") == "short-1":
+            before_budget = state["cursor"] in ("s.scene", "s.budget")
+        else:
+            before_budget = state["budget"]["max"] is None
         if before_budget and not selected:
             return []
         ranks = state["final_rank"] if state["status"] == "completed" else state["current_turn_rank"]
@@ -731,7 +775,7 @@ class DecisionEngine:
         for event in state["history"] + state["notes"]:
             entry = {key: value for key, value in event.items() if key not in ("request_id", "revision")}
             if event["type"] == "answer":
-                node = self.catalog.nodes[event["node_id"]]
+                node = SHORT_NODES.get(event["node_id"]) or self.catalog.nodes[event["node_id"]]
                 entry["question"] = node["question"]
                 if node["kind"] == "product_input":
                     entry["answer"] = [self.catalog.product_map[pid]["name"] for pid in event["answer"]]
@@ -749,7 +793,7 @@ class DecisionEngine:
         stage_updated: bool = False,
         skipped_log: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
-        cur_node = self.catalog.nodes.get(state["cursor"])
+        cur_node = SHORT_NODES.get(state["cursor"]) or self.catalog.nodes.get(state["cursor"])
         next_q = None
         next_hl: List[str] = []
         comparison = None
@@ -781,7 +825,8 @@ class DecisionEngine:
             pres_mode = "single"
         elif state["candidate"]["user_ids"]:
             pres_mode = "multi"
-        elif state["budget"]["max"] is None and not state["candidate"]["user_ids"]:
+        elif ((state.get("flow") == "short-1" and state["cursor"] in ("s.scene", "s.budget")) or
+              (state.get("flow") != "short-1" and state["budget"]["max"] is None)):
             pres_mode = "exploded"
         elif len(screened["eligible"]) + len(screened["pending"]) == 1:
             pres_mode = "single"
@@ -790,6 +835,7 @@ class DecisionEngine:
 
         answered_cnt = sum(1 for h in state["history"] if h["type"] == "answer")
         return {
+            "flow": state.get("flow", "classic"),
             "session_id": state["session_id"],
             "revision": state["revision"],
             "config_version": state["config_version"],

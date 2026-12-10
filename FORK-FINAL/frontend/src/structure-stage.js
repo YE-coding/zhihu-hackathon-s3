@@ -11,7 +11,7 @@ export function createStructureStage(root) {
   const title = get("structureTitle"), modeLabel = get("structureScope"), partDetail = get("structurePartDetail");
   const exampleLabel = get("structureExampleLabel"), exampleSelect = get("structureExample");
   let scene, loading, model, context, example, selection, currentModules = [];
-  let generation = 0, frame = 0, value = 1, target = 1;
+  let displayedKey, generation = 0, frame = 0, value = 1, target = 1;
 
   for (const form of Object.values(FORMS)) exampleSelect.add(new Option(form.label, form.id));
 
@@ -47,6 +47,14 @@ export function createStructureStage(root) {
     partDetail.textContent = part ? `${part.label} · ${part.detail}` :
       ids.length ? `当前判断关联 · ${model.parts.filter((item) => ids.includes(item.id)).map((item) => item.label).join("、")}` :
         model ? "点击部件查看说明，或拖动进度拆解。" : "";
+    if (part?.url) {
+      const source = document.createElement("a");
+      source.href = part.url;
+      source.target = "_blank";
+      source.rel = "noopener";
+      source.textContent = part.status === "absent" ? "同型号拆解 ↗" : "原始出处 ↗";
+      partDetail.append(" ", source);
+    }
     partDetail.hidden = !model;
   }
 
@@ -73,6 +81,7 @@ export function createStructureStage(root) {
     const product = context.product;
     const profile = product ? productStructure(product) : FORMS[example || context.exampleForm || "in-ear"];
     const next = profile?.id ? profile : null;
+    const modelKey = next ? `${next.id}:${product?.product_id || product?.id || "example"}` : "";
     title.textContent = context.multi ? `${context.inspected ? "正在查看" : product.rank === 1 ? "当前第 1 名" : "当前候选"} · ${product.name}` :
       product ? profile.label : `${profile.label} · 通用示例`;
     modeLabel.textContent = next ? `${context.multi ? `${profile.label} · ` : ""}${String(next.parts.length).padStart(2, "0")} 组部件 · 形态示意` :
@@ -94,7 +103,7 @@ export function createStructureStage(root) {
     photo.alt = product?.name || "";
     controls.hidden = !next;
     photoToggle.hidden = !next;
-    if (model === next) {
+    if (displayedKey === modelKey) {
       if (!next) status.textContent = `${profile.label} · 请参考产品外观与规格资料。`;
       updateFocus();
       return;
@@ -102,6 +111,7 @@ export function createStructureStage(root) {
 
     stopScene();
     model = next;
+    displayedKey = modelKey;
     setReady(false);
     status.hidden = false;
     root.dataset.modelState = next ? "loading" : "photo";
@@ -156,6 +166,7 @@ export function createStructureStage(root) {
     clear() {
       stopScene();
       model = undefined;
+      displayedKey = undefined;
       selection = null;
       example = null;
     },
