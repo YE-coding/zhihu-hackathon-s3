@@ -1,0 +1,1262 @@
+{
+  "data_version": "2026-12-10-catalog-79",
+  "products": [
+    {
+      "id": "apple-earpods-usb-c",
+      "brand": "Apple",
+      "model": "EarPods USB-C",
+      "identity": {
+        "name": "苹果 EarPods USB-C 有线版",
+        "source_url": "https://www.apple.com.cn/shop/product/myqy3fe/a",
+        "status": "known"
+      },
+      "variant": "USB-C 版",
+      "aliases": [
+        "EarPods USB-C",
+        "EarPods Type-C",
+        "EarPods USB C",
+        "苹果有线耳机 USB-C",
+        "MYQY3FE/A"
+      ],
+      "form": {
+        "ear_contact": "half-in-ear",
+        "acoustic_structure": "open",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://www.apple.com.cn/shop/product/myqy3fe/a"
+      },
+      "connection": {
+        "type": "wired",
+        "interfaces": [
+          "usb-c"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "unknown",
+          "windows": "unknown",
+          "macos": "known",
+          "basis": "需具备支持音频的 USB-C 接口；Apple 页面列明最低系统版本。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {},
+      "specs": {},
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 149,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "Apple 中国大陆在线商店",
+          "url": "https://www.apple.com.cn/shop/product/myqy3fe/a",
+          "quote_label": "官方标价",
+          "condition": "Apple 页面显示可加入购物袋；地区库存及配送未核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "listing_shows_order_button",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "apple-earpods-usb-c-quote-1",
+          "variant": "USB-C 版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "apple-airpods-pro-3",
+      "brand": "Apple",
+      "model": "AirPods Pro 3",
+      "identity": {
+        "name": "苹果 AirPods Pro 3",
+        "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+        "status": "known"
+      },
+      "variant": "MFHP4CH/A 国行公开版",
+      "aliases": [
+        "AirPods Pro3",
+        "AirPods Pro 第三代",
+        "苹果 AirPods Pro 3",
+        "MFHP4CH/A"
+      ],
+      "form": {
+        "ear_contact": "in-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://www.apple.com.cn/airpods-pro/specs/"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": true,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+          "source_type": "official",
+          "evidence_id": "catalog79-apple-airpods-pro-3-anc"
+        }
+      },
+      "specs": {
+        "battery_single_anc_on_h": {
+          "value": 8,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "同时开启空间音频和头部追踪标称 7.5 小时。",
+          "evidence_id": "catalog79-apple-airpods-pro-3-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 1899,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "Apple 中国大陆在线商店",
+          "url": "https://www.apple.com.cn/shop/buy-airpods/airpods-pro-3",
+          "quote_label": "官方标价",
+          "condition": "标准包装的单件标价；地区库存及配送待核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "apple-airpods-pro-3-quote-1",
+          "variant": "MFHP4CH/A 国行公开版"
+        },
+        {
+          "value": 1549,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-airpods-pro-er-ji-v1",
+          "quote_label": "渠道参考",
+          "condition": "国行 MFHP4CH/A 的指南参考，成交价及库存以商品页为准。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "apple-airpods-pro-3-quote-2",
+          "variant": "MFHP4CH/A 国行公开版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "sony-wh-ch520",
+      "brand": "Sony",
+      "model": "WH-CH520",
+      "identity": {
+        "name": "索尼 WH-CH520",
+        "source_url": "https://www.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2023/20230301-1.html",
+        "status": "known"
+      },
+      "variant": "国行 WH-CH520",
+      "aliases": [
+        "WHCH520",
+        "WH CH520",
+        "索尼 CH520"
+      ],
+      "form": {
+        "ear_contact": "on-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "headband"
+        ],
+        "status": "known",
+        "source_url": "https://www.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2023/20230301-1.html"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://electronics.sony.com/premium-vs-budget-headphones-which-is-more-durable",
+          "source_type": "official",
+          "evidence_id": "catalog79-sony-wh-ch520-anc"
+        }
+      },
+      "specs": {
+        "battery_single_h": {
+          "value": 50,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://electronics.sony.com/audio/headphones/headband/p/whch520-c",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "索尼美国同型号蓝牙音乐宣传上限；未据此判断国行每次实际时长。",
+          "evidence_id": "catalog79-sony-wh-ch520-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 459,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 中关村在线",
+          "url": "https://detail.zol.com.cn/1466/1465659/price.shtml",
+          "quote_label": "渠道参考",
+          "condition": "ZOL 型号参考价；未核实当地实际成交或库存。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "sony-wh-ch520-quote-1",
+          "variant": "国行 WH-CH520"
+        },
+        {
+          "value": 399,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 淘宝导购",
+          "url": "https://wap.zol.com.cn/1466/1465659/index.html",
+          "quote_label": "渠道参考",
+          "condition": "比价页所列淘宝价格，尚未确认卖家、库存或优惠。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "sony-wh-ch520-quote-2",
+          "variant": "国行 WH-CH520"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "sony-wh-ch720n",
+      "brand": "Sony",
+      "model": "WH-CH720N",
+      "identity": {
+        "name": "索尼 WH-CH720N",
+        "source_url": "https://www.sonystyle.com.cn/products/headphone/wh_ch720n/wh_ch720n_feature.html",
+        "status": "known"
+      },
+      "variant": "国行 WH-CH720N",
+      "aliases": [
+        "WHCH720N",
+        "WH CH720N",
+        "索尼 CH720N"
+      ],
+      "form": {
+        "ear_contact": "over-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "headband"
+        ],
+        "status": "known",
+        "source_url": "https://www.sonystyle.com.cn/products/headphone/wh_ch720n/wh_ch720n_feature.html"
+      },
+      "connection": {
+        "type": "wired_wireless",
+        "interfaces": [
+          "bluetooth",
+          "3.5mm"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": true,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://www.sonystyle.com.cn/products/headphone/wh_ch720n/wh_ch720n_feature.html",
+          "source_type": "official",
+          "evidence_id": "catalog79-sony-wh-ch720n-anc"
+        }
+      },
+      "specs": {
+        "battery_single_anc_on_h": {
+          "value": 35,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://helpguide.sony.net/mdr/2966/v1/en/contents/TP1000776820.html",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "AAC 蓝牙连续听音上限。DSEE、均衡器等设置可缩短时长。",
+          "evidence_id": "catalog79-sony-wh-ch720n-battery"
+        },
+        "battery_single_anc_off_h": {
+          "value": 50,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://helpguide.sony.net/mdr/2966/v1/en/contents/TP1000776820.html",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "AAC 蓝牙连续听音上限。DSEE、均衡器等设置可缩短时长。",
+          "evidence_id": "catalog79-sony-wh-ch720n-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 652,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-suo-ni-er-ji-v1",
+          "quote_label": "渠道参考",
+          "condition": "蓝色款指南参考，库存和成交金额未核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "sony-wh-ch720n-quote-1",
+          "variant": "国行 WH-CH720N"
+        },
+        {
+          "value": 799,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "IT之家国行开售报道",
+          "url": "https://www.ithome.com/0/680/852.htm",
+          "quote_label": "上市价",
+          "condition": "国行发售记录，当前价格和库存待查。",
+          "date": "2023-03-20",
+          "display_priority": 11,
+          "verification": "historical",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "sony-wh-ch720n-quote-2",
+          "variant": "国行 WH-CH720N"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "sony-wf-c510",
+      "brand": "Sony",
+      "model": "WF-C510",
+      "identity": {
+        "name": "索尼 WF-C510",
+        "source_url": "https://www.sonystyle.com.cn/products/headphone/wf_c510/wf_c510_feature.html",
+        "status": "known"
+      },
+      "variant": "国行 WF-C510",
+      "aliases": [
+        "WFC510",
+        "WF C510",
+        "索尼 C510"
+      ],
+      "form": {
+        "ear_contact": "in-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://www.sonystyle.com.cn/products/headphone/wf_c510/wf_c510_feature.html"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {},
+      "specs": {
+        "battery_single_h": {
+          "value": 11,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://pet.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2024/240927.html",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "关闭环境声模式；实际续航取决于设置。",
+          "evidence_id": "catalog79-sony-wf-c510-battery"
+        },
+        "battery_total_h": {
+          "value": 22,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://pet.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2024/240927.html",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "关闭环境声模式；实际续航取决于设置。",
+          "evidence_id": "catalog79-sony-wf-c510-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 499,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "IT之家国行发布报道",
+          "url": "https://www.ithome.com/0/798/823.htm",
+          "quote_label": "上市价",
+          "condition": "国行历史建议零售价；店铺现价与库存未核实。",
+          "date": "2024-09-27",
+          "display_priority": 12,
+          "verification": "historical",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "sony-wf-c510-quote-1",
+          "variant": "国行 WF-C510"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "huawei-freeclip-2",
+      "brand": "华为",
+      "model": "FreeClip 2",
+      "identity": {
+        "name": "华为 FreeClip 2",
+        "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/specs/",
+        "status": "known"
+      },
+      "variant": "常规配色版",
+      "aliases": [
+        "FreeClip2",
+        "华为耳夹二代",
+        "华为 FreeClip 2"
+      ],
+      "form": {
+        "ear_contact": "clip",
+        "acoustic_structure": "open",
+        "transduction": "air",
+        "fixation": [
+          "ear-clip"
+        ],
+        "status": "known",
+        "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/specs/"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {},
+      "specs": {
+        "battery_single_h": {
+          "value": 9,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/specs/",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "厂商实验室音乐条件；另一个功能组合的官方数值为约 8／33 小时，分开看。",
+          "evidence_id": "catalog79-huawei-freeclip-2-battery"
+        },
+        "battery_total_h": {
+          "value": 38,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/specs/",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "厂商实验室音乐条件；另一个功能组合的官方数值为约 8／33 小时，分开看。",
+          "evidence_id": "catalog79-huawei-freeclip-2-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 1299,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "华为官网",
+          "url": "https://consumer.huawei.com/cn/headphones/freeclip2/",
+          "quote_label": "官网起价",
+          "condition": "官网标注起价；具体配色成交价和库存未核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "huawei-freeclip-2-quote-1",
+          "variant": "常规配色版"
+        },
+        {
+          "value": 1119,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-hua-wei-er-jia-shi-er-ji-v1",
+          "quote_label": "渠道参考",
+          "condition": "常规配色指南参考；典藏版单独销售，库存待核。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "huawei-freeclip-2-quote-2",
+          "variant": "常规配色版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "huawei-freebuds-se-2",
+      "brand": "华为",
+      "model": "FreeBuds SE 2",
+      "identity": {
+        "name": "华为 FreeBuds SE 2",
+        "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-2/specs/",
+        "status": "known"
+      },
+      "variant": "SE 2 标准版",
+      "aliases": [
+        "FreeBuds SE2",
+        "华为 SE2",
+        "华为 FreeBuds SE 2"
+      ],
+      "form": {
+        "ear_contact": "half-in-ear",
+        "acoustic_structure": "open",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://detail.zol.com.cn/1814/1813589/param.shtml"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {},
+      "specs": {
+        "battery_single_h": {
+          "value": 9,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-2/specs/",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "华为实验室音乐条件，语音通话和听歌时长分别记录。",
+          "evidence_id": "catalog79-huawei-freebuds-se-2-battery"
+        },
+        "battery_total_h": {
+          "value": 40,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-2/specs/",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "华为实验室音乐条件，语音通话和听歌时长分别记录。",
+          "evidence_id": "catalog79-huawei-freebuds-se-2-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 199,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "华为官网",
+          "url": "https://consumer.huawei.com/cn/headphones/freebuds-se-2/",
+          "quote_label": "官网起价",
+          "condition": "华为官网标注的起价；具体颜色和地区库存未核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "huawei-freebuds-se-2-quote-1",
+          "variant": "SE 2 标准版"
+        },
+        {
+          "value": 95,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 京东比价",
+          "url": "https://detail.zol.com.cn/1814/1813589/price.shtml",
+          "quote_label": "渠道参考",
+          "condition": "比价页中华为京东自营的参考价；地区库存和优惠条件未核实。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "huawei-freebuds-se-2-quote-2",
+          "variant": "SE 2 标准版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "redmi-buds-8-active-cn",
+      "brand": "REDMI",
+      "model": "Buds 8 活力版",
+      "identity": {
+        "name": "REDMI Buds 8 活力版",
+        "source_url": "https://www.mi.com/prod/redmi-buds-8-active",
+        "status": "known"
+      },
+      "variant": "国行活力版",
+      "aliases": [
+        "红米 Buds 8 活力版",
+        "Redmi Buds 8 Active",
+        "Buds 8 活力版"
+      ],
+      "form": {
+        "ear_contact": "half-in-ear",
+        "acoustic_structure": "open",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-er-ji-v1"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": false,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://www.ithome.com/0/926/051.htm",
+          "source_type": "media",
+          "evidence_id": "catalog79-redmi-buds-8-active-cn-anc"
+        }
+      },
+      "specs": {
+        "battery_single_h": {
+          "value": 7,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-er-ji-v1",
+          "source_type": "retail",
+          "vendor_claim": false,
+          "condition": "为型号标称值，未复核音量与编码。",
+          "evidence_id": "catalog79-redmi-buds-8-active-cn-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 99,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "小米商城",
+          "url": "https://www.mi.com/shop/search?keyword=%E8%80%B3%E6%9C%BA",
+          "quote_label": "商城参考",
+          "condition": "小米商城北京列表哑黑色，未逐地址核实库存及成交条件。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "redmi-buds-8-active-cn-quote-1",
+          "variant": "国行活力版"
+        },
+        {
+          "value": 119,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "IT之家国行开售报道",
+          "url": "https://www.ithome.com/0/926/051.htm",
+          "quote_label": "上市参考",
+          "condition": "国行开售报道的到手价，历史活动条件需按原页核对。",
+          "date": "2026-03-05",
+          "display_priority": 11,
+          "verification": "historical",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "redmi-buds-8-active-cn-quote-2",
+          "variant": "国行活力版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "redmi-buds-8-lite-cn",
+      "brand": "REDMI",
+      "model": "Buds 8 青春版",
+      "identity": {
+        "name": "REDMI Buds 8 青春版",
+        "source_url": "https://www.mi.com/prod/redmi-buds-8-lite/specs",
+        "status": "known"
+      },
+      "variant": "国行青春版",
+      "aliases": [
+        "红米 Buds 8 青春版",
+        "Redmi Buds 8 Lite",
+        "Buds 8 青春版"
+      ],
+      "form": {
+        "ear_contact": "in-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "earbuds"
+        ],
+        "status": "known",
+        "source_url": "https://www.mi.com/prod/redmi-buds-8-lite/specs"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": true,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://www.mi.com/prod/redmi-buds-8-lite",
+          "source_type": "official",
+          "evidence_id": "catalog79-redmi-buds-8-lite-cn-anc"
+        }
+      },
+      "specs": {
+        "battery_single_anc_on_h": {
+          "value": 5.5,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://www.mi.com/prod/redmi-buds-8-lite/specs",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "AAC 蓝牙、50% 音量，其他功能默认。",
+          "evidence_id": "catalog79-redmi-buds-8-lite-cn-battery"
+        },
+        "battery_single_anc_off_h": {
+          "value": 8,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://www.mi.com/prod/redmi-buds-8-lite/specs",
+          "source_type": "official",
+          "vendor_claim": true,
+          "condition": "AAC 蓝牙、50% 音量，其他功能默认。",
+          "evidence_id": "catalog79-redmi-buds-8-lite-cn-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 129,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "小米商城",
+          "url": "https://www.mi.com/shop/search?keyword=%E8%80%B3%E6%9C%BA",
+          "quote_label": "商城参考",
+          "condition": "小米商城北京列表迷雾黑，未核验到货及库存。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "redmi-buds-8-lite-cn-quote-1",
+          "variant": "国行青春版"
+        },
+        {
+          "value": 139,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-er-ji-v1",
+          "quote_label": "渠道参考",
+          "condition": "京东指南为云棉白商品参考，非实时库存。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "redmi-buds-8-lite-cn-quote-2",
+          "variant": "国行青春版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    },
+    {
+      "id": "edifier-w820nb-dual-cert",
+      "brand": "漫步者",
+      "model": "W820NB",
+      "identity": {
+        "name": "漫步者 W820NB 双金标版",
+        "source_url": "https://www.edifier.com/cn/product/product-specs-552.html",
+        "status": "known"
+      },
+      "variant": "双金标版",
+      "aliases": [
+        "W820NB 双金标",
+        "W820NB双金标",
+        "EDIFIER W820NB 双金标"
+      ],
+      "form": {
+        "ear_contact": "over-ear",
+        "acoustic_structure": "closed",
+        "transduction": "air",
+        "fixation": [
+          "headband"
+        ],
+        "status": "known",
+        "source_url": "https://www.edifier.com/cn/product/product-specs-552.html"
+      },
+      "connection": {
+        "type": "wireless",
+        "interfaces": [
+          "bluetooth"
+        ],
+        "status": "known"
+      },
+      "compatibility": {
+        "basic": {
+          "ios": "known",
+          "android": "known",
+          "windows": "unknown",
+          "macos": "unknown",
+          "basis": "基础蓝牙音频；高级功能以设备和厂商说明为准。"
+        }
+      },
+      "features": {
+        "anc": true,
+        "anc_status": "known",
+        "microphone": true,
+        "microphone_status": "known"
+      },
+      "feature_sources": {
+        "anc": {
+          "source_url": "https://www.edifier.com/cn/product/product-641.html",
+          "source_type": "official",
+          "evidence_id": "catalog79-edifier-w820nb-dual-cert-anc"
+        }
+      },
+      "specs": {
+        "battery_single_anc_on_h": {
+          "value": 34,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://detail.zol.com.cn/1432/1431557/param.shtml",
+          "source_type": "retail",
+          "vendor_claim": false,
+          "condition": "双金标版本；页面未列音量与编码，不能用于同口径续航门槛。",
+          "evidence_id": "catalog79-edifier-w820nb-dual-cert-battery"
+        },
+        "battery_single_anc_off_h": {
+          "value": 50,
+          "unit": "h",
+          "status": "known",
+          "source_url": "https://detail.zol.com.cn/1432/1431557/param.shtml",
+          "source_type": "retail",
+          "vendor_claim": false,
+          "condition": "双金标版本；页面未列音量与编码，不能用于同口径续航门槛。",
+          "evidence_id": "catalog79-edifier-w820nb-dual-cert-battery"
+        }
+      },
+      "data_version": "2026-12-10-catalog-79",
+      "price_offers": [
+        {
+          "value": 269,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 京东比价",
+          "url": "https://detail.zol.com.cn/1432/1431557/param.shtml",
+          "quote_label": "渠道参考",
+          "condition": "对应双金标版，比价页的京东参考报价；库存未核实。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "edifier-w820nb-dual-cert-quote-1",
+          "variant": "双金标版"
+        },
+        {
+          "value": 389,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 中关村在线",
+          "url": "https://detail.zol.com.cn/1432/1431557/param.shtml",
+          "quote_label": "型号参考",
+          "condition": "同一页面的型号参考；与渠道价口径不同。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "offer_id": "edifier-w820nb-dual-cert-quote-2",
+          "variant": "双金标版"
+        }
+      ],
+      "pool": "candidate",
+      "missing": [
+        "中国大陆当前可购价格"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "catalog79-apple-earpods-usb-c-connection",
+      "product_id": "apple-earpods-usb-c",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://www.apple.com.cn/shop/product/myqy3fe/a",
+      "narrative_summary": "USB-C 直连，耳机线控可控制音量及接听。",
+      "conditions_note": "按 Apple 支持的 USB-C 设备和系统版本核对，其他设备线控未验证。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-apple-airpods-pro-3-battery",
+      "product_id": "apple-airpods-pro-3",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+      "narrative_summary": "Apple 标称开主动降噪时单次听音最多 8 小时。",
+      "conditions_note": "同时开启空间音频和头部追踪标称 7.5 小时。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-apple-airpods-pro-3-anc",
+      "product_id": "apple-airpods-pro-3",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.apple.com.cn/airpods-pro/specs/",
+      "narrative_summary": "支持主动降噪，并配有五种尺寸的硅胶耳塞。",
+      "conditions_note": "不同密封和模式会改变实际佩戴与降噪。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wh-ch520-battery",
+      "product_id": "sony-wh-ch520",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://electronics.sony.com/audio/headphones/headband/p/whch520-c",
+      "narrative_summary": "索尼标称蓝牙连续听音最长约 50 小时。",
+      "conditions_note": "索尼美国同型号蓝牙音乐宣传上限；未据此判断国行每次实际时长。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wh-ch520-anc",
+      "product_id": "sony-wh-ch520",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://electronics.sony.com/premium-vs-budget-headphones-which-is-more-durable",
+      "narrative_summary": "WH-CH520 是压耳式蓝牙耳机，没有主动听音降噪。",
+      "conditions_note": "索尼同型号资料明确列为无降噪硬件。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wh-ch720n-battery",
+      "product_id": "sony-wh-ch720n",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://helpguide.sony.net/mdr/2966/v1/en/contents/TP1000776820.html",
+      "narrative_summary": "索尼标称 ANC 开启 35 小时，关闭 50 小时。",
+      "conditions_note": "AAC 蓝牙连续听音上限。DSEE、均衡器等设置可缩短时长。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wh-ch720n-anc",
+      "product_id": "sony-wh-ch720n",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.sonystyle.com.cn/products/headphone/wh_ch720n/wh_ch720n_feature.html",
+      "narrative_summary": "WH-CH720N 支持主动听音降噪和环境声调节。",
+      "conditions_note": "来自索尼国行产品资料；当前无同条件强度判断。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wf-c510-battery",
+      "product_id": "sony-wf-c510",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://pet.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2024/240927.html",
+      "narrative_summary": "索尼标称耳机单次约 11 小时，配盒约 22 小时。",
+      "conditions_note": "关闭环境声模式；实际续航取决于设置。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-sony-wf-c510-connection",
+      "product_id": "sony-wf-c510",
+      "attribute": "connection",
+      "source_type": "official",
+      "source_url": "https://pet.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/product/2024/240927.html",
+      "narrative_summary": "官方资料列明 Android、iOS、Windows、macOS 的蓝牙双设备连接。",
+      "conditions_note": "同一时间连接的两台设备需要先完成配对，系统及应用要求以官方说明为准。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-huawei-freeclip-2-battery",
+      "product_id": "huawei-freeclip-2",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/specs/",
+      "narrative_summary": "华为标称开放式耳夹听音单次约 9 小时，配盒约 38 小时。",
+      "conditions_note": "厂商实验室音乐条件；另一个功能组合的官方数值为约 8／33 小时，分开看。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-huawei-freeclip-2-comfort",
+      "product_id": "huawei-freeclip-2",
+      "attribute": "comfort",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freeclip2/",
+      "narrative_summary": "C 形桥固定在耳廓，耳道保持开放。",
+      "conditions_note": "夹持感与耳形相关，小耳廓或戴眼镜可先试戴。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-huawei-freebuds-se-2-battery",
+      "product_id": "huawei-freebuds-se-2",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://consumer.huawei.com/cn/headphones/freebuds-se-2/specs/",
+      "narrative_summary": "华为标称单次听音 9 小时，配盒 40 小时。",
+      "conditions_note": "华为实验室音乐条件，语音通话和听歌时长分别记录。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-redmi-buds-8-active-cn-battery",
+      "product_id": "redmi-buds-8-active-cn",
+      "attribute": "battery",
+      "source_type": "retail",
+      "source_url": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-er-ji-v1",
+      "narrative_summary": "京东同型号资料列单次听音约 7 小时。",
+      "conditions_note": "为型号标称值，未复核音量与编码。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-redmi-buds-8-active-cn-anc",
+      "product_id": "redmi-buds-8-active-cn",
+      "attribute": "anc",
+      "source_type": "media",
+      "source_url": "https://www.ithome.com/0/926/051.htm",
+      "narrative_summary": "资料显示双麦 AI 降噪用于通话收音。",
+      "conditions_note": "开放式半入耳面向听音时保持环境感知。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-redmi-buds-8-lite-cn-battery",
+      "product_id": "redmi-buds-8-lite-cn",
+      "attribute": "battery",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/prod/redmi-buds-8-lite/specs",
+      "narrative_summary": "小米标称开主动降噪单次 5.5 小时，关闭后单次 8 小时。",
+      "conditions_note": "AAC 蓝牙、50% 音量，其他功能默认。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-redmi-buds-8-lite-cn-anc",
+      "product_id": "redmi-buds-8-lite-cn",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.mi.com/prod/redmi-buds-8-lite",
+      "narrative_summary": "厂商规格列有主动降噪及独立的通话降噪。",
+      "conditions_note": "厂商峰值不得与实测衰减强度直接横比。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-edifier-w820nb-dual-cert-battery",
+      "product_id": "edifier-w820nb-dual-cert",
+      "attribute": "battery",
+      "source_type": "retail",
+      "source_url": "https://detail.zol.com.cn/1432/1431557/param.shtml",
+      "narrative_summary": "ZOL 参数页列开降噪 34 小时、关降噪 50 小时。",
+      "conditions_note": "双金标版本；页面未列音量与编码，不能用于同口径续航门槛。",
+      "collected_at": "2026-12-10"
+    },
+    {
+      "id": "catalog79-edifier-w820nb-dual-cert-anc",
+      "product_id": "edifier-w820nb-dual-cert",
+      "attribute": "anc",
+      "source_type": "official",
+      "source_url": "https://www.edifier.com/cn/product/product-641.html",
+      "narrative_summary": "漫步者官方资料将 W820NB 双金标版列为头戴式主动降噪耳机。",
+      "conditions_note": "双金标版与 W820NB 标准、空间音频版和三金标版分别核对。",
+      "collected_at": "2026-12-10"
+    }
+  ]
+}

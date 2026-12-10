@@ -50,7 +50,43 @@
           "source_type": "teardown",
           "detail": "同型号拆解呈豆形机身，无独立耳柄。该机的充电触点仍在外壳上。"
         }
-      }
+      },
+      "price_offers": [
+        {
+          "value": 1399,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-suo-ni-er-ji-v1",
+          "quote_label": "渠道参考",
+          "condition": "京东型号指南参考，颜色、现价和库存以单品页为准。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "国行 WF-1000XM5（未注明配色）",
+          "offer_id": "sony-wf1000xm5-price-pair-1"
+        },
+        {
+          "value": 878.75,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "什么值得买",
+          "url": "https://wiki.smzdm.com/p/jedgx35/",
+          "quote_label": "比价起价",
+          "condition": "B2C 聚合页起价，尚未确认对应颜色、优惠条件和库存。",
+          "date": "2026-12-06",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "WF-1000XM5（比价页所列规格）",
+          "offer_id": "sony-wf1000xm5-price-pair-2"
+        }
+      ]
     },
     "b-69c5ae49": {
       "price_audit": {
@@ -60,10 +96,10 @@
         "currency": "CNY",
         "value": 764.2,
         "availability": "listing_shows_stock",
-        "condition": "官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价",
+        "condition": "官方店页面显示库存 97 件，页面快照标为限时折扣；未核对结账及非活动价",
         "url": "https://detail.youzan.com/show/goods?alias=3ez70de0v3xmt3r&from_source=gbox_seo",
         "platform": "Anker 安克官方商城",
-        "summary": "AeroClip 初代 A3388 · ¥764.20 · 官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价（2026-12-10 核查）"
+        "summary": "AeroClip 初代 A3388 · ¥764.20 · 官方店页面显示库存 97 件，页面快照标为限时折扣；未核对结账及非活动价（2026-12-10 核查）"
       },
       "price_offers": [
         {
@@ -76,10 +112,29 @@
           "date": "2026-12-10",
           "url": "https://detail.youzan.com/show/goods?alias=3ez70de0v3xmt3r&from_source=gbox_seo",
           "availability": "listing_shows_stock",
-          "condition": "官方店页面显示库存 46 件，页面快照标为限时折扣；未核对结账及非活动价",
+          "condition": "官方店页面显示库存 97 件，页面快照标为限时折扣；未核对结账及非活动价",
           "verification": "reference_only",
           "promotion": "限时折扣",
-          "unconditional": false
+          "unconditional": false,
+          "display_priority": 12,
+          "quote_label": "限时优惠"
+        },
+        {
+          "value": 999,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "Anker 安克官方商城",
+          "url": "https://detail.youzan.com/show/goods?alias=3ez70de0v3xmt3r&from_source=gbox_seo",
+          "quote_label": "页面原价",
+          "condition": "同一活动页划线原价；未核实活动结束后的购买价。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "historical",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "AeroClip 初代 A3388",
+          "offer_id": "b-69c5ae49-price-pair-1"
         }
       ],
       "multipoint_review": {
@@ -123,7 +178,26 @@
           "condition": "华为商城预估到手价，页面同时列 ¥599；未确认优惠条件与地区库存",
           "verification": "reference_only",
           "promotion": "预估到手",
-          "unconditional": false
+          "unconditional": false,
+          "display_priority": 12,
+          "quote_label": "预估到手"
+        },
+        {
+          "value": 599,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "华为商城",
+          "url": "https://www.vmall.com/index.html?cid=78147",
+          "quote_label": "页面标价",
+          "condition": "同一商城区域与预估到手价并列显示；实际库存未确认。",
+          "date": "2026-12-10",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "FreeBuds 6i",
+          "offer_id": "huawei-freebuds-6i-price-pair-1"
         }
       ],
       "multipoint_review": {
@@ -160,7 +234,26 @@
           "condition": "厂商列 2024 年 3 月上市价 ¥399；标准版页面显示缺货，Hi-Fi 版单独销售",
           "verification": "historical",
           "promotion": "",
-          "unconditional": null
+          "unconditional": null,
+          "display_priority": 12,
+          "quote_label": "上市价"
+        },
+        {
+          "value": 234,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "什么值得买",
+          "url": "https://wiki.smzdm.com/p/8moj5mq/",
+          "quote_label": "比价起价",
+          "condition": "标准版聚合起价；当前渠道可购性及优惠待核。",
+          "date": "2026-12-06",
+          "display_priority": 11,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "vivo TWS 4 标准版",
+          "offer_id": "vivo-tws-4-price-pair-1"
         }
       ],
       "multipoint_review": {
@@ -183,7 +276,42 @@
         "platform": "Apple 中国",
         "summary": "AirPods 4 普通版（无主动降噪） · ¥999 · Apple 中国发布价；京东参考页另有礼包价，未核实裸机库存与成交价（2026-12-10 核查）"
       },
-      "price_offers": [],
+      "price_offers": [
+        {
+          "value": 932,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "ZOL 中关村在线",
+          "url": "https://detail.zol.com.cn/2106/2105466/param.shtml",
+          "quote_label": "渠道参考",
+          "condition": "普通版型号参考，商品库存和成交金额以实际渠道为准。",
+          "date": "2026-12-06",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "AirPods 4 普通版（无主动降噪）",
+          "offer_id": "airpods-4-price-pair-1"
+        },
+        {
+          "value": 999,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "Apple 中国发布",
+          "url": "https://www.apple.com.cn/newsroom/2024/09/apple-introduces-all-new-airpods-4-with-industry-defining-audio-and-design/",
+          "quote_label": "国行上市价",
+          "condition": "普通版历史发布价，当前可购性待核。",
+          "date": "2024-09-10",
+          "display_priority": 11,
+          "verification": "historical",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "AirPods 4 普通版（无主动降噪）",
+          "offer_id": "airpods-4-price-pair-2"
+        }
+      ],
       "multipoint_review": {
         "supports_simultaneous": null,
         "verified_pair": null,
@@ -224,7 +352,26 @@
         "verified_pair": null,
         "evidence_id": "short-sony-wh-1000xm5-multipoint",
         "url": "https://helpguide.sony.net/mdr/wh1000xm5/v1/zh-cn/print.pdf#page=61"
-      }
+      },
+      "price_offers": [
+        {
+          "value": 1666,
+          "currency": "CNY",
+          "market": "CN",
+          "platform": "京东消费决策中心",
+          "url": "https://dir.jd.com/guide/jd-geo-guide-suo-ni-er-ji-v1",
+          "quote_label": "黑色参考",
+          "condition": "京东指南为黑色款参考价，玫瑰灰是另一个待核库存的渠道，按实际商品页为准。",
+          "date": "2026-12-10",
+          "display_priority": 12,
+          "verification": "reference_only",
+          "availability": "unverified",
+          "promotion": "",
+          "unconditional": null,
+          "variant": "WH-1000XM5 黑色",
+          "offer_id": "sony-wh-1000xm5-price-pair-1"
+        }
+      ]
     },
     "b-0acbeeca": {
       "playback_measurements": [
@@ -235,6 +382,18 @@
           "source_type": "independent_measurement",
           "url": "https://www.soundguys.com/samsung-galaxy-buds-pro-review-46564/",
           "evidence_id": "lab-galaxy-buds-pro-sg-battery"
+        }
+      ]
+    },
+    "apple-airpods-pro-3": {
+      "playback_measurements": [
+        {
+          "hours": 8.7,
+          "anc_mode": "on",
+          "benchmark": "soundguys-75db-music",
+          "source_type": "independent_measurement",
+          "url": "https://www.soundguys.com/apple-airpods-pro-3-review-close-to-perfect-144636/",
+          "evidence_id": "catalog79-apple-airpods-pro-3-playback-lab"
         }
       ]
     }
@@ -816,6 +975,16 @@
       "collected_at": "2026-12-06",
       "reviewed_at": "2026-12-10",
       "review_basis": "V1.0 direct catalogue identity match"
+    },
+    {
+      "id": "catalog79-apple-airpods-pro-3-playback-lab",
+      "product_id": "apple-airpods-pro-3",
+      "attribute": "battery",
+      "source_type": "independent_measurement",
+      "source_url": "https://www.soundguys.com/apple-airpods-pro-3-review-close-to-perfect-144636/",
+      "narrative_summary": "开主动降噪连续听音实测 8 小时 42 分钟。",
+      "conditions_note": "SoundGuys 的峰值 75 dB 连续音乐、耳机单次充电。",
+      "collected_at": "2026-12-10"
     }
   ]
 }

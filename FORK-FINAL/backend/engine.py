@@ -761,7 +761,7 @@ class DecisionEngine:
         for pid in ids:
             row = screened_by_id[pid]
             product = row["product"]
-            details = self.catalog.summarize_product(product) if selected or len(ids) == 1 else {}
+            details = self.catalog.summarize_product(product, state.get("as_of")) if selected or len(ids) == 1 else {}
             item = {**details, **rank_by_id.get(pid, {})}
             item.update(product_id=pid, state=row["state"], reason_codes=row["reasons"],
                         is_user_candidate=pid in selected, is_suggested=pid == state["candidate"]["suggested_id"])

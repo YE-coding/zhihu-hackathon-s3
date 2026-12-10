@@ -2,7 +2,7 @@
 FORK-FINAL G2 & G4 HTTP + Frontend Integration Test
 Starts the real FORK-FINAL backend HTTP server on an ephemeral port,
 verifies:
-1. /api/health returns 91 nodes and 69 products
+1. /api/health returns 91 nodes and 79 products
 2. /api/module_templates returns all Material templates and static assets load with HTTP 200
 3. /api/search disambiguates real products
 4. Full HTTP session lifecycle (/api/session/start -> /api/session/answer -> /api/session/compare -> /api/session/:id/result)
@@ -60,7 +60,7 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
         data = json.loads(raw.decode("utf-8"))
         self.assertTrue(data["decision_engine_ready"])
         self.assertEqual(data["nodes_count"], 91)
-        self.assertEqual(data["catalog"]["total"], 69)
+        self.assertEqual(data["catalog"]["total"], 79)
 
         code_html, html_raw = self._get("/")
         self.assertEqual(code_html, 200)
@@ -249,7 +249,7 @@ class TestForkHTTPAndFrontendG2G4(unittest.TestCase):
             _, raw = self._get(f"/api/search?q={urllib.parse.quote(query)}")
             product = next(item for item in json.loads(raw)["results"] if item["id"] == pid)
             self.assertEqual(product["form"]["ear_contact"], contact)
-            self.assertIsNone(product["ref_price"])
+            self.assertIsNone(product["budget_quote"])
             self.assertEqual(product["price_offers"][0]["verification"], "historical")
             self.assertEqual(self._get(product["image"])[0], 200)
 

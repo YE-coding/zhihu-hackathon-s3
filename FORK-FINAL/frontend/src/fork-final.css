@@ -1263,3 +1263,8 @@ body {
 .short-result-card header [data-state="pending"] { color: #805018; }
 .short-result-card header [data-state="excluded"] { color: #974738; }
 .short-result-card a, #structurePartDetail a { color: #254cba; text-underline-offset: .16em; }
+
+.quote-lines { overflow-wrap: anywhere; }
+.quote-lines li span { display: block; margin-top: .16rem; font-size: .81rem; }
+.quote-lines a { text-underline-offset: .16em; }
+.search-opt > span:last-child { text-align: right; }

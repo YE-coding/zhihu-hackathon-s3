@@ -1,5 +1,5 @@
 """Explain the material trade-offs and evidence boundaries for short decisions."""
-from verification import continuous_measurement, price_review, source_link
+from verification import continuous_measurement, display_price_offers, price_review, source_link
 
 
 PRIORITY_ATTRIBUTES = {
@@ -52,16 +52,10 @@ def card(catalog, state, row):
     tradeoffs = [note(cost, product["identity_url"], "形态与规格")]
     checks = [note(REASON_TEXT[r]) for r in dict.fromkeys(reasons) if r in REASON_TEXT]
 
-    quote, _ = price_review(product, state.get("as_of"))
+    prices = display_price_offers(product, state.get("as_of"))
     audit = product.get("price_audit") or {}
-    if quote:
-        matched.append(note(f"¥{quote['value']:g}，{quote['date']} 核实可购 · {quote['variant']}", quote["url"], "大陆报价原页"))
-    elif audit:
+    if audit and not any(offer["url"] == audit["url"] and offer["value"] == audit["value"] for offer in prices):
         checks.append(note(audit["summary"], audit["url"], "报价核查原页"))
-    else:
-        offer = next((o for o in product["price_offers"] if o["verification"] == "reference_only" and source_link(o["url"])), None)
-        if offer:
-            checks.append(note(f"¥{offer['value']:g} 参考价 · {offer['date']} · {offer['condition']}", offer["url"], "参考价原页"))
 
     priority = state["preferences"].get("priority")
     review_ids = catalog.review_evidence_ids.get(product["id"], [])
@@ -90,7 +84,7 @@ def card(catalog, state, row):
         (checks if ev["source_type"] == "personal_experience" else matched).append(entry)
     return {
         "product_id": product["id"], "name": product["name"], "state": row["state"],
-        "matches": matched, "tradeoffs": tradeoffs, "checks": checks,
+        "matches": matched, "tradeoffs": tradeoffs, "checks": checks, "prices": prices,
     }
 
 

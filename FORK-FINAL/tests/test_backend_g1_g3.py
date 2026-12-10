@@ -2,7 +2,7 @@
 FORK-FINAL G1 & G3 Backend Comprehensive Tests
 Covers:
 1. 91-node questions.json integrity & graph reachability
-2. Data audit (69 products, traceable prices, no legacy hardcoded 2000 threshold)
+2. Data audit (79 products, traceable prices, no legacy hardcoded 2000 threshold)
 3. Full lifecycle paths (G1 conservative_skip=False AND G3 conservative_skip=True):
    - First-time buyer no candidate (500 CNY, commute/study)
    - Upgrade due to wearing discomfort (over-ear/in-ear check)
@@ -50,7 +50,7 @@ class TestForkBackendG1AndG3(unittest.TestCase):
 
     def test_02_catalog_real_data_stats(self):
         stats = self.catalog.get_catalog_stats()
-        self.assertEqual(stats["total"], 69)
+        self.assertEqual(stats["total"], 79)
         self.assertGreater(stats["formal_candidate_count"], 30)
         self.assertGreater(stats["pending_count"], 10)
         # Search test

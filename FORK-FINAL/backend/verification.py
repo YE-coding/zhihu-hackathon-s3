@@ -59,6 +59,37 @@ def price_review(product, as_of=None):
     return None, reason
 
 
+def display_price_offers(product, as_of=None):
+    """Expose up to two distinct CNY amounts with their individual sources and terms."""
+    options = []
+    for offer in product.get("price_offers", []):
+        if offer.get("currency") != "CNY" or not positive_number(offer.get("value")) or not source_link(offer.get("url")):
+            continue
+        valid = price_review({"price_offers": [offer]}, as_of)[0] is not None
+        if valid:
+            label = "核实可购"
+        elif offer["verification"] == "verified":
+            label = "可购待复核"
+        elif offer["verification"] == "historical":
+            label = offer.get("quote_label") or "历史参考"
+        elif offer.get("promotion") or offer.get("unconditional") is False:
+            label = offer.get("quote_label") or "优惠参考"
+        else:
+            label = offer.get("quote_label") or "渠道参考"
+        options.append((valid, offer.get("display_priority", 0), offer.get("date", ""), {
+            "value": offer["value"], "url": offer["url"], "label": label,
+            "platform": offer["platform"], "date": offer["date"],
+            "condition": offer["condition"], "availability": offer["availability"],
+        }))
+
+    displayed = {}
+    for _, _, _, row in sorted(options, key=lambda item: item[:3], reverse=True):
+        displayed.setdefault(row["value"], row)
+        if len(displayed) == 2:
+            break
+    return list(displayed.values())
+
+
 def continuous_measurement(product, constraint):
     if not isinstance(constraint, dict) or constraint.get("benchmark") != PLAYBACK_BENCHMARK:
         return None

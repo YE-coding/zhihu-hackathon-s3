@@ -388,7 +388,7 @@ function renderSearchDropdown(items, emptyText = "未找到这个型号。确认
     btn.type = "button";
     btn.className = "search-opt";
     const poolText = item.pool === "candidate" ? "" : " [待核实]";
-    btn.innerHTML = `<span><strong>${escapeHtml(item.name)}</strong>${poolText}</span><span>${priceText(item)}</span>`;
+    btn.innerHTML = `<span><strong>${escapeHtml(item.name)}</strong>${poolText}</span><span>${escapeHtml(priceText(item))}</span>`;
     btn.addEventListener("click", () => {
       if (!app.selectedQuickCandidates.some((c) => c.id === item.id)) {
         if (app.selectedQuickCandidates.length >= MAX_SELECTION) {
@@ -624,6 +624,9 @@ const REASONS = {
 
 const currency = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
 function priceText(item) {
+  if (item.display_prices?.length) {
+    return item.display_prices.map(({ value, label }) => `¥${currency.format(value)} ${label}`).join(" / ");
+  }
   if (item.budget_quote) return `¥${currency.format(item.budget_quote.value)} 核实可购`;
   if (item.ref_price) return `¥${currency.format(item.ref_price)} 参考`;
   const historical = item.price_offers?.find((offer) => offer.verification === "historical");
@@ -687,16 +690,12 @@ function renderSingleProduct(product) {
     product.state !== "eligible" ? reasonsText(product.reason_codes) : "",
   ].filter(Boolean).join(" · ");
   const source = safeUrl(product.identity_url || product.specs?.battery_single_anc_on_h?.source_url || product.specs?.battery_single_h?.source_url || product.price_offers?.[0]?.url);
-  const offers = (product.price_offers || []).map((offer) => {
-    const link = safeUrl(offer.url);
-    const label = `¥${currency.format(offer.value)} · ${offer.platform || "参考报价"} · ${offer.date || "日期未核实"}`;
-    return `<li>${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>` : escapeHtml(label)}${offer.condition ? ` · ${escapeHtml(offer.condition)}` : ""}</li>`;
-  }).join("");
+  const offers = renderPriceRows(product.display_prices);
   el.singleProduct.innerHTML = `
     <div><p class="workbench-kicker">TARGET / 单品判断</p>
       <h1>${escapeHtml(product.name)} <span>${priceText(product)}</span></h1>
       <p>${escapeHtml(specs)}</p>
-      ${offers ? `<details class="product-offers"><summary>参考报价与条件</summary><ul>${offers}</ul></details>` : ""}</div>
+      ${offers ? `<details class="product-offers"><summary>查看报价来源与条件</summary>${offers}</details>` : ""}</div>
     <div class="product-heading-actions">
       ${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener">公开资料 ↗</a>` : ""}
       <button type="button" data-pick="replace">↻ 换一个</button><button type="button" data-pick="add">＋ 添加对比</button>
@@ -1136,6 +1135,16 @@ function renderShortQuestion(q, data) {
   area.append(...q.options.map((value) => choice(SHORT_LABELS[value], value, q.id === "s.review")));
 }
 
+function renderPriceRows(prices = []) {
+  if (!prices.length) return "";
+  return `<ul class="quote-lines">${prices.map((offer) => {
+    const url = safeUrl(offer.url);
+    const details = [offer.platform, offer.date, offer.condition].filter(Boolean).join(" · ");
+    return `<li><strong>¥${currency.format(offer.value)}</strong> ${escapeHtml(offer.label)}
+      <span>${escapeHtml(details)}${url ? ` <a href="${escapeHtml(url)}" target="_blank" rel="noopener">报价原页 ↗</a>` : ""}</span></li>`;
+  }).join("")}</ul>`;
+}
+
 function renderDecisionDetails(details) {
   if (!details?.cards.length) return "";
   const states = { eligible: "符合已核要求", pending: "待核实", excluded: "已排除" };
@@ -1147,6 +1156,7 @@ function renderDecisionDetails(details) {
   }
   return `<section class="short-result" aria-label="选购依据">${details.cards.map((card) => `<article class="receipt-block short-result-card">
     <header><h2>${escapeHtml(card.name)}</h2><span data-state="${card.state}">${states[card.state]}</span></header>
+    ${card.prices?.length ? `<div><h3>报价来源</h3>${renderPriceRows(card.prices)}</div>` : ""}
     ${[["适合在哪", card.matches], ["要接受的取舍", card.tradeoffs], ["需要确认", card.checks]].filter(([, items]) => items.length).map(([label, items]) =>
       `<div><h3>${label}</h3><ul>${list(items)}</ul></div>`).join("")}
   </article>`).join("")}</section>`;

@@ -8,7 +8,7 @@ import os
 import re
 from pathlib import Path
 
-from verification import price_review
+from verification import display_price_offers, price_review
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -118,18 +118,19 @@ class CatalogStore:
         self.data_dir = data_dir
         self.questions_raw = self._load_json("questions.json")
         self.products_raw = self._load_json("normalized_products.json")
+        self.extra_catalog = self._load_json("catalog_additions.json")
         self.evidence_raw = self._load_json("evidence.json")
         self.knowledge_raw = self._load_json("knowledge.json")
         self.images_raw = self._load_json("product_images.json")
         self.decision_review = self._load_json("decision_review.json")
         self.review_products = self.decision_review.get("products", {})
-        review_evidence = self.decision_review.get("evidence", [])
+        review_evidence = self.decision_review.get("evidence", []) + self.extra_catalog.get("evidence", [])
         self.review_evidence_ids = {}
         for row in review_evidence:
             self.review_evidence_ids.setdefault(row["product_id"], []).append(row["id"])
 
         self.config_version: str = self.questions_raw.get("version", "1.0-draft")
-        self.catalog_version: str = self.products_raw.get("data_version", "2026-12-06")
+        self.catalog_version: str = self.extra_catalog.get("data_version") or self.products_raw.get("data_version", "2026-12-06")
 
         self.nodes: Dict[str, Dict[str, Any]] = {
             n["id"]: n for n in self.questions_raw.get("nodes", [])
@@ -153,8 +154,11 @@ class CatalogStore:
 
         self.products: List[Dict[str, Any]] = []
         self.product_map: Dict[str, Dict[str, Any]] = {}
-        for raw_p in self.products_raw.get("products", []):
+        products = self.products_raw.get("products", []) + self.extra_catalog.get("products", [])
+        for raw_p in products:
             adapted = self._adapt_product(raw_p)
+            if adapted["id"] in self.product_map:
+                raise ValueError(f"Duplicate catalogue product ID: {adapted['id']}")
             self.products.append(adapted)
             self.product_map[adapted["id"]] = adapted
 
@@ -193,6 +197,8 @@ class CatalogStore:
                     "availability": o.get("availability", "unverified"),
                     "unconditional": o.get("unconditional"),
                     "variant": o.get("variant"),
+                    "quote_label": o.get("quote_label"),
+                    "display_priority": o.get("display_priority", 0),
                 })
         ref_price = min((o["value"] for o in valid_prices if o["currency"] == "CNY" and o["verification"] == "reference_only"), default=None)
 
@@ -468,7 +474,7 @@ class CatalogStore:
         scored.sort(key=lambda x: (-x[0], x[1]["id"]))
         return [self.summarize_product(p) for _, p in scored[:limit]]
 
-    def summarize_product(self, p: Dict[str, Any]) -> Dict[str, Any]:
+    def summarize_product(self, p: Dict[str, Any], as_of: Optional[str] = None) -> Dict[str, Any]:
         return {
             "id": p["id"],
             "name": p["name"],
@@ -479,7 +485,8 @@ class CatalogStore:
             "form": p["form"],
             "ref_price": p["ref_price"],
             "price_offers": p["price_offers"],
-            "budget_quote": price_review(p)[0],
+            "budget_quote": price_review(p, as_of)[0],
+            "display_prices": display_price_offers(p, as_of),
             "price_audit": p["price_audit"],
             "parts_review": p["parts_review"],
             "image": p["image"],

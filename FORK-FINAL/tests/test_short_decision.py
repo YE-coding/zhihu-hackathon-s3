@@ -37,8 +37,11 @@ class ShortDecisionTests(unittest.TestCase):
         self.assertEqual(result["progress"]["answered"], 5)
         self.assertIsNone(result["result"]["primary"])
         self.assertEqual([card["product_id"] for card in result["result"]["decision_details"]["cards"]], ids)
-        checks = result["result"]["decision_details"]["cards"][1]["checks"]
-        self.assertTrue(any("限时折扣" in row["text"] and "youzan.com" in row["url"] for row in checks if row["url"]))
+        prices = result["result"]["decision_details"]["cards"][1]["prices"]
+        self.assertEqual([row["value"] for row in prices], [764.2, 999])
+        self.assertTrue(all("youzan.com" in row["url"] for row in prices))
+        self.assertIn("限时折扣", prices[0]["condition"])
+        self.assertEqual(prices[1]["label"], "页面原价")
         back = self.engine.step_back(result["session_id"], result["revision"])
         self.assertEqual(back["next_question"]["id"], "s.review")
         self.assertEqual(back["progress"]["answered"], 4)
@@ -98,6 +101,25 @@ class ShortDecisionTests(unittest.TestCase):
         for reduction in [{"source_type": "official"}, {"anc_mode": "off"}, {"benchmark": "other"}]:
             model["playback_measurements"] = [{**model["playback_measurements"][0], **reduction}]
             self.assertEqual(screen_product(model, {"constraints": constraints}), ("pending", ["battery_single_unknown"]))
+
+    def test_new_models_and_paired_reference_prices(self):
+        new_ids = {row["id"] for row in self.catalog.extra_catalog["products"]}
+        self.assertEqual(len(new_ids), 10)
+        self.assertEqual(len(self.catalog.product_map), 79)
+        for model_id in new_ids:
+            model = self.catalog.product_map[model_id]
+            self.assertEqual(self.catalog.search_products(model["name"])[0]["id"], model_id)
+            self.assertTrue(model["identity_url"].startswith("https://"))
+            self.assertTrue(model["evidence_ids"])
+            prices = self.catalog.summarize_product(model)["display_prices"]
+            self.assertGreaterEqual(len(prices), 1)
+            self.assertLessEqual(len(prices), 2)
+            self.assertEqual(len(prices), len({offer["value"] for offer in prices}))
+            self.assertEqual(screen_product(model, {"budget": {"max": 5000}})[0], "pending")
+        for model_id in ("sony-wf1000xm5", "b-69c5ae49", "huawei-freebuds-6i", "vivo-tws-4", "airpods-4", "sony-wh-1000xm5"):
+            item = self.catalog.summarize_product(self.catalog.product_map[model_id])
+            self.assertEqual(len(item["display_prices"]), 2)
+            self.assertIsNone(item["budget_quote"])
 
     def test_replayed_inputs_and_catalogue_review_links(self):
         result = self.engine.start_session(flow="short-1")
